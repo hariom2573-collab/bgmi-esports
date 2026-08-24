@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 
 <meta name="theme-color" content="#050B18">
+<meta name="color-scheme" content="dark">
 
-<title>Create Tournament</title>
+<title>BGMI Admin Login</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,2431 +19,1213 @@ content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no
 href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
 rel="stylesheet">
 
+
+<!-- =====================================================
+     ONESIGNAL WEB PUSH NOTIFICATIONS
+===================================================== -->
+
+<script
+src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
+defer>
+</script>
+
+<script>
+
+window.OneSignalDeferred =
+    window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(
+    async function(OneSignal){
+
+        try{
+
+            await OneSignal.init({
+
+                appId:
+                "801a921c-3e3f-4102-90d5-f675d2fed578"
+
+            });
+
+            console.log(
+                "OneSignal initialized successfully"
+            );
+
+        }
+        catch(error){
+
+            console.error(
+                "OneSignal initialization error:",
+                error
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
 <style>
+
+/* =====================================================
+   RESET
+===================================================== */
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Poppins,sans-serif;
+    font-family:Poppins,Arial,sans-serif;
     -webkit-tap-highlight-color:transparent;
 }
 
-html{
+html,
+body{
     width:100%;
     min-height:100%;
-    background:#050B18;
 }
 
 body{
-    width:100%;
+    min-height:100vh;
     min-height:100dvh;
-    margin:0;
-    padding:0;
-    background:#050B18;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:18px;
+
     color:#fff;
-    overflow-x:hidden;
-    -webkit-text-size-adjust:100%;
+
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(34,197,94,.18),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(37,99,235,.17),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(168,85,247,.06),
+            transparent 42%
+        ),
+        #050B18;
+
+    overflow:hidden;
 }
 
-body::before{
-    content:"";
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.bg-glow{
+    position:fixed;
+    pointer-events:none;
+    border-radius:50%;
+    filter:blur(80px);
+    z-index:0;
+}
+
+.glow-one{
+    width:280px;
+    height:280px;
+    left:-150px;
+    top:-150px;
+    background:rgba(34,197,94,.13);
+}
+
+.glow-two{
+    width:300px;
+    height:300px;
+    right:-170px;
+    bottom:-170px;
+    background:rgba(37,99,235,.13);
+}
+
+.grid-bg{
     position:fixed;
     inset:0;
-    z-index:-1;
+    z-index:0;
     pointer-events:none;
 
-    background:
-    radial-gradient(
-        circle at 0% 0%,
-        rgba(34,197,94,.14),
-        transparent 34%
-    ),
-    radial-gradient(
-        circle at 100% 0%,
-        rgba(37,99,235,.12),
-        transparent 34%
-    ),
-    radial-gradient(
-        circle at 50% 100%,
-        rgba(168,85,247,.07),
-        transparent 40%
-    ),
-    #050B18;
+    opacity:.16;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size:40px 40px;
+
+    mask-image:
+        radial-gradient(
+            circle at center,
+            black,
+            transparent 75%
+        );
 }
 
 
-/* =========================================
-   MOBILE APP CONTAINER
-========================================= */
+/* =====================================================
+   LOADING
+===================================================== */
 
-.app{
-    width:100%;
-    max-width:520px;
-    min-height:100dvh;
+#loadingScreen{
+    position:fixed;
+    inset:0;
 
-    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 
-    padding:
-    max(12px, env(safe-area-inset-top))
-    12px
-    max(24px, env(safe-area-inset-bottom));
+    background:#050B18;
 
-    overflow-x:hidden;
+    z-index:99999;
+
+    transition:
+        opacity .35s ease,
+        visibility .35s ease;
 }
 
-
-/* =========================================
-   HEADER
-========================================= */
-
-.header{
-    position:relative;
-    overflow:hidden;
-
-    width:100%;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(17,24,39,.98),
-        rgba(10,15,28,.98)
-    );
-
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:19px;
-
-    padding:15px;
-
-    margin-bottom:11px;
-
-    box-shadow:
-    0 12px 30px rgba(0,0,0,.25);
-}
-
-.header::after{
-    content:"";
-    position:absolute;
-
-    width:100px;
-    height:100px;
-
-    right:-40px;
-    top:-50px;
-
-    border-radius:50%;
-
-    background:
-    radial-gradient(
-        circle,
-        rgba(34,197,94,.18),
-        transparent 70%
-    );
-
+#loadingScreen.hide{
+    opacity:0;
+    visibility:hidden;
     pointer-events:none;
 }
 
-.headerTop{
-    position:relative;
-    z-index:1;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    gap:10px;
-}
-
-.header h1{
-    font-size:18px;
-    line-height:1.2;
-    font-weight:800;
-
-    color:#22c55e;
-}
-
-.header p{
-    margin-top:4px;
-
-    color:#94a3b8;
-
-    font-size:10px;
-    line-height:1.4;
-}
-
-.adminBadge{
-    flex-shrink:0;
-
-    padding:6px 9px;
-
-    border-radius:30px;
-
-    background:rgba(34,197,94,.09);
-    border:1px solid rgba(34,197,94,.22);
-
-    color:#22c55e;
-
-    font-size:8px;
-    font-weight:800;
-
-    letter-spacing:.7px;
-}
-
-
-/* =========================================
-   MAIN CARD
-========================================= */
-
-.card{
-    width:100%;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(17,24,39,.98),
-        rgba(12,18,31,.98)
-    );
-
-    border:1px solid rgba(255,255,255,.07);
-    border-radius:19px;
-
-    padding:14px;
-
-    box-shadow:
-    0 12px 32px rgba(0,0,0,.22);
-
-    overflow:hidden;
-}
-
-
-/* =========================================
-   SECTION
-========================================= */
-
-.section{
-    margin-bottom:15px;
-}
-
-.section:last-child{
-    margin-bottom:0;
-}
-
-.sectionTitle{
-    display:flex;
-    align-items:center;
-
-    gap:7px;
-
-    font-size:12px;
-    font-weight:800;
-
-    color:#fff;
-
-    margin-bottom:2px;
-}
-
-.sectionTitleIcon{
-    width:27px;
-    height:27px;
-
-    flex:0 0 27px;
+.loading-logo{
+    width:72px;
+    height:72px;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    border-radius:8px;
+    border-radius:22px;
 
-    background:#0f172a;
-    border:1px solid rgba(255,255,255,.07);
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #16a34a
+        );
 
-    font-size:13px;
+    font-size:32px;
+
+    box-shadow:
+        0 0 35px rgba(34,197,94,.28);
+
+    animation:loadingPulse 1.2s infinite;
 }
 
-.sectionSub{
-    margin-left:34px;
-    margin-bottom:8px;
-
-    color:#64748b;
-
-    font-size:9px;
-    line-height:1.35;
-}
-
-
-/* =========================================
-   LABEL
-========================================= */
-
-label{
-    display:block;
-
-    font-size:10px;
-    font-weight:600;
+.loading-text{
+    margin-top:17px;
 
     color:#94a3b8;
 
-    margin-top:9px;
-    margin-bottom:5px;
-}
-
-
-/* =========================================
-   INPUT / SELECT
-========================================= */
-
-input,
-select{
-    width:100%;
-    max-width:100%;
-
-    height:44px;
-
-    border:1px solid rgba(255,255,255,.07);
-    outline:none;
-
-    border-radius:11px;
-
-    background:#0f172a;
-
-    color:#fff;
-
-    padding:
-    0 11px;
-
     font-size:12px;
-
-    appearance:auto;
-
-    transition:
-    border-color .18s,
-    box-shadow .18s;
+    font-weight:600;
 }
 
-input:focus,
-select:focus{
-    border-color:
-    rgba(34,197,94,.5);
+.loading-spinner{
+    width:28px;
+    height:28px;
+
+    margin-top:16px;
+
+    border:3px solid rgba(255,255,255,.08);
+    border-top-color:#22c55e;
+
+    border-radius:50%;
+
+    animation:spin .75s linear infinite;
+}
+
+@keyframes loadingPulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.06);
+    }
+
+}
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.login-wrapper{
+    width:100%;
+    max-width:420px;
+
+    position:relative;
+    z-index:2;
+
+    animation:cardIn .45s ease;
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+
+/* =====================================================
+   LOGIN CARD
+===================================================== */
+
+.login-box{
+
+    width:100%;
+
+    padding:25px 22px 20px;
+
+    border-radius:26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17,24,39,.98),
+            rgba(8,14,27,.98)
+        );
+
+    border:1px solid rgba(255,255,255,.09);
 
     box-shadow:
-    0 0 0 2px
-    rgba(34,197,94,.07);
-}
+        0 30px 80px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.045);
 
-input::placeholder{
-    color:#64748b;
-}
-
-input[type="date"],
-input[type="time"]{
-    color-scheme:dark;
-}
-
-
-/* =========================================
-   MODE GRID
-========================================= */
-
-.modeGrid{
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(4,minmax(0,1fr));
-
-    gap:6px;
-
-    margin-top:8px;
-}
-
-.modeOption{
     position:relative;
 
-    min-width:0;
+    overflow:hidden;
 }
 
-.modeOption input{
+.login-box::before{
+
+    content:"";
+
     position:absolute;
 
-    width:1px;
-    height:1px;
+    left:0;
+    right:0;
+    top:0;
 
-    opacity:0;
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #22c55e,
+            #3b82f6,
+            transparent
+        );
+
+    opacity:.9;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.brand{
+    text-align:center;
+}
+
+.logo-wrap{
+
+    width:76px;
+    height:76px;
+
+    margin:0 auto 15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:23px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #16a34a
+        );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 0 35px rgba(34,197,94,.28),
+        inset 0 1px 0 rgba(255,255,255,.18);
+
+    font-size:35px;
+
+    animation:logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-4px);
+    }
+
+}
+
+.title{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:.4px;
+}
+
+.subtitle{
+    margin-top:6px;
+    color:#94a3b8;
+    font-size:11px;
+    font-weight:500;
+}
+
+
+/* =====================================================
+   CONNECTION STATUS
+===================================================== */
+
+.status-row{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    margin:18px 0 21px;
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    background:rgba(34,197,94,.055);
+
+    border:1px solid rgba(34,197,94,.10);
+
+    color:#86efac;
+
+    font-size:10px;
+    font-weight:600;
+}
+
+.status-dot{
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:
+        0 0 10px rgba(34,197,94,.85);
+
+    animation:statusPulse 1.5s infinite;
+}
+
+.status-dot.offline{
+
+    background:#ef4444;
+
+    box-shadow:
+        0 0 10px rgba(239,68,68,.7);
+
+    animation:none;
+}
+
+.status-dot.checking{
+
+    background:#f59e0b;
+
+    box-shadow:
+        0 0 10px rgba(245,158,11,.7);
+}
+
+@keyframes statusPulse{
+
+    50%{
+        opacity:.45;
+    }
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.input-group{
+    margin-top:15px;
+}
+
+.input-label{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:7px;
+
+    color:#cbd5e1;
+
+    font-size:11px;
+    font-weight:700;
+
+    letter-spacing:.2px;
+}
+
+.input-wrap{
+    position:relative;
+}
+
+.input-icon{
+
+    position:absolute;
+
+    left:14px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:16px;
+
+    opacity:.75;
+
     pointer-events:none;
 }
 
-.modeLabel{
+input{
+
     width:100%;
+    height:53px;
+
+    padding:0 46px;
+
+    outline:none;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.075);
+
+    background:#0b1220;
+
+    color:#fff;
+
+    font-size:13px;
+    font-weight:500;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        background .2s;
+}
+
+input::placeholder{
+    color:#475569;
+}
+
+input:focus{
+
+    border-color:rgba(34,197,94,.65);
+
+    background:#0d1627;
+
+    box-shadow:
+        0 0 0 3px rgba(34,197,94,.08);
+}
+
+input.input-error{
+
+    border-color:rgba(239,68,68,.65);
+
+    box-shadow:
+        0 0 0 3px rgba(239,68,68,.07);
+}
+
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+.password-toggle{
+
+    position:absolute;
+
+    right:5px;
+    top:5px;
+
+    width:43px;
     height:43px;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    border-radius:10px;
+    border:none;
 
-    background:#0f172a;
-
-    border:1px solid rgba(255,255,255,.07);
+    background:transparent;
 
     color:#94a3b8;
 
-    font-size:9px;
-    font-weight:800;
+    border-radius:11px;
 
     cursor:pointer;
 
-    transition:.18s;
+    font-size:17px;
 }
 
-.modeOption input:checked + .modeLabel{
+.password-toggle:active{
+    background:rgba(255,255,255,.05);
+}
+
+#capsWarning{
+
+    display:none;
+
+    margin-top:7px;
+
+    color:#fbbf24;
+
+    font-size:10px;
+    font-weight:600;
+}
+
+
+/* =====================================================
+   FORGOT
+===================================================== */
+
+.forgot-row{
+
+    display:flex;
+    justify-content:flex-end;
+
+    margin-top:9px;
+}
+
+.forgot-btn{
+
+    border:none;
+    background:transparent;
+
+    color:#60a5fa;
+
+    font-size:10px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.login-btn{
+
+    width:100%;
+    height:54px;
+
+    margin-top:22px;
+
+    border:none;
+
+    border-radius:15px;
+
     background:
-    rgba(34,197,94,.11);
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #16a34a
+        );
 
-    border-color:
-    rgba(34,197,94,.55);
+    color:#02130a;
 
-    color:#22c55e;
+    font-size:13px;
+    font-weight:800;
+
+    letter-spacing:.2px;
+
+    cursor:pointer;
 
     box-shadow:
-    inset 0 0 0 1px
-    rgba(34,197,94,.08);
+        0 10px 28px rgba(34,197,94,.18);
+
+    transition:
+        transform .18s,
+        opacity .18s,
+        box-shadow .18s;
 }
 
-
-/* =========================================
-   MAP BOX
-========================================= */
-
-.mapBox{
-    width:100%;
-
-    margin-top:10px;
-
-    padding:10px;
-
-    border-radius:13px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(15,23,42,.95),
-        rgba(8,15,28,.95)
-    );
-
-    border:1px solid rgba(255,255,255,.06);
+.login-btn:active{
+    transform:scale(.985);
 }
 
-.mapHeader{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+.login-btn:hover{
 
-    gap:8px;
-
-    margin-bottom:7px;
+    box-shadow:
+        0 12px 32px rgba(34,197,94,.25);
 }
 
-.mapHeaderTitle{
-    font-size:10px;
-    font-weight:800;
+.login-btn:disabled{
 
-    color:#fff;
+    opacity:.65;
+    cursor:not-allowed;
+    box-shadow:none;
 }
 
-.mapCount{
-    padding:4px 7px;
+.btn-spinner{
 
-    border-radius:20px;
+    display:inline-block;
 
-    background:
-    rgba(34,197,94,.08);
-
-    border:1px solid
-    rgba(34,197,94,.15);
-
-    color:#22c55e;
-
-    font-size:7px;
-    font-weight:800;
-}
-
-.mapGrid{
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(2,minmax(0,1fr));
-
-    gap:6px;
-}
-
-.mapOption{
-    position:relative;
-
-    min-width:0;
-}
-
-.mapOption input{
-    position:absolute;
-
-    width:1px;
-    height:1px;
-
-    opacity:0;
-    pointer-events:none;
-}
-
-.mapLabel{
-    width:100%;
-    min-height:40px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    gap:5px;
-
-    padding:
-    0 9px;
-
-    border-radius:9px;
-
-    background:#0b1424;
-
-    border:1px solid rgba(255,255,255,.06);
-
-    color:#94a3b8;
-
-    font-size:9px;
-    font-weight:800;
-
-    cursor:pointer;
-
-    transition:.18s;
-}
-
-.mapCheck{
     width:17px;
     height:17px;
 
-    flex:0 0 17px;
+    margin-right:7px;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    border:2px solid rgba(0,0,0,.20);
 
-    border-radius:5px;
+    border-top-color:#000;
 
-    background:#111827;
+    border-radius:50%;
 
-    border:1px solid
-    rgba(255,255,255,.09);
+    animation:spin .7s linear infinite;
 
-    color:transparent;
-
-    font-size:9px;
-}
-
-.mapOption input:checked + .mapLabel{
-    color:#22c55e;
-
-    background:
-    linear-gradient(
-        135deg,
-        rgba(34,197,94,.12),
-        rgba(34,197,94,.035)
-    );
-
-    border-color:
-    rgba(34,197,94,.48);
-}
-
-.mapOption input:checked
-+ .mapLabel
-.mapCheck{
-    background:#22c55e;
-
-    border-color:#22c55e;
-
-    color:#02100a;
-}
-
-.mapHint{
-    margin-top:6px;
-
-    color:#64748b;
-
-    font-size:8px;
-
-    line-height:1.4;
+    vertical-align:-4px;
 }
 
 
-/* =========================================
-   TDM
-========================================= */
+/* =====================================================
+   MESSAGE
+===================================================== */
 
-.tdmBox{
-    display:none;
+#msg{
 
-    margin-top:10px;
+    min-height:20px;
 
-    padding:10px;
-
-    border-radius:13px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(37,99,235,.07),
-        rgba(34,197,94,.04)
-    );
-
-    border:1px solid
-    rgba(37,99,235,.15);
-}
-
-.tdmBox.show{
-    display:block;
-}
-
-.rewardPreview{
-    margin-top:8px;
-
-    padding:9px;
-
-    border-radius:10px;
-
-    background:#07111f;
-
-    border:1px solid
-    rgba(34,197,94,.12);
+    margin-top:13px;
 
     text-align:center;
-}
 
-.rewardPreview small{
-    display:block;
-
-    color:#64748b;
-
-    font-size:8px;
-
-    margin-bottom:1px;
-}
-
-.rewardPreview strong{
-    color:#22c55e;
-
-    font-size:16px;
-}
-
-
-/* =========================================
-   PRIZE GRID
-========================================= */
-
-.prizeGrid{
-    display:grid;
-
-    grid-template-columns:
-    repeat(2,minmax(0,1fr));
-
-    gap:6px;
-}
-
-.prizeItem{
-    min-width:0;
-
-    background:#0f172a;
-
-    border:1px solid
-    rgba(255,255,255,.06);
-
-    border-radius:10px;
-
-    padding:7px;
-}
-
-.prizeItem span{
-    display:block;
-
-    color:#64748b;
-
-    font-size:8px;
-    font-weight:700;
-
-    margin-bottom:4px;
-}
-
-.prizeItem input{
-    height:37px;
-
-    padding:0 8px;
-
-    font-size:11px;
-}
-
-
-/* =========================================
-   TWO COLUMN
-========================================= */
-
-.twoCol{
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(2,minmax(0,1fr));
-
-    gap:7px;
-}
-
-.twoCol > div{
-    min-width:0;
-}
-
-
-/* =========================================
-   SUMMARY
-========================================= */
-
-.summary{
-    width:100%;
-
-    margin-top:11px;
-
-    padding:10px;
-
-    border-radius:13px;
-
-    background:#080f1c;
-
-    border:1px solid
-    rgba(255,255,255,.06);
-}
-
-.summaryTitle{
     font-size:10px;
-    font-weight:800;
+    font-weight:600;
 
-    color:#fff;
-
-    margin-bottom:6px;
+    line-height:17px;
 }
 
-.summaryRow{
-    min-height:30px;
+.msg-error{
+    color:#f87171;
+}
+
+.msg-success{
+    color:#4ade80;
+}
+
+.msg-info{
+    color:#60a5fa;
+}
+
+.msg-warning{
+    color:#fbbf24;
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+.security-box{
 
     display:flex;
-    align-items:center;
-    justify-content:space-between;
+    align-items:flex-start;
+    gap:9px;
 
-    gap:8px;
+    margin-top:18px;
 
-    padding:5px 0;
+    padding:12px;
 
-    border-bottom:
-    1px solid rgba(255,255,255,.05);
-}
+    border-radius:14px;
 
-.summaryRow:last-child{
-    border-bottom:none;
-}
+    background:rgba(15,23,42,.7);
 
-.summaryLabel{
+    border:1px solid rgba(255,255,255,.055);
+
     color:#64748b;
 
     font-size:9px;
 
+    line-height:15px;
+
+    text-align:left;
+}
+
+.security-icon{
+    font-size:15px;
     flex-shrink:0;
 }
 
-.summaryValue{
-    min-width:0;
 
-    color:#fff;
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+
+    margin-top:17px;
+
+    text-align:center;
+
+    color:#334155;
 
     font-size:9px;
-    font-weight:700;
+    font-weight:500;
+}
 
-    text-align:right;
-
-    max-width:68%;
-
-    overflow:hidden;
-
-    text-overflow:ellipsis;
-
-    white-space:nowrap;
+.version{
+    margin-top:3px;
+    color:#1e293b;
+    font-size:8px;
 }
 
 
-/* =========================================
-   INFO
-========================================= */
+/* =====================================================
+   MODAL
+===================================================== */
 
-.infoBox{
-    margin-top:9px;
+.modal{
 
-    padding:9px 10px;
+    position:fixed;
+    inset:0;
 
-    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(8px);
+
+    z-index:5000;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.2s;
+}
+
+.modal.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+
+    width:100%;
+    max-width:370px;
+
+    padding:21px;
+
+    border-radius:21px;
 
     background:
-    rgba(34,197,94,.05);
+        linear-gradient(
+            145deg,
+            #111827,
+            #0b1220
+        );
 
-    border:1px solid
-    rgba(34,197,94,.10);
+    border:1px solid rgba(255,255,255,.10);
 
-    color:#86efac;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.55);
 
-    font-size:8px;
+    transform:scale(.95);
 
-    line-height:1.5;
+    transition:.2s;
 }
 
+.modal.show .modal-box{
+    transform:scale(1);
+}
 
-/* =========================================
-   SAVE BUTTON
-========================================= */
+.modal-title{
 
-.saveBtn{
-    width:100%;
-    max-width:100%;
+    font-size:17px;
+    font-weight:800;
+}
 
-    height:47px;
+.modal-text{
 
-    margin-top:11px;
+    margin-top:7px;
+
+    color:#94a3b8;
+
+    font-size:10px;
+
+    line-height:16px;
+}
+
+.modal-actions{
+
+    display:flex;
+
+    gap:9px;
+
+    margin-top:18px;
+}
+
+.modal-btn{
+
+    flex:1;
+
+    height:44px;
 
     border:none;
 
     border-radius:12px;
 
-    background:
-    linear-gradient(
-        135deg,
-        #22c55e,
-        #16a34a
-    );
-
-    color:#020617;
-
-    font-size:12px;
-    font-weight:800;
+    font-size:11px;
+    font-weight:700;
 
     cursor:pointer;
-
-    box-shadow:
-    0 8px 20px
-    rgba(34,197,94,.16);
-
-    transition:
-    transform .15s,
-    opacity .15s;
 }
 
-.saveBtn:active{
-    transform:scale(.98);
+.modal-cancel{
+
+    background:#1e293b;
+    color:#cbd5e1;
 }
 
-.saveBtn:disabled{
-    opacity:.6;
+.modal-confirm{
 
-    cursor:not-allowed;
+    background:#22c55e;
+    color:#02130a;
 }
 
 
-/* =========================================
-   TOAST
-========================================= */
-
-.toast{
-    position:fixed;
-
-    left:50%;
-
-    bottom:
-    max(14px,env(safe-area-inset-bottom));
-
-    transform:
-    translate(-50%,100px);
-
-    width:
-    calc(100% - 24px);
-
-    max-width:480px;
-
-    padding:11px 13px;
-
-    border-radius:11px;
-
-    background:#111827;
-
-    border:1px solid
-    rgba(255,255,255,.08);
-
-    box-shadow:
-    0 12px 30px
-    rgba(0,0,0,.4);
-
-    color:#fff;
-
-    font-size:10px;
-    font-weight:600;
-
-    text-align:center;
-
-    z-index:9999;
-
-    opacity:0;
-
-    transition:.25s;
-}
-
-.toast.show{
-    opacity:1;
-
-    transform:
-    translate(-50%,0);
-}
-
-.toast.success{
-    border-color:
-    rgba(34,197,94,.35);
-}
-
-.toast.error{
-    border-color:
-    rgba(239,68,68,.35);
-}
-
-
-/* =========================================
-   LOADING
-========================================= */
-
-.loadingOverlay{
-    position:fixed;
-
-    inset:0;
-
-    width:100%;
-    height:100dvh;
-
-    background:#050B18;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    flex-direction:column;
-
-    gap:9px;
-
-    z-index:9998;
-
-    transition:.3s;
-}
-
-.loadingOverlay.hide{
-    opacity:0;
-
-    pointer-events:none;
-}
-
-.loadingIcon{
-    width:48px;
-    height:48px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:14px;
-
-    background:#111827;
-
-    border:1px solid
-    rgba(34,197,94,.18);
-
-    font-size:23px;
-}
-
-.loadingText{
-    color:#94a3b8;
-
-    font-size:10px;
-}
-
-.spinner{
-    width:22px;
-    height:22px;
-
-    border-radius:50%;
-
-    border:3px solid #1e293b;
-
-    border-top-color:#22c55e;
-
-    animation:
-    spin .8s linear infinite;
-}
-
-@keyframes spin{
-    to{
-        transform:rotate(360deg);
-    }
-}
-
-
-/* =========================================
-   VERY SMALL PHONES
-========================================= */
+/* =====================================================
+   SMALL SCREEN
+===================================================== */
 
 @media(max-width:360px){
 
-    .app{
-        padding-left:9px;
-        padding-right:9px;
+    body{
+        padding:12px;
     }
 
-    .header{
-        padding:13px;
-        border-radius:16px;
+    .login-box{
+        padding:22px 17px 18px;
+        border-radius:22px;
     }
 
-    .header h1{
-        font-size:16px;
+    .logo-wrap{
+        width:68px;
+        height:68px;
+        font-size:31px;
     }
 
-    .header p{
-        font-size:9px;
+    .title{
+        font-size:22px;
     }
 
-    .adminBadge{
-        font-size:7px;
-        padding:5px 7px;
+    input{
+        height:50px;
     }
 
-    .card{
-        padding:11px;
-        border-radius:16px;
+    .login-btn{
+        height:51px;
     }
 
-    .section{
-        margin-bottom:13px;
-    }
-
-    .modeGrid{
-        gap:4px;
-    }
-
-    .modeLabel{
-        height:40px;
-        font-size:8px;
-    }
-
-    .mapGrid{
-        gap:5px;
-    }
-
-    .mapLabel{
-        min-height:38px;
-        padding:0 7px;
-        font-size:8px;
-    }
-
-    .mapCheck{
-        width:15px;
-        height:15px;
-        flex-basis:15px;
-    }
-
-    input,
-    select{
-        height:41px;
-        font-size:11px;
-    }
-
-    .saveBtn{
-        height:44px;
-        font-size:11px;
-    }
 }
 
-
-/* =========================================
-   PREVENT IOS INPUT ZOOM
-========================================= */
-
-@media(max-width:600px){
-
-    input,
-    select,
-    textarea{
-        font-size:16px;
-    }
-
-    .prizeItem input{
-        font-size:14px;
-    }
-
-    .summaryValue,
-    .summaryLabel,
-    .mapLabel,
-    .modeLabel,
-    .sectionSub,
-    .infoBox,
-    .header p,
-    .adminBadge{
-        font-size:10px;
-    }
-}
-
-
-/* =========================================
-   LANDSCAPE MOBILE
-========================================= */
-
-@media(
-    max-height:500px
-) and (
-    orientation:landscape
-){
-
-    .app{
-        padding-top:8px;
-        padding-bottom:15px;
-    }
-
-    .header{
-        padding:10px 13px;
-        margin-bottom:8px;
-    }
-
-    .card{
-        padding:11px;
-    }
-
-    .section{
-        margin-bottom:10px;
-    }
-
-    .sectionSub{
-        margin-bottom:5px;
-    }
-
-    input,
-    select{
-        height:38px;
-    }
-
-    .modeLabel{
-        height:37px;
-    }
-
-    .mapLabel{
-        min-height:36px;
-    }
-
-    .saveBtn{
-        height:42px;
-        margin-top:8px;
-    }
-}
-
-
-/* =========================================
-   REMOVE OUTER SCROLLBAR
-========================================= */
-
-::-webkit-scrollbar{
-    width:0;
-    height:0;
-}
-
-*{
-    scrollbar-width:none;
-}
 </style>
 
 </head>
 
-
 <body>
 
+<div class="bg-glow glow-one"></div>
+<div class="bg-glow glow-two"></div>
+<div class="grid-bg"></div>
 
-<div
-id="loadingOverlay"
-class="loadingOverlay">
 
-    <div class="loadingIcon">
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div id="loadingScreen">
+
+    <div class="loading-logo">
         🎮
     </div>
 
-    <div class="loadingText">
-        Verifying Admin...
+    <div
+        id="loadingText"
+        class="loading-text">
+
+        Checking Admin Session...
+
     </div>
 
-    <div class="spinner"></div>
+    <div class="loading-spinner"></div>
 
 </div>
 
 
-<div class="app">
+<!-- =====================================================
+     LOGIN
+===================================================== -->
 
+<div class="login-wrapper">
 
-<div class="header">
+<div class="login-box">
 
-    <div class="headerTop">
+    <div class="brand">
 
-        <div>
-
-            <h1>
-                🏆 Create Tournament
-            </h1>
-
-            <p>
-                Create and publish a new BGMI match
-            </p>
-
-        </div>
-
-        <div class="adminBadge">
-            ADMIN
-        </div>
-
-    </div>
-
-</div>
-
-
-<div class="card">
-
-
-<!-- BASIC INFORMATION -->
-
-<div class="section">
-
-    <div class="sectionTitle">
-
-        <div class="sectionTitleIcon">
-            📝
-        </div>
-
-        Basic Information
-
-    </div>
-
-    <div class="sectionSub">
-        Tournament name and banner
-    </div>
-
-
-    <label>
-        Tournament Title
-    </label>
-
-    <input
-    id="title"
-    type="text"
-    maxlength="80"
-    placeholder="BGMI Night Tournament">
-
-
-    <label>
-        Banner Image URL
-    </label>
-
-    <input
-    id="image"
-    type="url"
-    placeholder="https://example.com/banner.jpg">
-
-</div>
-
-
-<!-- GAME MODE -->
-
-<div class="section">
-
-    <div class="sectionTitle">
-
-        <div class="sectionTitleIcon">
+        <div class="logo-wrap">
             🎮
         </div>
 
-        Game Mode
-
-    </div>
-
-    <div class="sectionSub">
-        Select the tournament format
-    </div>
-
-
-    <div class="modeGrid">
-
-        <label class="modeOption">
-            <input
-            type="radio"
-            name="gameMode"
-            value="solo"
-            checked>
-
-            <span class="modeLabel">
-                SOLO
-            </span>
-        </label>
-
-
-        <label class="modeOption">
-            <input
-            type="radio"
-            name="gameMode"
-            value="duo">
-
-            <span class="modeLabel">
-                DUO
-            </span>
-        </label>
-
-
-        <label class="modeOption">
-            <input
-            type="radio"
-            name="gameMode"
-            value="squad">
-
-            <span class="modeLabel">
-                SQUAD
-            </span>
-        </label>
-
-
-        <label class="modeOption">
-            <input
-            type="radio"
-            name="gameMode"
-            value="tdm">
-
-            <span class="modeLabel">
-                TDM
-            </span>
-        </label>
-
-    </div>
-
-
-    <!-- MAP SELECTION -->
-
-    <div
-    id="mapBox"
-    class="mapBox">
-
-        <div class="mapHeader">
-
-            <div class="mapHeaderTitle">
-                🗺️ Select Maps
-            </div>
-
-            <div
-            id="mapCount"
-            class="mapCount">
-                0 SELECTED
-            </div>
-
+        <div class="title">
+            BGMI ADMIN
         </div>
 
-
-        <div class="mapGrid">
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Erangel">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🏝️ Erangel
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Miramar">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🏜️ Miramar
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Sanhok">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🌴 Sanhok
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Vikendi">
-
-                <span class="mapLabel">
-
-                    <span>
-                        ❄️ Vikendi
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <!-- RONDO -->
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Rondo">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🌏 Rondo
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Livik">
-
-                <span class="mapLabel">
-
-                    <span>
-                        ⚡ Livik
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Nusa">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🏝️ Nusa
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Karakin">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🏜️ Karakin
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="mapOption">
-
-                <input
-                type="checkbox"
-                name="maps"
-                value="Taego">
-
-                <span class="mapLabel">
-
-                    <span>
-                        🌄 Taego
-                    </span>
-
-                    <span class="mapCheck">
-                        ✓
-                    </span>
-
-                </span>
-
-            </label>
-
-
-        </div>
-
-
-        <div class="mapHint">
-            💡 You can select multiple maps for this tournament.
+        <div class="subtitle">
+            Secure Tournament Management
         </div>
 
     </div>
 
 
-    <!-- TDM SETTINGS -->
+    <div class="status-row">
 
-    <div
-    id="tdmBox"
-    class="tdmBox">
+        <span
+            id="statusDot"
+            class="status-dot checking">
+        </span>
 
-        <label>
-            TDM Format
+        <span id="firebaseStatus">
+            Connecting to Firebase...
+        </span>
+
+    </div>
+
+
+    <div class="input-group">
+
+        <label class="input-label">
+            <span>ADMIN EMAIL</span>
         </label>
 
-        <select id="tdmFormat">
+        <div class="input-wrap">
 
-            <option value="1v1">
-                1 VS 1
-            </option>
+            <span class="input-icon">
+                ✉️
+            </span>
 
-            <option value="2v2">
-                2 VS 2
-            </option>
+            <input
+                type="email"
+                id="email"
+                autocomplete="username"
+                inputmode="email"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Enter admin email">
 
-            <option value="4v4">
-                4 VS 4
-            </option>
+        </div>
 
-        </select>
+    </div>
 
 
-        <label>
-            TDM Reward
+    <div class="input-group">
+
+        <label class="input-label">
+            <span>PASSWORD</span>
         </label>
 
-        <select id="tdmReward">
+        <div class="input-wrap">
 
-            <option
-            value="80"
-            data-entry="50">
+            <span class="input-icon">
+                🔐
+            </span>
 
-                Entry ₹50 → Win ₹80
+            <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                placeholder="Enter password">
 
-            </option>
+            <button
+                type="button"
+                class="password-toggle"
+                id="togglePassword"
+                aria-label="Show password">
 
-            <option
-            value="180"
-            data-entry="100">
+                👁️
 
-                Entry ₹100 → Win ₹180
+            </button>
 
-            </option>
+        </div>
 
-            <option
-            value="360"
-            data-entry="200">
+        <div id="capsWarning">
+            ⚠️ Caps Lock is ON
+        </div>
 
-                Entry ₹200 → Win ₹360
-
-            </option>
-
-            <option
-            value="920"
-            data-entry="500">
-
-                Entry ₹500 → Win ₹920
-
-            </option>
-
-        </select>
+    </div>
 
 
-        <div class="rewardPreview">
+    <div class="forgot-row">
 
-            <small>
-                Winning Amount
-            </small>
+        <button
+            type="button"
+            id="forgotBtn"
+            class="forgot-btn">
 
-            <strong id="rewardText">
-                ₹80
-            </strong>
+            Forgot password?
 
+        </button>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="loginBtn"
+        class="login-btn">
+
+        LOGIN TO ADMIN PANEL
+
+    </button>
+
+
+    <div id="msg"></div>
+
+
+    <div class="security-box">
+
+        <div class="security-icon">
+            🛡️
+        </div>
+
+        <div>
+
+            Admin access is restricted to the
+            authorized Firebase account.
+            Your account UID is verified before
+            opening the dashboard.
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        BGMI ESPORTS • ADMIN PANEL
+
+        <div class="version">
+            Secure Admin Login • v2.0
         </div>
 
     </div>
 
 </div>
 
+</div>
 
-<!-- PRIZE -->
+
+<!-- =====================================================
+     FORGOT PASSWORD MODAL
+===================================================== -->
 
 <div
-id="normalPrize"
-class="section">
+    id="forgotModal"
+    class="modal">
 
-    <div class="sectionTitle">
+    <div class="modal-box">
 
-        <div class="sectionTitleIcon">
-            🏆
+        <div class="modal-title">
+            🔐 Reset Admin Password
         </div>
 
-        Prize Pool
+        <div class="modal-text">
 
-    </div>
-
-    <div class="sectionSub">
-        Set prize amounts from 1st to 5th position
-    </div>
-
-
-    <div class="prizeGrid">
-
-        <div class="prizeItem">
-            <span>🥇 1ST PRIZE</span>
-
-            <input
-            id="firstPrize"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹0">
-        </div>
-
-
-        <div class="prizeItem">
-            <span>🥈 2ND PRIZE</span>
-
-            <input
-            id="secondPrize"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹0">
-        </div>
-
-
-        <div class="prizeItem">
-            <span>🥉 3RD PRIZE</span>
-
-            <input
-            id="thirdPrize"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹0">
-        </div>
-
-
-        <div class="prizeItem">
-            <span>🏅 4TH PRIZE</span>
-
-            <input
-            id="fourthPrize"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹0">
-        </div>
-
-
-        <div class="prizeItem">
-            <span>🏅 5TH PRIZE</span>
-
-            <input
-            id="fifthPrize"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹0">
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ENTRY & SLOTS -->
-
-<div class="section">
-
-    <div class="sectionTitle">
-
-        <div class="sectionTitleIcon">
-            💰
-        </div>
-
-        Entry & Slots
-
-    </div>
-
-    <div class="sectionSub">
-        Set entry fee and maximum players
-    </div>
-
-
-    <div class="twoCol">
-
-        <div>
-
-            <label>
-                Entry Fee
-            </label>
-
-            <input
-            id="entry"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="₹20">
+            A password reset link will be sent
+            to the admin email entered above.
 
         </div>
 
+        <div class="modal-actions">
 
-        <div>
+            <button
+                type="button"
+                id="cancelForgot"
+                class="modal-btn modal-cancel">
 
-            <label>
-                Total Slots
-            </label>
+                Cancel
 
-            <input
-            id="total"
-            type="number"
-            min="1"
-            step="1"
-            placeholder="25">
+            </button>
+
+            <button
+                type="button"
+                id="confirmForgot"
+                class="modal-btn modal-confirm">
+
+                Send Reset Link
+
+            </button>
 
         </div>
 
     </div>
 
 </div>
-
-
-<!-- DATE TIME -->
-
-<div class="section">
-
-    <div class="sectionTitle">
-
-        <div class="sectionTitleIcon">
-            🕒
-        </div>
-
-        Schedule
-
-    </div>
-
-    <div class="sectionSub">
-        Choose when the tournament will run
-    </div>
-
-
-    <div class="twoCol">
-
-        <div>
-
-            <label>
-                Tournament Date
-            </label>
-
-            <input
-            id="date"
-            type="date">
-
-        </div>
-
-
-        <div>
-
-            <label>
-                Tournament Time
-            </label>
-
-            <input
-            id="time"
-            type="time">
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- STATUS -->
-
-<div class="section">
-
-    <div class="sectionTitle">
-
-        <div class="sectionTitleIcon">
-            📌
-        </div>
-
-        Tournament Status
-
-    </div>
-
-    <div class="sectionSub">
-        Choose the initial tournament state
-    </div>
-
-
-    <select id="status">
-
-        <option value="upcoming">
-            🟢 Upcoming
-        </option>
-
-        <option value="live">
-            🔥 Live
-        </option>
-
-        <option value="closed">
-            🔒 Closed
-        </option>
-
-    </select>
-
-</div>
-
-
-<!-- SUMMARY -->
-
-<div class="summary">
-
-    <div class="summaryTitle">
-        📋 Tournament Preview
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Title
-        </span>
-
-        <span
-        id="previewTitle"
-        class="summaryValue">
-            Not set
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Mode
-        </span>
-
-        <span
-        id="previewMode"
-        class="summaryValue">
-            SOLO
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Maps
-        </span>
-
-        <span
-        id="previewMaps"
-        class="summaryValue">
-            None
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Entry
-        </span>
-
-        <span
-        id="previewEntry"
-        class="summaryValue">
-            ₹0
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Slots
-        </span>
-
-        <span
-        id="previewSlots"
-        class="summaryValue">
-            0
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Prize Pool
-        </span>
-
-        <span
-        id="previewPrize"
-        class="summaryValue">
-            ₹0
-        </span>
-
-    </div>
-
-
-    <div class="summaryRow">
-
-        <span class="summaryLabel">
-            Schedule
-        </span>
-
-        <span
-        id="previewSchedule"
-        class="summaryValue">
-            Not set
-        </span>
-
-    </div>
-
-</div>
-
-
-<div class="infoBox">
-
-    💡 Check all details before saving.
-    Once created, the tournament will be stored
-    under Firebase <b>matches</b>.
-
-</div>
-
-
-<button
-id="saveBtn"
-class="saveBtn"
-type="button">
-
-    🚀 SAVE TOURNAMENT
-
-</button>
-
-
-</div>
-
-</div>
-
-
-<div
-id="toast"
-class="toast">
-
-    Message
-
-</div>
-
-
-<script>
-
-/* =====================================================
-   COMMON HELPERS
-===================================================== */
-
-const $ = (id) =>
-document.getElementById(id);
-
-
-/* =====================================================
-   MODE
-===================================================== */
-
-function getMode(){
-
-    const selected =
-    document.querySelector(
-        'input[name="gameMode"]:checked'
-    );
-
-    return selected
-    ? selected.value
-    : "solo";
-
-}
-
-
-/* =====================================================
-   GET SELECTED MAPS
-===================================================== */
-
-function getSelectedMaps(){
-
-    return Array.from(
-        document.querySelectorAll(
-            'input[name="maps"]:checked'
-        )
-    ).map(
-        checkbox => checkbox.value
-    );
-
-}
-
-
-/* =====================================================
-   MAP COUNT
-===================================================== */
-
-function updateMapCount(){
-
-    const maps =
-    getSelectedMaps();
-
-    $("mapCount").innerText =
-    maps.length + " SELECTED";
-
-    updatePreview();
-
-}
-
-
-/* =====================================================
-   MAP EVENTS
-===================================================== */
-
-document
-.querySelectorAll(
-    'input[name="maps"]'
-)
-.forEach((checkbox)=>{
-
-    checkbox.addEventListener(
-        "change",
-        updateMapCount
-    );
-
-});
-
-
-/* =====================================================
-   MODE CHANGE
-===================================================== */
-
-document
-.querySelectorAll(
-    'input[name="gameMode"]'
-)
-.forEach((radio)=>{
-
-    radio.addEventListener(
-        "change",
-        ()=>{
-
-            const mode =
-            getMode();
-
-            const tdmBox =
-            $("tdmBox");
-
-            const normalPrize =
-            $("normalPrize");
-
-            if(mode === "tdm"){
-
-                tdmBox.classList.add(
-                    "show"
-                );
-
-                normalPrize.style.display =
-                "none";
-
-                updateTDMReward();
-
-            }else{
-
-                tdmBox.classList.remove(
-                    "show"
-                );
-
-                normalPrize.style.display =
-                "block";
-
-            }
-
-            updatePreview();
-
-        }
-    );
-
-});
-
-
-/* =====================================================
-   TDM REWARD
-===================================================== */
-
-function updateTDMReward(){
-
-    const reward =
-    $("tdmReward");
-
-    const option =
-    reward.options[
-        reward.selectedIndex
-    ];
-
-    const winning =
-    Number(
-        reward.value || 0
-    );
-
-    const entry =
-    Number(
-        option?.dataset.entry || 0
-    );
-
-    $("rewardText").innerText =
-    "₹" + winning;
-
-    $("entry").value =
-    entry;
-
-    updatePreview();
-
-}
-
-
-$("tdmReward")
-.addEventListener(
-    "change",
-    updateTDMReward
-);
-
-
-/* =====================================================
-   MONEY
-===================================================== */
-
-function formatMoney(value){
-
-    const number =
-    Number(value || 0);
-
-    return number.toLocaleString(
-        "en-IN",
-        {
-            maximumFractionDigits:0
-        }
-    );
-
-}
-
-
-/* =====================================================
-   PREVIEW
-===================================================== */
-
-function updatePreview(){
-
-    const title =
-    $("title").value.trim();
-
-    const mode =
-    getMode();
-
-    const entry =
-    Number(
-        $("entry").value || 0
-    );
-
-    const slots =
-    Number(
-        $("total").value || 0
-    );
-
-    let prize = 0;
-
-    if(mode === "tdm"){
-
-        prize =
-        Number(
-            $("tdmReward").value || 0
-        );
-
-    }else{
-
-        prize =
-        Number(
-            $("firstPrize").value || 0
-        ) +
-
-        Number(
-            $("secondPrize").value || 0
-        ) +
-
-        Number(
-            $("thirdPrize").value || 0
-        ) +
-
-        Number(
-            $("fourthPrize").value || 0
-        ) +
-
-        Number(
-            $("fifthPrize").value || 0
-        );
-
-    }
-
-
-    const maps =
-    getSelectedMaps();
-
-
-    const date =
-    $("date").value;
-
-    const time =
-    $("time").value;
-
-
-    let schedule =
-    "Not set";
-
-
-    if(date && time){
-
-        schedule =
-        `${date} • ${time}`;
-
-    }else if(date){
-
-        schedule =
-        date;
-
-    }
-
-
-    $("previewTitle").innerText =
-    title || "Not set";
-
-
-    $("previewMode").innerText =
-    mode.toUpperCase();
-
-
-    $("previewMaps").innerText =
-    maps.length
-    ? maps.join(", ")
-    : "None";
-
-
-    $("previewEntry").innerText =
-    "₹" + formatMoney(entry);
-
-
-    $("previewSlots").innerText =
-    slots;
-
-
-    $("previewPrize").innerText =
-    "₹" + formatMoney(prize);
-
-
-    $("previewSchedule").innerText =
-    schedule;
-
-}
-
-
-/* =====================================================
-   INPUT EVENTS
-===================================================== */
-
-[
-    "title",
-    "entry",
-    "total",
-    "date",
-    "time",
-    "firstPrize",
-    "secondPrize",
-    "thirdPrize",
-    "fourthPrize",
-    "fifthPrize"
-]
-.forEach((id)=>{
-
-    $(id).addEventListener(
-        "input",
-        updatePreview
-    );
-
-    $(id).addEventListener(
-        "change",
-        updatePreview
-    );
-
-});
-
-
-/* =====================================================
-   TOAST
-===================================================== */
-
-window.showToast =
-function(message,type="success"){
-
-    const toast =
-    $("toast");
-
-    toast.innerText =
-    message;
-
-    toast.className =
-    "toast show " + type;
-
-    clearTimeout(
-        window.toastTimer
-    );
-
-    window.toastTimer =
-    setTimeout(()=>{
-
-        toast.className =
-        "toast";
-
-    },2800);
-
-};
-
-
-/* =====================================================
-   INITIAL DATE
-===================================================== */
-
-const today =
-new Date();
-
-const yyyy =
-today.getFullYear();
-
-const mm =
-String(
-    today.getMonth()+1
-).padStart(2,"0");
-
-const dd =
-String(
-    today.getDate()
-).padStart(2,"0");
-
-
-$("date").min =
-`${yyyy}-${mm}-${dd}`;
-
-
-updateMapCount();
-updatePreview();
-
-</script>
 
 
 <script type="module">
@@ -2458,20 +1240,12 @@ import {
 from
 "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
-
-import {
-    getDatabase,
-    ref,
-    set,
-    push
-}
-from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-
-
 import {
     getAuth,
-    onAuthStateChanged
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut,
+    sendPasswordResetEmail
 }
 from
 "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -2507,18 +1281,6 @@ const firebaseConfig = {
 };
 
 
-const app =
-initializeApp(firebaseConfig);
-
-
-const db =
-getDatabase(app);
-
-
-const auth =
-getAuth(app);
-
-
 /* =====================================================
    ADMIN UID
 ===================================================== */
@@ -2527,381 +1289,635 @@ const ADMIN_UID =
 "VIAP56vYwndWPhJxktn0lRPTWnS2";
 
 
-let adminVerified =
-false;
+/* =====================================================
+   DASHBOARD
+===================================================== */
 
-let saving =
-false;
+const ADMIN_DASHBOARD =
+"admin-dashboard.html";
+
+
+/* =====================================================
+   INITIALIZE FIREBASE
+===================================================== */
+
+let app;
+let auth;
+
+try{
+
+    app =
+    initializeApp(firebaseConfig);
+
+    auth =
+    getAuth(app);
+
+}
+catch(error){
+
+    console.error(
+        "Firebase initialization error:",
+        error
+    );
+
+}
+
+
+/* =====================================================
+   DOM
+===================================================== */
+
+const loadingScreen =
+document.getElementById("loadingScreen");
+
+const loadingText =
+document.getElementById("loadingText");
+
+const emailInput =
+document.getElementById("email");
+
+const passwordInput =
+document.getElementById("password");
+
+const loginBtn =
+document.getElementById("loginBtn");
+
+const msg =
+document.getElementById("msg");
+
+const togglePassword =
+document.getElementById("togglePassword");
+
+const capsWarning =
+document.getElementById("capsWarning");
+
+const forgotBtn =
+document.getElementById("forgotBtn");
+
+const forgotModal =
+document.getElementById("forgotModal");
+
+const cancelForgot =
+document.getElementById("cancelForgot");
+
+const confirmForgot =
+document.getElementById("confirmForgot");
 
 
 /* =====================================================
    LOADING
 ===================================================== */
 
-const loading =
-document.getElementById(
-    "loadingOverlay"
-);
-
-
 function hideLoading(){
 
-    if(!loading){
+    if(!loadingScreen){
         return;
     }
 
-    loading.classList.add(
-        "hide"
-    );
+    loadingScreen.classList.add("hide");
 
-    setTimeout(()=>{
+}
 
-        loading.style.display =
-        "none";
+function setLoadingText(text){
 
-    },350);
+    if(loadingText){
+        loadingText.textContent = text;
+    }
 
 }
 
 
 /* =====================================================
-   AUTH CHECK
+   FIREBASE STATUS
 ===================================================== */
 
-onAuthStateChanged(
-    auth,
-    (user)=>{
+function setConnection(
+    online,
+    text,
+    checking=false
+){
 
-        if(!user){
+    const dot =
+    document.getElementById("statusDot");
 
-            hideLoading();
+    const status =
+    document.getElementById("firebaseStatus");
 
-            showToast(
-                "Admin login required",
-                "error"
-            );
+    if(!dot || !status){
+        return;
+    }
 
-            setTimeout(()=>{
+    dot.classList.remove(
+        "offline",
+        "checking"
+    );
 
-                location.replace(
-                    "admin.html"
-                );
+    if(checking){
 
-            },700);
+        dot.classList.add("checking");
 
-            return;
+    }
+    else if(!online){
 
-        }
+        dot.classList.add("offline");
 
+    }
 
-        if(
-            user.uid !==
-            ADMIN_UID
-        ){
+    status.textContent = text;
 
-            hideLoading();
-
-            showToast(
-                "Access Denied",
-                "error"
-            );
-
-            setTimeout(()=>{
-
-                location.replace(
-                    "dashboard.html"
-                );
-
-            },700);
-
-            return;
-
-        }
+}
 
 
-        adminVerified =
-        true;
+/* =====================================================
+   MESSAGE
+===================================================== */
 
-        hideLoading();
+function showMessage(
+    text,
+    type="error"
+){
+
+    if(!msg){
+        return;
+    }
+
+    msg.textContent = text;
+
+    msg.className =
+        type === "success"
+        ? "msg-success"
+        : type === "info"
+        ? "msg-info"
+        : type === "warning"
+        ? "msg-warning"
+        : "msg-error";
+
+}
+
+function clearMessage(){
+
+    msg.textContent="";
+    msg.className="";
+
+}
+
+
+/* =====================================================
+   PASSWORD TOGGLE
+===================================================== */
+
+togglePassword.addEventListener(
+    "click",
+    ()=>{
+
+        const isPassword =
+        passwordInput.type === "password";
+
+        passwordInput.type =
+        isPassword
+        ? "text"
+        : "password";
+
+        togglePassword.textContent =
+        isPassword
+        ? "🙈"
+        : "👁️";
 
     }
 );
 
 
 /* =====================================================
-   VALIDATION
+   CAPS LOCK
 ===================================================== */
 
-function validateTournament(){
-
-    const title =
-    $("title")
-    .value
-    .trim();
-
-
-    const image =
-    $("image")
-    .value
-    .trim();
-
-
-    const mode =
-    document.querySelector(
-        'input[name="gameMode"]:checked'
-    )?.value || "solo";
-
-
-    const entry =
-    Number(
-        $("entry").value || 0
-    );
-
-
-    const total =
-    Number(
-        $("total").value || 0
-    );
-
-
-    const date =
-    $("date").value;
-
-
-    const time =
-    $("time").value;
-
-
-    /*
-       IMPORTANT:
-       Get ALL selected maps.
-       Rondo bhi yahi se milega.
-    */
-
-    const maps =
-    Array.from(
-        document.querySelectorAll(
-            'input[name="maps"]:checked'
-        )
-    ).map(
-        checkbox => checkbox.value
-    );
-
-
-    if(!title){
-
-        throw new Error(
-            "Tournament title required"
-        );
-
-    }
-
-
-    if(title.length < 3){
-
-        throw new Error(
-            "Tournament title is too short"
-        );
-
-    }
-
-
-    if(image){
-
-        try{
-
-            new URL(image);
-
-        }catch{
-
-            throw new Error(
-                "Invalid banner image URL"
-            );
-
-        }
-
-    }
-
-
-    if(
-        !Number.isFinite(entry) ||
-        entry < 0
-    ){
-
-        throw new Error(
-            "Invalid entry fee"
-        );
-
-    }
-
-
-    if(
-        !Number.isFinite(total) ||
-        total < 1
-    ){
-
-        throw new Error(
-            "Total slots must be at least 1"
-        );
-
-    }
-
-
-    if(!date){
-
-        throw new Error(
-            "Tournament date required"
-        );
-
-    }
-
-
-    if(!time){
-
-        throw new Error(
-            "Tournament time required"
-        );
-
-    }
-
-
-    const selectedDateTime =
-    new Date(
-        `${date}T${time}`
-    );
-
-
-    if(
-        Number.isNaN(
-            selectedDateTime.getTime()
-        )
-    ){
-
-        throw new Error(
-            "Invalid tournament date/time"
-        );
-
-    }
-
-
-    if(
-        selectedDateTime.getTime() <
-        Date.now() - 60000
-    ){
-
-        throw new Error(
-            "Tournament date/time cannot be in the past"
-        );
-
-    }
-
-
-    /*
-       Maps required for
-       SOLO / DUO / SQUAD.
-    */
-
-    if(
-        mode !== "tdm" &&
-        maps.length === 0
-    ){
-
-        throw new Error(
-            "Please select at least one map"
-        );
-
-    }
-
-
-    if(mode !== "tdm"){
-
-        const first =
-        Number(
-            $("firstPrize")
-            .value || 0
-        );
-
-
-        const second =
-        Number(
-            $("secondPrize")
-            .value || 0
-        );
-
-
-        const third =
-        Number(
-            $("thirdPrize")
-            .value || 0
-        );
-
-
-        const fourth =
-        Number(
-            $("fourthPrize")
-            .value || 0
-        );
-
-
-        const fifth =
-        Number(
-            $("fifthPrize")
-            .value || 0
-        );
-
+passwordInput.addEventListener(
+    "keyup",
+    (event)=>{
 
         if(
-            first < 0 ||
-            second < 0 ||
-            third < 0 ||
-            fourth < 0 ||
-            fifth < 0
+            event.getModifierState &&
+            event.getModifierState("CapsLock")
         ){
 
-            throw new Error(
-                "Prize amount cannot be negative"
-            );
+            capsWarning.style.display =
+            "block";
+
+        }
+        else{
+
+            capsWarning.style.display =
+            "none";
 
         }
 
     }
+);
 
 
-    return {
+/* =====================================================
+   INPUT
+===================================================== */
 
-        title,
-        image,
-        mode,
-        entry,
-        total,
-        date,
-        time,
-        maps
+emailInput.addEventListener(
+    "input",
+    ()=>{
 
-    };
+        emailInput.classList.remove("input-error");
+        clearMessage();
+
+    }
+);
+
+passwordInput.addEventListener(
+    "input",
+    ()=>{
+
+        passwordInput.classList.remove("input-error");
+        clearMessage();
+
+    }
+);
+
+
+/* =====================================================
+   EMAIL VALIDATION
+===================================================== */
+
+function isValidEmail(email){
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(email);
 
 }
 
 
 /* =====================================================
-   SAVE TOURNAMENT
+   LOGIN LOADING
 ===================================================== */
 
-$("saveBtn")
-.addEventListener(
-    "click",
-    async()=>{
+function setLoginLoading(loading){
 
-        if(saving){
+    if(loading){
+
+        loginBtn.disabled = true;
+
+        loginBtn.innerHTML =
+        '<span class="btn-spinner"></span> VERIFYING ADMIN...';
+
+    }
+    else{
+
+        loginBtn.disabled = false;
+
+        loginBtn.textContent =
+        "LOGIN TO ADMIN PANEL";
+
+    }
+
+}
+
+
+/* =====================================================
+   ADMIN LOGIN
+===================================================== */
+
+async function login(){
+
+    if(!auth){
+
+        showMessage(
+            "Firebase is not initialized."
+        );
+
+        return;
+
+    }
+
+    if(loginBtn.disabled){
+        return;
+    }
+
+    const email =
+    emailInput.value
+        .trim()
+        .toLowerCase();
+
+    const password =
+    passwordInput.value;
+
+
+    if(!email){
+
+        emailInput.classList.add("input-error");
+
+        showMessage(
+            "Please enter admin email."
+        );
+
+        emailInput.focus();
+
+        return;
+
+    }
+
+
+    if(!isValidEmail(email)){
+
+        emailInput.classList.add("input-error");
+
+        showMessage(
+            "Please enter a valid email address."
+        );
+
+        emailInput.focus();
+
+        return;
+
+    }
+
+
+    if(!password){
+
+        passwordInput.classList.add("input-error");
+
+        showMessage(
+            "Please enter admin password."
+        );
+
+        passwordInput.focus();
+
+        return;
+
+    }
+
+
+    setLoginLoading(true);
+
+    showMessage(
+        "Authenticating Firebase account...",
+        "info"
+    );
+
+
+    try{
+
+        const result =
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+
+        const user =
+        result.user;
+
+
+        if(
+            !user ||
+            user.uid !== ADMIN_UID
+        ){
+
+            await signOut(auth);
+
+            showMessage(
+                "Access denied. This account is not authorized as admin."
+            );
+
+            setLoginLoading(false);
+
             return;
+
         }
 
 
-        if(!adminVerified){
+        showMessage(
+            "✓ Admin verified. Opening dashboard...",
+            "success"
+        );
 
-            showToast(
-                "Admin verification pending",
-                "error"
+        loginBtn.innerHTML =
+        "✓ ADMIN VERIFIED";
+
+        setLoadingText(
+            "Admin verified. Opening dashboard..."
+        );
+
+
+        setTimeout(
+            ()=>{
+
+                location.replace(
+                    ADMIN_DASHBOARD
+                );
+
+            },
+            450
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "Admin login error:",
+            error
+        );
+
+        let message =
+        "Login failed. Please try again.";
+
+
+        switch(error.code){
+
+            case "auth/invalid-credential":
+
+                message =
+                "Invalid email or password.";
+
+                break;
+
+            case "auth/invalid-email":
+
+                message =
+                "Please enter a valid email address.";
+
+                break;
+
+            case "auth/user-disabled":
+
+                message =
+                "This Firebase account is disabled.";
+
+                break;
+
+            case "auth/too-many-requests":
+
+                message =
+                "Too many login attempts. Try again later.";
+
+                break;
+
+            case "auth/network-request-failed":
+
+                message =
+                "Network error. Check your internet connection.";
+
+                break;
+
+            case "auth/operation-not-allowed":
+
+                message =
+                "Email/password authentication is disabled.";
+
+                break;
+
+            case "auth/user-not-found":
+
+                message =
+                "Admin account was not found.";
+
+                break;
+
+            case "auth/wrong-password":
+
+                message =
+                "Incorrect password.";
+
+                break;
+
+        }
+
+
+        showMessage(message);
+
+        setLoginLoading(false);
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGIN EVENTS
+===================================================== */
+
+loginBtn.addEventListener(
+    "click",
+    login
+);
+
+emailInput.addEventListener(
+    "keydown",
+    (event)=>{
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            login();
+
+        }
+
+    }
+);
+
+passwordInput.addEventListener(
+    "keydown",
+    (event)=>{
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            login();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   FORGOT PASSWORD
+===================================================== */
+
+function openForgotModal(){
+
+    const email =
+    emailInput.value.trim();
+
+    if(!email){
+
+        emailInput.classList.add("input-error");
+
+        showMessage(
+            "Enter your admin email first."
+        );
+
+        emailInput.focus();
+
+        return;
+
+    }
+
+
+    if(!isValidEmail(email)){
+
+        emailInput.classList.add("input-error");
+
+        showMessage(
+            "Enter a valid admin email."
+        );
+
+        emailInput.focus();
+
+        return;
+
+    }
+
+
+    forgotModal.classList.add("show");
+
+}
+
+function closeForgotModal(){
+
+    forgotModal.classList.remove("show");
+
+}
+
+forgotBtn.addEventListener(
+    "click",
+    openForgotModal
+);
+
+cancelForgot.addEventListener(
+    "click",
+    closeForgotModal
+);
+
+
+/* =====================================================
+   PASSWORD RESET
+===================================================== */
+
+confirmForgot.addEventListener(
+    "click",
+    async ()=>{
+
+        const email =
+        emailInput.value
+            .trim()
+            .toLowerCase();
+
+
+        if(!isValidEmail(email)){
+
+            closeForgotModal();
+
+            showMessage(
+                "Enter a valid admin email."
             );
 
             return;
@@ -2909,428 +1925,300 @@ $("saveBtn")
         }
 
 
-        const btn =
-        $("saveBtn");
+        confirmForgot.disabled = true;
+
+        confirmForgot.textContent =
+        "Sending...";
 
 
         try{
 
-            saving =
-            true;
-
-            btn.disabled =
-            true;
-
-            btn.innerText =
-            "⏳ SAVING...";
-
-
-            /*
-               Validate form
-            */
-
-            const form =
-            validateTournament();
-
-
-            /* =========================================
-               PRIZE VALUES
-            ========================================= */
-
-            let prize =
-            0;
-
-            let firstPrize =
-            0;
-
-            let secondPrize =
-            0;
-
-            let thirdPrize =
-            0;
-
-            let fourthPrize =
-            0;
-
-            let fifthPrize =
-            0;
-
-
-            let tdmFormat =
-            "";
-
-            let winningAmount =
-            0;
-
-
-            if(
-                form.mode ===
-                "tdm"
-            ){
-
-                tdmFormat =
-                $("tdmFormat")
-                .value;
-
-
-                winningAmount =
-                Number(
-                    $("tdmReward")
-                    .value || 0
-                );
-
-
-                prize =
-                winningAmount;
-
-            }else{
-
-                firstPrize =
-                Number(
-                    $("firstPrize")
-                    .value || 0
-                );
-
-
-                secondPrize =
-                Number(
-                    $("secondPrize")
-                    .value || 0
-                );
-
-
-                thirdPrize =
-                Number(
-                    $("thirdPrize")
-                    .value || 0
-                );
-
-
-                fourthPrize =
-                Number(
-                    $("fourthPrize")
-                    .value || 0
-                );
-
-
-                fifthPrize =
-                Number(
-                    $("fifthPrize")
-                    .value || 0
-                );
-
-
-                prize =
-                firstPrize +
-                secondPrize +
-                thirdPrize +
-                fourthPrize +
-                fifthPrize;
-
-            }
-
-
-            /* =========================================
-               STATUS
-            ========================================= */
-
-            const selectedStatus =
-            $("status")
-            .value;
-
-
-            /* =========================================
-               NEW MATCH ID
-            ========================================= */
-
-            const matchRef =
-            push(
-                ref(
-                    db,
-                    "matches"
-                )
+            await sendPasswordResetEmail(
+                auth,
+                email
             );
 
 
-            const tournamentId =
-            matchRef.key;
-
-
-            const now =
-            Date.now();
-
-
-            /* =========================================
-               MAP FIX
-            ========================================= */
-
-            const selectedMaps =
-            form.maps;
-
-
-            /*
-              IMPORTANT:
-
-              maps:
-              ["Erangel","Rondo"]
-
-              map:
-              "Erangel, Rondo"
-
-              mapList:
-              ["Erangel","Rondo"]
-
-              firstMap:
-              "Erangel"
-
-              Isse old aur new dono UI
-              compatibility maintain hogi.
-            */
-
-            const mapsString =
-            selectedMaps.join(", ");
-
-
-            const firstMap =
-            selectedMaps.length
-            ? selectedMaps[0]
-            : "";
-
-
-            /* =========================================
-               TOURNAMENT DATA
-            ========================================= */
-
-            const data = {
-
-                id:
-                tournamentId,
-
-
-                title:
-                form.title,
-
-
-                name:
-                form.title,
-
-
-                image:
-                form.image,
-
-
-                type:
-                form.mode,
-
-
-                mode:
-                form.mode,
-
-
-                /*
-                   ALL SELECTED MAPS
-                */
-
-                maps:
-                selectedMaps,
-
-
-                /*
-                   OLD COMPATIBILITY FIELD
-                   NOW STORES ALL MAPS
-                */
-
-                map:
-                mapsString,
-
-
-                /*
-                   EXTRA COMPATIBILITY
-                */
-
-                mapList:
-                selectedMaps,
-
-
-                firstMap:
-                firstMap,
-
-
-                entry:
-                form.entry,
-
-
-                entryFee:
-                form.entry,
-
-
-                total:
-                form.total,
-
-
-                totalSlots:
-                form.total,
-
-
-                maxSlots:
-                form.total,
-
-
-                booked:
-                0,
-
-
-                bookedSlots:
-                0,
-
-
-                date:
-                form.date,
-
-
-                time:
-                form.time,
-
-
-                status:
-                selectedStatus,
-
-
-                prize:
-                prize,
-
-
-                firstPrize:
-                firstPrize,
-
-
-                secondPrize:
-                secondPrize,
-
-
-                thirdPrize:
-                thirdPrize,
-
-
-                fourthPrize:
-                fourthPrize,
-
-
-                fifthPrize:
-                fifthPrize,
-
-
-                createdAt:
-                now,
-
-
-                updatedAt:
-                now,
-
-
-                createdBy:
-                ADMIN_UID
-
-            };
-
-
-            /* =========================================
-               TDM DATA
-            ========================================= */
-
-            if(
-                form.mode ===
-                "tdm"
-            ){
-
-                data.tdmFormat =
-                tdmFormat;
-
-
-                data.winningAmount =
-                winningAmount;
-
-            }
-
-
-            /* =========================================
-               SAVE
-            ========================================= */
-
-            await set(
-                matchRef,
-                data
+            closeForgotModal();
+
+            showMessage(
+                "Password reset link sent to your email.",
+                "success"
             );
-
-
-            console.log(
-                "Tournament Saved:",
-                data
-            );
-
-
-            /* =========================================
-               SUCCESS
-            ========================================= */
-
-            showToast(
-                "Tournament created successfully"
-            );
-
-
-            btn.innerText =
-            "✓ CREATED";
-
-
-            /*
-               IMPORTANT:
-               Redirect to exact page requested.
-            */
-
-            setTimeout(()=>{
-
-                location.replace(
-                    "admin-tournaments.html"
-                );
-
-            },700);
-
 
         }
         catch(error){
 
             console.error(
-                "Create Tournament Error:",
+                "Password reset error:",
                 error
             );
 
-
-            showToast(
-                error?.message ||
-                "Failed to create tournament",
-                "error"
-            );
+            let message =
+            "Unable to send reset link.";
 
 
-            btn.disabled =
-            false;
+            switch(error.code){
+
+                case "auth/user-not-found":
+
+                    message =
+                    "No Firebase account found for this email.";
+
+                    break;
+
+                case "auth/invalid-email":
+
+                    message =
+                    "Invalid email address.";
+
+                    break;
+
+                case "auth/too-many-requests":
+
+                    message =
+                    "Too many requests. Try again later.";
+
+                    break;
+
+            }
 
 
-            btn.innerText =
-            "🚀 SAVE TOURNAMENT";
+            closeForgotModal();
 
-
-            saving =
-            false;
+            showMessage(message);
 
         }
+        finally{
+
+            confirmForgot.disabled = false;
+
+            confirmForgot.textContent =
+            "Send Reset Link";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   MODAL OUTSIDE CLICK
+===================================================== */
+
+forgotModal.addEventListener(
+    "click",
+    (event)=>{
+
+        if(event.target === forgotModal){
+
+            closeForgotModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ONLINE / OFFLINE
+===================================================== */
+
+window.addEventListener(
+    "online",
+    ()=>{
+
+        setConnection(
+            true,
+            "Internet connection available"
+        );
+
+    }
+);
+
+window.addEventListener(
+    "offline",
+    ()=>{
+
+        setConnection(
+            false,
+            "You are offline"
+        );
+
+    }
+);
+
+
+/* =====================================================
+   FIREBASE AUTH STATE
+===================================================== */
+
+if(auth){
+
+    onAuthStateChanged(
+        auth,
+        async (user)=>{
+
+            try{
+
+                if(!user){
+
+                    setConnection(
+                        navigator.onLine,
+                        navigator.onLine
+                        ? "Firebase Authentication Ready"
+                        : "You are offline"
+                    );
+
+                    setLoadingText(
+                        "Admin Login Ready"
+                    );
+
+                    setTimeout(
+                        hideLoading,
+                        350
+                    );
+
+                    return;
+
+                }
+
+
+                if(
+                    user.uid === ADMIN_UID
+                ){
+
+                    setConnection(
+                        true,
+                        "Admin session verified"
+                    );
+
+                    setLoadingText(
+                        "Admin session verified..."
+                    );
+
+                    showMessage(
+                        "Admin session found. Opening dashboard...",
+                        "success"
+                    );
+
+
+                    setTimeout(
+                        ()=>{
+
+                            location.replace(
+                                ADMIN_DASHBOARD
+                            );
+
+                        },
+                        450
+                    );
+
+                    return;
+
+                }
+
+
+                await signOut(auth);
+
+                setConnection(
+                    true,
+                    "Firebase Authentication Ready"
+                );
+
+                setLoadingText(
+                    "Admin Login Ready"
+                );
+
+                setTimeout(
+                    hideLoading,
+                    300
+                );
+
+            }
+            catch(error){
+
+                console.error(
+                    "Auth state error:",
+                    error
+                );
+
+                setLoadingText(
+                    "Authentication error"
+                );
+
+                setTimeout(
+                    hideLoading,
+                    500
+                );
+
+            }
+
+        },
+        (error)=>{
+
+            console.error(
+                "Firebase auth error:",
+                error
+            );
+
+            setConnection(
+                false,
+                "Firebase authentication error"
+            );
+
+            setLoadingText(
+                "Authentication error"
+            );
+
+            setTimeout(
+                hideLoading,
+                700
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   INITIAL NETWORK STATUS
+===================================================== */
+
+if(!navigator.onLine){
+
+    setConnection(
+        false,
+        "You are offline"
+    );
+
+}
+else{
+
+    setConnection(
+        true,
+        "Connecting to Firebase...",
+        true
+    );
+
+}
+
+
+/* =====================================================
+   PREVENT SUBMIT
+===================================================== */
+
+document.addEventListener(
+    "submit",
+    (event)=>{
+
+        event.preventDefault();
 
     }
 );
 
 </script>
 
-
 </body>
-
 </html>
