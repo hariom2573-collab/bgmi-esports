@@ -1,22 +1,30 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 
 <meta name="theme-color" content="#050B18">
+<meta name="color-scheme" content="dark">
 
 <title>BGMI Admin Dashboard</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
 
 <style>
+
+/* =====================================================
+   RESET
+===================================================== */
 
 *{
     margin:0;
@@ -26,51 +34,144 @@ content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no
     -webkit-tap-highlight-color:transparent;
 }
 
-html,
-body{
+html{
     width:100%;
     min-height:100%;
+    background:#050B18;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    -webkit-text-size-adjust:100%;
 }
 
 body{
+    width:100%;
+    min-width:0;
+
+    min-height:100vh;
+    min-height:100dvh;
+
     background:#050B18;
     color:#fff;
+
     overflow-x:hidden;
+    overflow-y:auto;
+
+    padding:0;
+
+    /*
+      IMPORTANT:
+      Bottom navigation fixed hai.
+      Isliye extra bottom space diya gaya hai.
+    */
+    padding-bottom:
+        max(
+            120px,
+            calc(120px + env(safe-area-inset-bottom))
+        );
+
+    -webkit-overflow-scrolling:touch;
 }
+
+button{
+    font-family:inherit;
+}
+
+button,
+.action,
+.nav-item{
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+img,
+video,
+iframe{
+    max-width:100%;
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
 
 body::before{
     content:"";
+
     position:fixed;
     inset:0;
-    z-index:-2;
+
+    z-index:-3;
+    pointer-events:none;
 
     background:
     radial-gradient(
         circle at 0% 0%,
-        #22c55e22,
+        rgba(34,197,94,.16),
         transparent 32%
     ),
     radial-gradient(
         circle at 100% 0%,
-        #2563eb22,
+        rgba(37,99,235,.16),
         transparent 32%
     ),
     radial-gradient(
         circle at 50% 100%,
-        #9333ea18,
-        transparent 35%
+        rgba(147,51,234,.12),
+        transparent 36%
     ),
     #050B18;
 }
 
-/* ================================
-   LOADING
-================================ */
-
-#loadingScreen{
+body::after{
+    content:"";
 
     position:fixed;
     inset:0;
+
+    pointer-events:none;
+
+    z-index:-2;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,.015) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,.015) 1px,
+        transparent 1px
+    );
+
+    background-size:40px 40px;
+
+    mask-image:
+    linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
+
+    -webkit-mask-image:
+    linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+#loadingScreen{
+    position:fixed;
+    inset:0;
+
+    z-index:99999;
 
     display:flex;
     flex-direction:column;
@@ -79,87 +180,81 @@ body::before{
 
     background:#050B18;
 
-    z-index:99999;
-
-    opacity:1;
-    visibility:visible;
-
-    transition:
-    opacity .3s ease,
-    visibility .3s ease;
+    transition:.35s ease;
 }
 
 #loadingScreen.hide{
-
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-
 }
 
 .loading-logo{
-
-    width:78px;
-    height:78px;
+    width:82px;
+    height:82px;
 
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
-    border-radius:24px;
+    border-radius:25px;
 
     background:
     linear-gradient(
         145deg,
-        #22c55e22,
-        #2563eb22
+        rgba(34,197,94,.18),
+        rgba(37,99,235,.18)
     );
 
-    border:1px solid #ffffff18;
+    border:1px solid rgba(255,255,255,.1);
 
-    font-size:38px;
+    font-size:40px;
 
     box-shadow:
-    0 0 35px #22c55e18;
+    0 0 45px rgba(34,197,94,.12);
 
-    animation:pulseLogo 1.3s infinite;
+    animation:logoPulse 1.4s infinite;
 }
 
-@keyframes pulseLogo{
+@keyframes logoPulse{
 
     0%,100%{
         transform:scale(1);
     }
 
     50%{
-        transform:scale(1.06);
+        transform:scale(1.07);
     }
+}
 
+.loading-title{
+    margin-top:18px;
+
+    font-size:18px;
+    font-weight:800;
 }
 
 .loading-text{
+    margin-top:5px;
 
-    margin-top:18px;
+    color:#64748b;
 
-    color:#94a3b8;
-
-    font-size:13px;
-    font-weight:600;
+    font-size:11px;
 }
 
 .spinner{
-
     width:30px;
     height:30px;
 
     margin-top:18px;
 
-    border:3px solid #ffffff12;
+    border:3px solid rgba(255,255,255,.1);
+
     border-top-color:#22c55e;
 
     border-radius:50%;
 
-    animation:spin .8s linear infinite;
+    animation:spin .75s linear infinite;
 }
 
 @keyframes spin{
@@ -170,129 +265,190 @@ body::before{
 
 }
 
-/* ================================
+
+/* =====================================================
    APP
-================================ */
+===================================================== */
 
 .app{
-
     width:100%;
-    max-width:520px;
+    max-width:540px;
 
-    margin:auto;
+    min-height:100vh;
+    min-height:100dvh;
 
-    padding:
-    16px
-    16px
-    45px;
+    margin:0 auto;
 
+    padding-top:14px;
+    padding-left:14px;
+    padding-right:14px;
+
+    /*
+      Extra space so the final content
+      can scroll above fixed bottom nav.
+    */
+    padding-bottom:
+        max(
+            155px,
+            calc(155px + env(safe-area-inset-bottom))
+        );
 }
 
-/* ================================
-   HEADER
-================================ */
 
-.header{
+/* =====================================================
+   TOP HEADER
+===================================================== */
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-bottom:15px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+
+    gap:11px;
+
+    min-width:0;
+}
+
+.brand-icon{
+    width:45px;
+    height:45px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
 
     background:
     linear-gradient(
         145deg,
-        #111827,
-        #0b1220
+        rgba(34,197,94,.2),
+        rgba(37,99,235,.18)
     );
 
-    border:1px solid #ffffff12;
-
-    border-radius:24px;
-
-    padding:20px;
-
-    box-shadow:
-    0 15px 40px #0005;
-
-    margin-bottom:14px;
-}
-
-.header-top{
-
-    display:flex;
-
-    align-items:flex-start;
-
-    justify-content:space-between;
-
-    gap:12px;
-}
-
-.header-title{
+    border:1px solid rgba(255,255,255,.08);
 
     font-size:22px;
 
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.25);
+}
+
+.brand-title{
+    font-size:17px;
     font-weight:800;
-
-    letter-spacing:.3px;
 }
 
-.header-subtitle{
+.brand-sub{
+    margin-top:2px;
 
-    margin-top:4px;
+    color:#64748b;
 
-    color:#94a3b8;
-
-    font-size:11px;
+    font-size:9px;
+    font-weight:600;
 }
 
-.admin-badge{
+.top-actions{
+    display:flex;
+    gap:8px;
 
     flex-shrink:0;
-
-    padding:7px 11px;
-
-    border-radius:20px;
-
-    background:#22c55e18;
-
-    border:1px solid #22c55e55;
-
-    color:#22c55e;
-
-    font-size:10px;
-
-    font-weight:800;
 }
 
-.header-status{
+.icon-btn{
+    width:42px;
+    height:42px;
 
     display:flex;
+    justify-content:center;
+    align-items:center;
 
+    border:none;
+    border-radius:14px;
+
+    background:#111827;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#fff;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.icon-btn:active{
+    transform:scale(.92);
+}
+
+
+/* =====================================================
+   CONNECTION
+===================================================== */
+
+.connection{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:10px;
+
+    width:100%;
+
+    padding:10px 13px;
+
+    margin-bottom:14px;
+
+    border-radius:15px;
+
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.07);
+}
+
+.connection-left{
+    display:flex;
     align-items:center;
 
     gap:8px;
 
-    margin-top:15px;
-
-    padding-top:13px;
-
-    border-top:1px solid #ffffff0d;
-
-    color:#94a3b8;
-
-    font-size:10px;
+    min-width:0;
 }
 
-.live-dot{
-
+.connection-dot{
     width:8px;
     height:8px;
+
+    flex-shrink:0;
 
     border-radius:50%;
 
     background:#22c55e;
 
     box-shadow:
-    0 0 10px #22c55e;
+    0 0 12px rgba(34,197,94,.8);
 
     animation:livePulse 1.5s infinite;
+}
+
+.connection-dot.offline{
+    background:#ef4444;
+
+    box-shadow:
+    0 0 12px rgba(239,68,68,.7);
 }
 
 @keyframes livePulse{
@@ -303,69 +459,164 @@ body::before{
 
 }
 
-/* ================================
-   LOGOUT
-================================ */
+.connection-text{
+    color:#94a3b8;
 
-.logout-btn{
+    font-size:9px;
+    font-weight:600;
 
-    width:100%;
+    white-space:nowrap;
 
-    height:48px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
 
-    margin-bottom:16px;
+.sync-time{
+    color:#475569;
 
-    border:none;
+    font-size:8px;
 
-    border-radius:15px;
+    white-space:nowrap;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:20px;
+
+    margin-bottom:14px;
+
+    border-radius:24px;
 
     background:
     linear-gradient(
         135deg,
-        #ef4444,
-        #dc2626
+        rgba(17,24,39,.98),
+        rgba(9,18,34,.98)
     );
 
-    color:#fff;
-
-    font-size:14px;
-    font-weight:800;
-
-    cursor:pointer;
+    border:1px solid rgba(255,255,255,.08);
 
     box-shadow:
-    0 8px 20px #ef444422;
-
-    transition:.2s;
+    0 18px 45px rgba(0,0,0,.25);
 }
 
-.logout-btn:active{
+.hero::before{
+    content:"";
 
-    transform:scale(.98);
+    position:absolute;
 
+    width:160px;
+    height:160px;
+
+    right:-70px;
+    top:-70px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(34,197,94,.18),
+        transparent 70%
+    );
 }
 
-/* ================================
+.hero-content{
+    position:relative;
+
+    z-index:1;
+
+    min-width:0;
+}
+
+.hero-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:10px;
+}
+
+.hero-title{
+    min-width:0;
+
+    font-size:21px;
+    font-weight:800;
+
+    overflow-wrap:anywhere;
+}
+
+.hero-sub{
+    margin-top:4px;
+
+    color:#64748b;
+
+    font-size:10px;
+}
+
+.admin-badge{
+    flex-shrink:0;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    background:rgba(34,197,94,.1);
+
+    border:1px solid rgba(34,197,94,.25);
+
+    color:#22c55e;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+.hero-bottom{
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:18px;
+
+    color:#94a3b8;
+
+    font-size:9px;
+}
+
+
+/* =====================================================
    STATS
-================================ */
+===================================================== */
 
 .stats-grid{
-
     display:grid;
 
     grid-template-columns:
-    repeat(2,1fr);
+    repeat(2,minmax(0,1fr));
 
-    gap:12px;
+    gap:11px;
 
     margin-bottom:14px;
 }
 
 .stat-card{
+    position:relative;
 
-    min-height:145px;
+    min-width:0;
+    min-height:132px;
 
-    padding:17px;
+    padding:16px;
+
+    overflow:hidden;
 
     border-radius:20px;
 
@@ -373,40 +624,62 @@ body::before{
     linear-gradient(
         145deg,
         #111827,
-        #0d1524
+        #0b1220
     );
 
-    border:1px solid #ffffff10;
+    border:1px solid rgba(255,255,255,.07);
 
     box-shadow:
-    0 10px 25px #0003;
+    0 10px 25px rgba(0,0,0,.22);
+}
+
+.stat-card::after{
+    content:"";
+
+    position:absolute;
+
+    width:75px;
+    height:75px;
+
+    right:-35px;
+    bottom:-35px;
+
+    border-radius:50%;
+
+    background:rgba(34,197,94,.06);
 }
 
 .stat-icon{
-
-    font-size:24px;
-
-    margin-bottom:12px;
+    font-size:23px;
 }
 
 .stat-label{
+    margin-top:11px;
 
-    color:#94a3b8;
+    color:#64748b;
 
-    font-size:9px;
+    font-size:8px;
+    font-weight:800;
 
-    font-weight:700;
-
-    letter-spacing:.6px;
+    letter-spacing:.7px;
 }
 
 .stat-value{
+    margin-top:3px;
 
-    margin-top:5px;
-
-    font-size:27px;
-
+    font-size:26px;
     font-weight:800;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.stat-extra{
+    margin-top:3px;
+
+    color:#475569;
+
+    font-size:8px;
 }
 
 .green{
@@ -429,121 +702,351 @@ body::before{
     color:#f59e0b;
 }
 
-/* ================================
+.cyan{
+    color:#06b6d4;
+}
+
+
+/* =====================================================
    SECTION
-================================ */
+===================================================== */
 
 .section{
+    width:100%;
 
-    margin-top:14px;
+    padding:17px;
+
+    margin-bottom:14px;
+
+    border-radius:22px;
 
     background:
     linear-gradient(
         145deg,
-        #111827,
-        #0d1524
+        rgba(17,24,39,.96),
+        rgba(10,18,31,.96)
     );
 
-    border:1px solid #ffffff10;
-
-    border-radius:22px;
-
-    padding:18px;
+    border:1px solid rgba(255,255,255,.07);
 
     box-shadow:
-    0 10px 30px #0003;
+    0 10px 30px rgba(0,0,0,.2);
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:15px;
 }
 
 .section-title{
+    min-width:0;
 
-    font-size:15px;
-
+    font-size:14px;
     font-weight:800;
-
-    margin-bottom:16px;
 }
 
-/* ================================
-   ANALYTICS
-================================ */
+.section-link{
+    flex-shrink:0;
 
-.analytics-row{
+    color:#22c55e;
 
+    border:none;
+    background:none;
+
+    font-size:9px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   TODAY
+===================================================== */
+
+.today-grid{
     display:grid;
 
     grid-template-columns:
-    repeat(4,1fr);
+    repeat(3,minmax(0,1fr));
 
-    border:1px solid #ffffff0c;
-
-    border-radius:16px;
-
-    overflow:hidden;
-
-    background:#0b1220;
+    gap:8px;
 }
 
-.analytics-item{
+.today-card{
+    min-width:0;
+
+    padding:13px 7px;
 
     text-align:center;
 
-    padding:14px 5px;
+    border-radius:15px;
 
-    border-right:1px solid #ffffff0c;
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.06);
 }
 
-.analytics-item:last-child{
-
-    border-right:none;
-
-}
-
-.analytics-number{
-
-    font-size:20px;
-
+.today-number{
+    font-size:17px;
     font-weight:800;
 }
 
-.analytics-label{
-
+.today-label{
     margin-top:3px;
 
     color:#64748b;
 
-    font-size:8px;
-
+    font-size:7px;
     font-weight:700;
 }
 
-/* ================================
+
+/* =====================================================
+   ANALYTICS
+===================================================== */
+
+.analytics{
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,minmax(0,1fr));
+
+    width:100%;
+
+    overflow:hidden;
+
+    border-radius:16px;
+
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.analytics-item{
+    min-width:0;
+
+    padding:13px 4px;
+
+    text-align:center;
+
+    border-right:
+    1px solid rgba(255,255,255,.06);
+}
+
+.analytics-item:last-child{
+    border-right:none;
+}
+
+.analytics-number{
+    font-size:18px;
+    font-weight:800;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.analytics-label{
+    margin-top:3px;
+
+    color:#64748b;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+
+/* =====================================================
    PROGRESS
-================================ */
+===================================================== */
 
-.progress-wrap{
-
-    margin-top:17px;
+.progress-area{
+    margin-top:16px;
 }
 
 .progress-head{
-
     display:flex;
-
     justify-content:space-between;
+
+    gap:10px;
+
+    margin-bottom:7px;
 
     color:#94a3b8;
 
-    font-size:10px;
-
+    font-size:9px;
     font-weight:600;
-
-    margin-bottom:8px;
 }
 
 .progress{
+    width:100%;
+    height:8px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:#020617;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #22c55e,
+        #3b82f6,
+        #a855f7
+    );
+
+    transition:width .6s ease;
+}
+
+
+/* =====================================================
+   REVENUE
+===================================================== */
+
+.revenue-main{
+    padding:20px 12px;
+
+    text-align:center;
+
+    border-radius:19px;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(34,197,94,.12),
+        transparent 70%
+    );
+
+    border:1px solid rgba(34,197,94,.1);
+}
+
+.revenue-label{
+    color:#64748b;
+
+    font-size:8px;
+    font-weight:800;
+
+    letter-spacing:.6px;
+}
+
+.revenue-value{
+    margin-top:4px;
+
+    color:#22c55e;
+
+    font-size:32px;
+    font-weight:800;
+
+    overflow-wrap:anywhere;
+}
+
+.revenue-sub{
+    margin-top:3px;
+
+    color:#475569;
+
+    font-size:8px;
+}
+
+.revenue-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+    gap:8px;
+
+    margin-top:10px;
+}
+
+.revenue-mini{
+    min-width:0;
+
+    padding:12px 5px;
+
+    text-align:center;
+
+    border-radius:14px;
+
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.revenue-mini-value{
+    font-size:13px;
+    font-weight:800;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.revenue-mini-label{
+    margin-top:2px;
+
+    color:#64748b;
+
+    font-size:7px;
+}
+
+
+/* =====================================================
+   SLOTS
+===================================================== */
+
+.slot-box{
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+    gap:10px;
+}
+
+.slot-card{
+    min-width:0;
+
+    padding:16px;
+
+    border-radius:17px;
+
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.slot-title{
+    color:#64748b;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+.slot-value{
+    margin-top:4px;
+
+    font-size:24px;
+    font-weight:800;
+}
+
+.slot-progress{
+    margin-top:10px;
 
     width:100%;
-    height:9px;
+    height:5px;
 
     background:#020617;
 
@@ -552,88 +1055,43 @@ body::before{
     overflow:hidden;
 }
 
-.progress-bar{
-
+.slot-progress-bar{
     width:0%;
     height:100%;
 
-    background:
-    linear-gradient(
-        90deg,
-        #22c55e,
-        #3b82f6
-    );
+    background:#f59e0b;
 
     border-radius:20px;
 
-    transition:width .5s ease;
+    transition:.5s;
 }
 
-/* ================================
-   REVENUE
-================================ */
-
-.revenue-box{
-
-    text-align:center;
-
-    padding:24px 15px;
-
-    border-radius:18px;
-
-    background:
-    radial-gradient(
-        circle at center,
-        #22c55e16,
-        transparent 70%
-    );
-
-    border:1px solid #22c55e12;
-}
-
-.revenue-label{
-
-    color:#94a3b8;
-
-    font-size:10px;
-
-    font-weight:700;
-}
-
-.revenue-value{
-
+.slot-percent{
     margin-top:5px;
-
-    color:#22c55e;
-
-    font-size:32px;
-
-    font-weight:800;
-}
-
-.revenue-sub{
-
-    margin-top:4px;
 
     color:#64748b;
 
-    font-size:9px;
+    font-size:7px;
 }
 
-/* ================================
-   REQUESTS
-================================ */
+
+/* =====================================================
+   WALLET REQUESTS
+===================================================== */
 
 .request-grid{
-
     display:grid;
 
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:
+    repeat(2,minmax(0,1fr));
 
-    gap:12px;
+    gap:10px;
 }
 
 .request-card{
+    position:relative;
+
+    min-width:0;
 
     padding:16px;
 
@@ -641,97 +1099,87 @@ body::before{
 
     background:#0b1220;
 
-    border:1px solid #ffffff0d;
+    border:1px solid rgba(255,255,255,.06);
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.request-card:active{
+    transform:scale(.97);
 }
 
 .request-top{
-
     display:flex;
 
     justify-content:space-between;
-
     align-items:center;
+
+    gap:6px;
 }
 
 .request-icon{
-
-    font-size:23px;
+    font-size:22px;
 }
 
 .pending-badge{
+    padding:5px 7px;
 
-    font-size:8px;
+    border-radius:20px;
 
-    font-weight:800;
+    background:rgba(245,158,11,.1);
+
+    border:1px solid rgba(245,158,11,.18);
 
     color:#f59e0b;
 
-    background:#f59e0b16;
-
-    border:1px solid #f59e0b30;
-
-    padding:5px 7px;
-
-    border-radius:15px;
+    font-size:7px;
+    font-weight:800;
 }
 
 .request-number{
+    margin-top:12px;
 
-    margin-top:13px;
-
-    font-size:28px;
-
+    font-size:27px;
     font-weight:800;
 }
 
 .request-label{
-
     margin-top:2px;
 
     color:#64748b;
 
-    font-size:9px;
-
-    font-weight:600;
+    font-size:8px;
 }
 
-/* ================================
-   SLOTS
-================================ */
 
-.slot-grid{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:12px;
-}
-
-/* ================================
-   ACTIONS
-================================ */
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
 
 .actions-grid{
-
     display:grid;
 
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:
+    repeat(2,minmax(0,1fr));
 
-    gap:12px;
+    gap:10px;
 }
 
 .action{
+    position:relative;
 
-    min-height:130px;
+    min-width:0;
+    min-height:125px;
 
-    padding:16px;
+    padding:15px;
 
     border-radius:18px;
 
     background:#0b1220;
 
-    border:1px solid #ffffff0d;
+    border:1px solid rgba(255,255,255,.06);
 
     cursor:pointer;
 
@@ -739,123 +1187,135 @@ body::before{
 }
 
 .action:active{
-
-    transform:scale(.97);
+    transform:scale(.96);
 
     background:#111c30;
 }
 
 .action-icon{
+    font-size:25px;
 
-    font-size:27px;
-
-    margin-bottom:12px;
+    margin-bottom:11px;
 }
 
 .action-title{
-
-    font-size:13px;
-
+    font-size:12px;
     font-weight:800;
+
+    overflow-wrap:anywhere;
 }
 
 .action-sub{
-
     margin-top:4px;
 
     color:#64748b;
 
-    font-size:9px;
+    font-size:8px;
 
-    line-height:1.4;
+    line-height:1.45;
 }
 
-/* ================================
+.action-badge{
+    position:absolute;
+
+    right:10px;
+    top:10px;
+
+    min-width:18px;
+    height:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:0 5px;
+
+    border-radius:20px;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    font-size:7px;
+    font-weight:800;
+}
+
+
+/* =====================================================
    ACTIVITY
-================================ */
+===================================================== */
 
 .activity{
-
     display:flex;
 
     align-items:center;
 
-    gap:12px;
+    gap:10px;
 
-    padding:12px 0;
+    width:100%;
 
-    border-bottom:1px solid #ffffff09;
+    padding:11px 0;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.05);
 }
 
 .activity:last-child{
-
     border-bottom:none;
 }
 
 .activity-icon{
-
-    width:40px;
-    height:40px;
+    width:39px;
+    height:39px;
 
     flex-shrink:0;
 
     display:flex;
-
-    justify-content:center;
     align-items:center;
+    justify-content:center;
 
     border-radius:13px;
 
-    background:#ffffff08;
+    background:#111827;
 
-    font-size:19px;
+    font-size:18px;
 }
 
 .activity-main{
-
     flex:1;
 
     min-width:0;
 }
 
 .activity-title{
-
-    font-size:11px;
-
+    font-size:10px;
     font-weight:700;
 
     white-space:nowrap;
 
     overflow:hidden;
-
     text-overflow:ellipsis;
 }
 
 .activity-time{
-
     margin-top:3px;
 
-    color:#64748b;
+    color:#475569;
 
-    font-size:9px;
+    font-size:8px;
 }
 
 .activity-amount{
+    flex-shrink:0;
 
     color:#22c55e;
 
-    font-size:11px;
-
+    font-size:10px;
     font-weight:800;
 }
 
-/* ================================
-   FOOTER
-================================ */
-
-.footer{
-
-    padding:25px 10px 5px;
+.empty{
+    padding:25px 10px;
 
     text-align:center;
 
@@ -864,17 +1324,291 @@ body::before{
     font-size:9px;
 }
 
-/* ================================
-   TOAST
-================================ */
 
-.toast{
+/* =====================================================
+   FOOTER
+===================================================== */
 
+.footer{
+    padding:
+    8px
+    5px
+    20px;
+
+    text-align:center;
+
+    color:#334155;
+
+    font-size:8px;
+}
+
+
+/* =====================================================
+   BOTTOM NAV
+===================================================== */
+
+.bottom-nav{
     position:fixed;
 
     left:50%;
 
-    bottom:25px;
+    bottom:
+    max(
+        10px,
+        env(safe-area-inset-bottom)
+    );
+
+    transform:translateX(-50%);
+
+    z-index:5000;
+
+    width:
+    min(
+        calc(100% - 20px),
+        510px
+    );
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,minmax(0,1fr));
+
+    padding:8px;
+
+    border-radius:20px;
+
+    background:
+    rgba(8,15,28,.96);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.45);
+}
+
+.nav-item{
+    position:relative;
+
+    min-width:0;
+    min-height:50px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:2px;
+
+    border:none;
+
+    background:none;
+
+    color:#475569;
+
+    cursor:pointer;
+
+    border-radius:14px;
+
+    transition:.2s;
+}
+
+.nav-item.active{
+    color:#22c55e;
+
+    background:
+    rgba(34,197,94,.08);
+}
+
+.nav-icon{
+    font-size:18px;
+}
+
+.nav-label{
+    font-size:7px;
+    font-weight:700;
+}
+
+.nav-badge{
+    position:absolute;
+
+    top:4px;
+    right:18px;
+
+    min-width:15px;
+    height:15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:0 4px;
+
+    border-radius:20px;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    font-size:6px;
+    font-weight:800;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    z-index:90000;
+
+    display:flex;
+
+    align-items:flex-end;
+    justify-content:center;
+
+    padding:15px;
+
+    background:rgba(0,0,0,.7);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.25s;
+}
+
+.modal.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+    width:100%;
+    max-width:510px;
+
+    max-height:
+    calc(
+        100dvh - 30px
+    );
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    border-radius:24px;
+
+    background:#111827;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transform:translateY(30px);
+
+    transition:.25s;
+
+    -webkit-overflow-scrolling:touch;
+}
+
+.modal.show .modal-box{
+    transform:translateY(0);
+}
+
+.modal-title{
+    font-size:16px;
+    font-weight:800;
+}
+
+.modal-text{
+    margin-top:7px;
+
+    color:#64748b;
+
+    font-size:10px;
+
+    line-height:1.5;
+}
+
+.modal-actions{
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+    gap:10px;
+
+    margin-top:18px;
+}
+
+.modal-btn{
+    min-width:0;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:13px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.cancel-btn{
+    background:#1e293b;
+    color:#fff;
+}
+
+.confirm-btn{
+    background:#ef4444;
+    color:#fff;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+
+    bottom:
+    calc(
+        82px +
+        env(safe-area-inset-bottom)
+    );
+
+    z-index:99999;
+
+    min-width:210px;
+    max-width:90%;
+
+    padding:12px 16px;
+
+    text-align:center;
+
+    border-radius:13px;
+
+    background:#111827;
+
+    border:
+    1px solid rgba(255,255,255,.1);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.5);
+
+    color:#fff;
+
+    font-size:10px;
+    font-weight:600;
 
     transform:
     translate(-50%,20px);
@@ -883,66 +1617,395 @@ body::before{
 
     pointer-events:none;
 
-    z-index:100000;
-
-    min-width:220px;
-
-    max-width:90%;
-
-    padding:13px 17px;
-
-    text-align:center;
-
-    border-radius:13px;
-
-    background:#111827;
-
-    border:1px solid #ffffff15;
-
-    box-shadow:0 15px 35px #0007;
-
-    color:#fff;
-
-    font-size:11px;
-
-    font-weight:600;
-
     transition:.25s;
 }
 
 .toast.show{
-
     opacity:1;
 
     transform:
     translate(-50%,0);
-
 }
 
-/* ================================
-   MOBILE
-================================ */
 
-@media(max-width:380px){
+/* =====================================================
+   MOBILE <= 480px
+===================================================== */
 
-    .app{
-        padding-left:12px;
-        padding-right:12px;
+@media(max-width:480px){
+
+    body{
+        padding-bottom:
+        max(
+            125px,
+            calc(125px + env(safe-area-inset-bottom))
+        );
     }
 
-    .header-title{
-        font-size:19px;
+    .app{
+        padding-top:12px;
+        padding-left:12px;
+        padding-right:12px;
+
+        padding-bottom:
+        max(
+            160px,
+            calc(160px + env(safe-area-inset-bottom))
+        );
+    }
+
+    .hero{
+        padding:18px;
+    }
+
+    .hero-title{
+        font-size:20px;
     }
 
     .stat-card{
-        min-height:135px;
+        min-height:125px;
+        padding:14px;
     }
 
-    .analytics-number{
-        font-size:17px;
+    .stat-value{
+        font-size:23px;
+    }
+
+    .section{
+        padding:15px;
+    }
+
+    .bottom-nav{
+        width:
+        calc(100% - 16px);
+
+        padding:7px;
+
+        border-radius:18px;
+    }
+
+    .nav-item{
+        min-height:49px;
+    }
+
+    .nav-badge{
+        right:13px;
     }
 
 }
+
+
+/* =====================================================
+   SMALL DEVICES <= 380px
+===================================================== */
+
+@media(max-width:380px){
+
+    body{
+        padding-bottom:
+        max(
+            128px,
+            calc(128px + env(safe-area-inset-bottom))
+        );
+    }
+
+    .app{
+        padding-left:11px;
+        padding-right:11px;
+
+        padding-bottom:
+        max(
+            165px,
+            calc(165px + env(safe-area-inset-bottom))
+        );
+    }
+
+    .hero{
+        padding:16px;
+    }
+
+    .hero-title{
+        font-size:19px;
+    }
+
+    .hero-sub{
+        font-size:9px;
+    }
+
+    .admin-badge{
+        padding:5px 8px;
+        font-size:7px;
+    }
+
+    .stat-card{
+        min-height:120px;
+        padding:13px;
+    }
+
+    .stat-icon{
+        font-size:21px;
+    }
+
+    .stat-value{
+        font-size:22px;
+    }
+
+    .analytics-number{
+        font-size:16px;
+    }
+
+    .analytics-label{
+        font-size:6px;
+    }
+
+    .action{
+        min-height:118px;
+        padding:13px;
+    }
+
+    .action-title{
+        font-size:11px;
+    }
+
+    .today-card{
+        padding:11px 5px;
+    }
+
+    .today-number{
+        font-size:16px;
+    }
+
+    .slot-card{
+        padding:14px;
+    }
+
+    .slot-value{
+        font-size:22px;
+    }
+
+    .revenue-value{
+        font-size:29px;
+    }
+
+    .request-card{
+        padding:14px;
+    }
+
+    .request-number{
+        font-size:24px;
+    }
+
+    .bottom-nav{
+        bottom:
+        max(
+            7px,
+            env(safe-area-inset-bottom)
+        );
+
+        width:
+        calc(100% - 14px);
+
+        padding:6px;
+
+        border-radius:17px;
+    }
+
+    .nav-item{
+        min-height:48px;
+    }
+
+    .nav-icon{
+        font-size:17px;
+    }
+
+    .nav-label{
+        font-size:6px;
+    }
+
+    .nav-badge{
+        right:9px;
+        top:3px;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL DEVICES <= 340px
+===================================================== */
+
+@media(max-width:340px){
+
+    .app{
+        padding-left:9px;
+        padding-right:9px;
+    }
+
+    .stats-grid,
+    .slot-box,
+    .request-grid,
+    .actions-grid{
+        gap:7px;
+    }
+
+    .stat-card{
+        padding:11px;
+    }
+
+    .stat-value{
+        font-size:20px;
+    }
+
+    .section{
+        padding:13px;
+    }
+
+    .analytics-item{
+        padding:11px 2px;
+    }
+
+    .analytics-number{
+        font-size:14px;
+    }
+
+    .today-number{
+        font-size:14px;
+    }
+
+    .revenue-value{
+        font-size:26px;
+    }
+
+}
+
+
+/* =====================================================
+   LANDSCAPE MOBILE
+===================================================== */
+
+@media(
+    max-height:500px
+) and (
+    orientation:landscape
+){
+
+    body{
+        padding-bottom:95px;
+    }
+
+    .app{
+        padding-bottom:120px;
+    }
+
+    .bottom-nav{
+        bottom:5px;
+    }
+
+    .nav-item{
+        min-height:43px;
+    }
+
+    .nav-icon{
+        font-size:15px;
+    }
+
+    .nav-label{
+        font-size:6px;
+    }
+
+}
+
+
+/* =====================================================
+   TOUCH SCROLL FIX
+===================================================== */
+
+html,
+body{
+    touch-action:pan-y;
+}
+
+.app{
+    touch-action:pan-y;
+}
+
+
+/* =====================================================
+   PREVENT FIXED ELEMENT FROM BLOCKING CONTENT
+===================================================== */
+
+.footer{
+    margin-bottom:20px;
+}
+
+.section:last-child{
+    margin-bottom:20px;
+}
+
+
+/* =====================================================
+   SAFE AREA SUPPORT
+===================================================== */
+
+@supports(padding:max(0px)){
+
+    body{
+        padding-bottom:
+        max(
+            120px,
+            calc(
+                120px +
+                env(safe-area-inset-bottom)
+            )
+        );
+    }
+
+    .app{
+        padding-bottom:
+        max(
+            155px,
+            calc(
+                155px +
+                env(safe-area-inset-bottom)
+            )
+        );
+    }
+
+    .bottom-nav{
+        bottom:
+        max(
+            10px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+}
+
+
+/* =====================================================
+   FINAL MOBILE SCROLL SAFETY
+===================================================== */
+
+/*
+   Do NOT use:
+   height:100vh;
+   overflow:hidden;
+   position:fixed;
+
+   on the main page/container.
+*/
+
+main,
+.container,
+.page,
+.content{
+    max-width:100%;
+}
+
+
+/* =====================================================
+   END
+===================================================== */
 
 </style>
 
@@ -950,584 +2013,748 @@ body::before{
 
 <body>
 
-<!-- ================================
-     LOADING SCREEN
-================================ -->
+<!-- =====================================================
+LOADING
+===================================================== -->
 
 <div id="loadingScreen">
 
-<div class="loading-logo">
-    🎮
+    <div class="loading-logo">
+        🎮
+    </div>
+
+    <div class="loading-title">
+        BGMI ADMIN
+    </div>
+
+    <div
+    id="loadingText"
+    class="loading-text">
+        Checking admin access...
+    </div>
+
+    <div class="spinner"></div>
+
 </div>
 
-<div class="loading-text" id="loadingText">
-    Checking Admin Access...
-</div>
+<!-- =====================================================
+APP
+===================================================== -->
 
-<div class="spinner"></div>
+<div
+class="app"
+id="app">
 
+<!-- TOP BAR -->
 
-</div>
+<div class="topbar">
 
-<div class="app" id="app">
+    <div class="brand">
 
-<!-- ================================
-     HEADER
-================================ -->
-
-<div class="header">
-
-
-<div class="header-top">
-
-    <div>
-
-        <div class="header-title">
-            🎮 BGMI ADMIN
+        <div class="brand-icon">
+            🎮
         </div>
 
-        <div class="header-subtitle">
-            Tournament Management Dashboard
+        <div>
+
+            <div class="brand-title">
+                BGMI ADMIN
+            </div>
+
+            <div class="brand-sub">
+                Tournament Control Center
+            </div>
+
         </div>
 
     </div>
 
-    <div class="admin-badge">
-        ADMIN
+    <div class="top-actions">
+
+        <button
+        class="icon-btn"
+        id="refreshBtn"
+        type="button">
+            ↻
+        </button>
+
     </div>
 
 </div>
 
-<div class="header-status">
+<!-- CONNECTION -->
 
-    <span class="live-dot"></span>
+<div class="connection">
 
-    Firebase Live Database Connected
+    <div class="connection-left">
+
+        <span
+        id="connectionDot"
+        class="connection-dot">
+        </span>
+
+        <span
+        id="connectionText"
+        class="connection-text">
+            Firebase Live Database Connected
+        </span>
+
+    </div>
+
+    <span
+    id="syncTime"
+    class="sync-time">
+        Syncing...
+    </span>
 
 </div>
 
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-top">
+
+            <div>
+
+                <div class="hero-title">
+                    Command Center
+                </div>
+
+                <div class="hero-sub">
+                    Manage your BGMI esports platform
+                </div>
+
+            </div>
+
+            <div class="admin-badge">
+                ADMIN
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+
+            <span class="connection-dot"></span>
+
+            <span>
+                System operational
+            </span>
+
+        </div>
+
+    </div>
 
 </div>
 
-<!-- ================================
-     LOGOUT
-================================ -->
-
-<button
-type="button"
-id="logoutBtn"
-class="logout-btn">
-
-
-🚪 Logout 
-
-
-</button>
-
-<!-- ================================
-     USER STATS
-================================ -->
+<!-- MAIN STATS -->
 
 <div class="stats-grid">
-
-
-<div class="stat-card">
-
-    <div class="stat-icon">
-        👥
-    </div>
-
-    <div class="stat-label">
-        TOTAL USERS
-    </div>
-
-    <div
-    id="totalUsers"
-    class="stat-value green">
-        0
-    </div>
-
-</div>
-
-
-<div class="stat-card">
-
-    <div class="stat-icon">
-        🟢
-    </div>
-
-    <div class="stat-label">
-        ACTIVE USERS
-    </div>
-
-    <div
-    id="activeUsers"
-    class="stat-value blue">
-        0
-    </div>
-
-</div>
-
-
-<div class="stat-card">
-
-    <div class="stat-icon">
-        🚫
-    </div>
-
-    <div class="stat-label">
-        BLOCKED USERS
-    </div>
-
-    <div
-    id="blockedUsers"
-    class="stat-value red">
-        0
-    </div>
-
-</div>
-
-
-<div class="stat-card">
-
-    <div class="stat-icon">
-        🆕
-    </div>
-
-    <div class="stat-label">
-        NEW TODAY
-    </div>
-
-    <div
-    id="newUsers"
-    class="stat-value purple">
-        0
-    </div>
-
-</div>
-
-
-</div>
-
-<!-- ================================
-     TOURNAMENT ANALYTICS
-================================ -->
-
-<div class="section">
-
-
-<div class="section-title">
-    📊 Tournament Analytics
-</div>
-
-<div class="analytics-row">
-
-    <div class="analytics-item">
-
-        <div
-        id="totalMatches"
-        class="analytics-number">
-            0
-        </div>
-
-        <div class="analytics-label">
-            TOTAL
-        </div>
-
-    </div>
-
-
-    <div class="analytics-item">
-
-        <div
-        id="liveTournament"
-        class="analytics-number green">
-            0
-        </div>
-
-        <div class="analytics-label">
-            LIVE
-        </div>
-
-    </div>
-
-
-    <div class="analytics-item">
-
-        <div
-        id="upcomingTournament"
-        class="analytics-number blue">
-            0
-        </div>
-
-        <div class="analytics-label">
-            UPCOMING
-        </div>
-
-    </div>
-
-
-    <div class="analytics-item">
-
-        <div
-        id="completedTournament"
-        class="analytics-number purple">
-            0
-        </div>
-
-        <div class="analytics-label">
-            COMPLETED
-        </div>
-
-    </div>
-
-</div>
-
-
-<div class="progress-wrap">
-
-    <div class="progress-head">
-
-        <span>
-            Tournament Completion
-        </span>
-
-        <span id="completionPercent">
-            0%
-        </span>
-
-    </div>
-
-    <div class="progress">
-
-        <div
-        id="completionBar"
-        class="progress-bar">
-        </div>
-
-    </div>
-
-</div>
-
-
-</div>
-
-<!-- ================================
-     REVENUE
-================================ -->
-
-<div class="section">
-
-
-<div class="section-title">
-    💰 Revenue
-</div>
-
-<div class="revenue-box">
-
-    <div class="revenue-label">
-        TOTAL WALLET REVENUE
-    </div>
-
-    <div
-    id="walletRevenue"
-    class="revenue-value">
-        ₹0
-    </div>
-
-    <div class="revenue-sub">
-        Based on debit transactions
-    </div>
-
-</div>
-
-
-</div>
-
-<!-- ================================
-     SLOTS
-================================ -->
-
-<div class="section">
-
-
-<div class="section-title">
-    🎟️ Slot Overview
-</div>
-
-<div class="slot-grid">
 
     <div class="stat-card">
 
         <div class="stat-icon">
-            🎟️
+            👥
         </div>
 
         <div class="stat-label">
-            TOTAL SLOTS
+            TOTAL USERS
         </div>
 
         <div
-        id="totalSlots"
+        id="totalUsers"
         class="stat-value green">
             0
         </div>
 
-    </div>
+        <div
+        id="userGrowth"
+        class="stat-extra">
+            Registered users
+        </div>
 
+    </div>
 
     <div class="stat-card">
 
         <div class="stat-icon">
-            📌
+            🟢
         </div>
 
         <div class="stat-label">
-            BOOKED SLOTS
+            ACTIVE USERS
         </div>
 
         <div
-        id="bookedSlots"
-        class="stat-value orange">
+        id="activeUsers"
+        class="stat-value blue">
             0
+        </div>
+
+        <div class="stat-extra">
+            Non-blocked users
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🚫
+        </div>
+
+        <div class="stat-label">
+            BLOCKED USERS
+        </div>
+
+        <div
+        id="blockedUsers"
+        class="stat-value red">
+            0
+        </div>
+
+        <div class="stat-extra">
+            Restricted accounts
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🆕
+        </div>
+
+        <div class="stat-label">
+            NEW TODAY
+        </div>
+
+        <div
+        id="newUsers"
+        class="stat-value purple">
+            0
+        </div>
+
+        <div class="stat-extra">
+            Today's registrations
         </div>
 
     </div>
 
 </div>
 
-
-</div>
-
-<!-- ================================
-     REQUESTS
-================================ -->
+<!-- TODAY -->
 
 <div class="section">
 
+    <div class="section-head">
 
-<div class="section-title">
-    💳 Wallet Requests
-</div>
+        <div class="section-title">
+            📅 Today
+        </div>
 
-<div class="request-grid">
+    </div>
 
-    <div class="request-card">
+    <div class="today-grid">
 
-        <div class="request-top">
+        <div class="today-card">
 
-            <div class="request-icon">
-                📥
+            <div
+            id="todayDeposits"
+            class="today-number green">
+                ₹0
             </div>
 
-            <div class="pending-badge">
-                PENDING
+            <div class="today-label">
+                DEPOSITS
+            </div>
+
+        </div>
+
+        <div class="today-card">
+
+            <div
+            id="todayWithdraws"
+            class="today-number orange">
+                ₹0
+            </div>
+
+            <div class="today-label">
+                WITHDRAWS
+            </div>
+
+        </div>
+
+        <div class="today-card">
+
+            <div
+            id="todayRevenue"
+            class="today-number cyan">
+                ₹0
+            </div>
+
+            <div class="today-label">
+                REVENUE
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOURNAMENT ANALYTICS -->
+
+<div class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            📊 Tournament Analytics
+        </div>
+
+        <button
+        class="section-link"
+        type="button"
+        onclick="location.href='admin-tournaments.html'">
+            Manage →
+        </button>
+
+    </div>
+
+    <div class="analytics">
+
+        <div class="analytics-item">
+
+            <div
+            id="totalMatches"
+            class="analytics-number">
+                0
+            </div>
+
+            <div class="analytics-label">
+                TOTAL
+            </div>
+
+        </div>
+
+        <div class="analytics-item">
+
+            <div
+            id="liveTournament"
+            class="analytics-number green">
+                0
+            </div>
+
+            <div class="analytics-label">
+                LIVE
+            </div>
+
+        </div>
+
+        <div class="analytics-item">
+
+            <div
+            id="upcomingTournament"
+            class="analytics-number blue">
+                0
+            </div>
+
+            <div class="analytics-label">
+                UPCOMING
+            </div>
+
+        </div>
+
+        <div class="analytics-item">
+
+            <div
+            id="completedTournament"
+            class="analytics-number purple">
+                0
+            </div>
+
+            <div class="analytics-label">
+                COMPLETED
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+
+        <div class="progress-head">
+
+            <span>
+                Tournament Completion
+            </span>
+
+            <span id="completionPercent">
+                0%
+            </span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+            id="completionBar"
+            class="progress-bar">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WALLET ANALYTICS -->
+
+<div class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            💰 Wallet Analytics
+        </div>
+
+    </div>
+
+    <div class="revenue-main">
+
+        <div class="revenue-label">
+            TOTAL WALLET REVENUE
+        </div>
+
+        <div
+        id="walletRevenue"
+        class="revenue-value">
+            ₹0
+        </div>
+
+        <div class="revenue-sub">
+            Based on debit transactions
+        </div>
+
+    </div>
+
+    <div class="revenue-grid">
+
+        <div class="revenue-mini">
+
+            <div
+            id="totalDeposits"
+            class="revenue-mini-value green">
+                ₹0
+            </div>
+
+            <div class="revenue-mini-label">
+                DEPOSITS
+            </div>
+
+        </div>
+
+        <div class="revenue-mini">
+
+            <div
+            id="totalWithdrawals"
+            class="revenue-mini-value orange">
+                ₹0
+            </div>
+
+            <div class="revenue-mini-label">
+                WITHDRAWS
+            </div>
+
+        </div>
+
+        <div class="revenue-mini">
+
+            <div
+            id="totalWalletBalance"
+            class="revenue-mini-value blue">
+                ₹0
+            </div>
+
+            <div class="revenue-mini-label">
+                USER WALLET
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SLOT OVERVIEW -->
+
+<div class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            🎟️ Slot Overview
+        </div>
+
+    </div>
+
+    <div class="slot-box">
+
+        <div class="slot-card">
+
+            <div class="slot-title">
+                TOTAL SLOTS
+            </div>
+
+            <div
+            id="totalSlots"
+            class="slot-value green">
+                0
+            </div>
+
+        </div>
+
+        <div class="slot-card">
+
+            <div class="slot-title">
+                BOOKED SLOTS
+            </div>
+
+            <div
+            id="bookedSlots"
+            class="slot-value orange">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+
+        <div class="progress-head">
+
+            <span>
+                Slot Occupancy
+            </span>
+
+            <span id="slotPercent">
+                0%
+            </span>
+
+        </div>
+
+        <div class="slot-progress">
+
+            <div
+            id="slotProgressBar"
+            class="slot-progress-bar">
+            </div>
+
+        </div>
+
+        <div class="slot-percent">
+            Booked slots / total available slots
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WALLET REQUESTS -->
+
+<div class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            💳 Wallet Requests
+        </div>
+
+        <button
+        class="section-link"
+        type="button"
+        onclick="location.href='admin-wallet-request.html'">
+            Open →
+        </button>
+
+    </div>
+
+    <div class="request-grid">
+
+        <div
+        class="request-card"
+        onclick="location.href='admin-wallet-request.html'">
+
+            <div class="request-top">
+
+                <div class="request-icon">
+                    📥
+                </div>
+
+                <div class="pending-badge">
+                    PENDING
+                </div>
+
+            </div>
+
+            <div
+            id="pendingDeposits"
+            class="request-number green">
+                0
+            </div>
+
+            <div class="request-label">
+                Deposit Requests
             </div>
 
         </div>
 
         <div
-        id="pendingDeposits"
-        class="request-number green">
-            0
-        </div>
+        class="request-card"
+        onclick="location.href='admin-wallet-request.html'">
 
-        <div class="request-label">
-            Deposit Requests
+            <div class="request-top">
+
+                <div class="request-icon">
+                    📤
+                </div>
+
+                <div class="pending-badge">
+                    PENDING
+                </div>
+
+            </div>
+
+            <div
+            id="pendingWithdrawals"
+            class="request-number orange">
+                0
+            </div>
+
+            <div class="request-label">
+                Withdraw Requests
+            </div>
+
         </div>
 
     </div>
 
+</div>
 
-    <div class="request-card">
+<!-- QUICK ACTIONS -->
 
-        <div class="request-top">
+<div class="section">
 
-            <div class="request-icon">
-                📤
-            </div>
+    <div class="section-head">
 
-            <div class="pending-badge">
-                PENDING
-            </div>
-
+        <div class="section-title">
+            ⚡ Quick Actions
         </div>
+
+    </div>
+
+    <div class="actions-grid">
+
+        <!-- JOIN LIST -->
 
         <div
-        id="pendingWithdrawals"
-        class="request-number orange">
-            0
-        </div>
+        class="action"
+        onclick="go('admin-list.html')">
 
-        <div class="request-label">
-            Withdraw Requests
-        </div>
-
-    </div>
-
-</div>
-
-
-</div>
-
-<!-- ================================
-     QUICK ACTIONS
-================================ -->
-
-<div class="section">
-
-
-<div class="section-title">
-    ⚡ Quick Actions
-</div>
-
-<div class="actions-grid">
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-tournaments.html'">
-
-        <div class="action-icon">
-            🏆
-        </div>
-
-        <div class="action-title">
-            Manage Matches
-        </div>
-
-        <div class="action-sub">
-            Edit & control tournaments
-        </div>
-
-    </div>
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-create-tournament.html'">
-
-        <div class="action-icon">
-            ➕
-        </div>
-
-        <div class="action-title">
-            Create Match
-        </div>
-
-        <div class="action-sub">
-            Add new BGMI match
-        </div>
-
-    </div>
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-wallet-request.html'">
-
-        <div class="action-icon">
-            💳
-        </div>
-
-        <div class="action-title">
-            Wallet Requests
-        </div>
-
-        <div class="action-sub">
-            Deposit & withdrawal
-        </div>
-
-    </div>
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-payment.html'">
-
-        <div class="action-icon">
-            📱
-        </div>
-
-        <div class="action-title">
-            Payment Settings
-        </div>
-
-        <div class="action-sub">
-            UPI & QR management
-        </div>
-
-    </div>
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-users.html'">
-
-        <div class="action-icon">
-            👤
-        </div>
-
-        <div class="action-title">
-            Manage Users
-        </div>
-
-        <div class="action-sub">
-            Users & wallet control
-        </div>
-
-    </div>
-
-
-    <div
-    class="action"
-    onclick="location.href='admin-broadcast.html'">
-
-        <div class="action-icon">
-            📢
-        </div>
-
-        <div class="action-title">
-            Broadcast
-        </div>
-
-        <div class="action-sub">
-            Send announcement
-        </div>
-
-    </div>
-
-</div>
-
-
-</div>
-
-<!-- ================================
-     ACTIVITY
-================================ -->
-
-<div class="section">
-
-<div class="section-title">
-    🔔 Recent Activity
-</div>
-
-<div id="activityBox">
-
-    <div class="activity">
-
-        <div class="activity-icon">
-            ⏳
-        </div>
-
-        <div class="activity-main">
-
-            <div class="activity-title">
-                Loading activity...
+            <div class="action-icon">
+                📋
             </div>
 
-            <div class="activity-time">
-                Please wait
+            <div class="action-title">
+                Join List
+            </div>
+
+            <div class="action-sub">
+                View tournament players and join records
+            </div>
+
+        </div>
+
+        <!-- MANAGE MATCHES -->
+
+        <div
+        class="action"
+        onclick="go('admin-tournaments.html')">
+
+            <div class="action-icon">
+                🏆
+            </div>
+
+            <div class="action-title">
+                Manage Matches
+            </div>
+
+            <div class="action-sub">
+                Edit, monitor and control tournaments
+            </div>
+
+        </div>
+
+        <!-- CREATE MATCH -->
+
+        <div
+        class="action"
+        onclick="go('admin-create-tournament.html')">
+
+            <div class="action-icon">
+                ➕
+            </div>
+
+            <div class="action-title">
+                Create Match
+            </div>
+
+            <div class="action-sub">
+                Create a new BGMI tournament
+            </div>
+
+        </div>
+
+        <!-- BROADCAST -->
+
+        <div
+        class="action"
+        onclick="go('admin-broadcast.html')">
+
+            <div class="action-icon">
+                📢
+            </div>
+
+            <div class="action-title">
+                Broadcast
+            </div>
+
+            <div class="action-sub">
+                Send announcements to all users
+            </div>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        <div
+        class="action"
+        onclick="go('admin-results.html')">
+
+            <div class="action-icon">
+                🥇
+            </div>
+
+            <div class="action-title">
+                Results
+            </div>
+
+            <div class="action-sub">
+                Manage tournament results
             </div>
 
         </div>
@@ -1536,43 +2763,142 @@ class="logout-btn">
 
 </div>
 
+<!-- RECENT ACTIVITY -->
+
+<div class="section">
+
+    <div class="section-head">
+
+        <div class="section-title">
+            🔔 Recent Activity
+        </div>
+
+    </div>
+
+    <div id="activityBox">
+
+        <div class="empty">
+            Loading activity...
+        </div>
+
+    </div>
 
 </div>
 
 <div class="footer">
-
-
-BGMI Admin Panel • Firebase Realtime Dashboard
-
-
+    BGMI Admin Panel • Firebase Realtime Database
 </div>
 
 </div>
 
-<!-- ================================
-     TOAST
-================================ -->
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+    <button
+    class="nav-item active"
+    type="button"
+    onclick="location.href='dashboard.html'">
+
+        <span class="nav-icon">
+            🏠
+        </span>
+
+        <span class="nav-label">
+            Home
+        </span>
+
+    </button>
+
+    <button
+    class="nav-item"
+    type="button"
+    onclick="location.href='admin-tournaments.html'">
+
+        <span class="nav-icon">
+            🏆
+        </span>
+
+        <span class="nav-label">
+            Matches
+        </span>
+
+    </button>
+
+    <button
+    class="nav-item"
+    type="button"
+    onclick="location.href='admin-broadcast.html'">
+
+        <span class="nav-icon">
+            📢
+        </span>
+
+        <span class="nav-label">
+            Broadcast
+        </span>
+
+    </button>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+
+<div
+id="logoutModal"
+class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            🚪 Logout Admin?
+        </div>
+
+        <div class="modal-text">
+            Are you sure you want to sign out from the BGMI admin panel?
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+            id="cancelLogout"
+            class="modal-btn cancel-btn"
+            type="button">
+                Cancel
+            </button>
+
+            <button
+            id="confirmLogout"
+            class="modal-btn confirm-btn"
+            type="button">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
 
 <div
 id="toast"
 class="toast">
-
-
-
 </div>
+
 
 <script type="module">
 
-/* =================================
-   FIREBASE IMPORTS
-================================= */
+/* =====================================================
+FIREBASE IMPORTS
+===================================================== */
 
 import {
     initializeApp
 }
 from
 "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
 
 import {
     getAuth,
@@ -1581,7 +2907,6 @@ import {
 }
 from
 "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
 
 import {
     getDatabase,
@@ -1592,9 +2917,9 @@ from
 "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 
-/* =================================
-   FIREBASE CONFIG
-================================= */
+/* =====================================================
+FIREBASE CONFIG
+===================================================== */
 
 const firebaseConfig = {
 
@@ -1622,45 +2947,53 @@ const firebaseConfig = {
 };
 
 
-/* =================================
-   INITIALIZE
-================================= */
-
-let app;
-let auth;
-let db;
-
-try{
-
-    app = initializeApp(firebaseConfig);
-
-    auth = getAuth(app);
-
-    db = getDatabase(app);
-
-}
-catch(error){
-
-    console.error(error);
-
-    showError(
-        "Firebase initialization failed"
-    );
-
-}
-
-
-/* =================================
-   ADMIN UID
-================================= */
+/* =====================================================
+ADMIN UID
+===================================================== */
 
 const ADMIN_UID =
 "VIAP56vYwndWPhJxktn0lRPTWnS2";
 
 
-/* =================================
-   DOM
-================================= */
+/* =====================================================
+FIREBASE INITIALIZE
+===================================================== */
+
+let app = null;
+let auth = null;
+let db = null;
+
+try{
+
+    app =
+    initializeApp(
+        firebaseConfig
+    );
+
+    auth =
+    getAuth(
+        app
+    );
+
+    db =
+    getDatabase(
+        app
+    );
+
+}
+catch(error){
+
+    console.error(
+        "Firebase initialization error:",
+        error
+    );
+
+}
+
+
+/* =====================================================
+DOM
+===================================================== */
 
 const loadingScreen =
 document.getElementById(
@@ -1682,10 +3015,70 @@ document.getElementById(
     "toast"
 );
 
+const connectionDot =
+document.getElementById(
+    "connectionDot"
+);
 
-/* =================================
-   LOADING CONTROL
-================================= */
+const connectionText =
+document.getElementById(
+    "connectionText"
+);
+
+const syncTime =
+document.getElementById(
+    "syncTime"
+);
+
+
+/* =====================================================
+STATE
+===================================================== */
+
+let dashboardReady = false;
+
+let activityData = {
+
+    matches:[],
+    deposits:[],
+    withdraws:[]
+
+};
+
+let stats = {
+
+    totalUsers:0,
+    activeUsers:0,
+    blockedUsers:0,
+    newUsers:0,
+
+    totalMatches:0,
+    liveMatches:0,
+    upcomingMatches:0,
+    completedMatches:0,
+
+    totalSlots:0,
+    bookedSlots:0,
+
+    pendingDeposits:0,
+    pendingWithdraws:0,
+
+    totalDeposits:0,
+    totalWithdraws:0,
+
+    walletRevenue:0,
+    totalWalletBalance:0,
+
+    todayDeposits:0,
+    todayWithdraws:0,
+    todayRevenue:0
+
+};
+
+
+/* =====================================================
+LOADING
+===================================================== */
 
 function hideLoading(){
 
@@ -1699,8 +3092,7 @@ function hideLoading(){
 
 }
 
-
-function showError(message){
+function loadingMessage(message){
 
     if(loadingText){
 
@@ -1709,17 +3101,14 @@ function showError(message){
 
     }
 
-    setTimeout(
-        hideLoading,
-        1200
-    );
-
 }
 
 
-/* =================================
-   TOAST
-================================= */
+/* =====================================================
+TOAST
+===================================================== */
+
+let toastTimer;
 
 function showToast(message){
 
@@ -1735,10 +3124,10 @@ function showToast(message){
     );
 
     clearTimeout(
-        window.toastTimer
+        toastTimer
     );
 
-    window.toastTimer =
+    toastTimer =
     setTimeout(
         () => {
 
@@ -1753,9 +3142,62 @@ function showToast(message){
 }
 
 
-/* =================================
-   AUTH
-================================= */
+/* =====================================================
+CONNECTION
+===================================================== */
+
+function setConnection(online){
+
+    if(connectionDot){
+
+        connectionDot.classList.toggle(
+            "offline",
+            !online
+        );
+
+    }
+
+    if(connectionText){
+
+        connectionText.innerText =
+        online
+        ? "Firebase Live Database Connected"
+        : "Firebase connection error";
+
+    }
+
+}
+
+
+/* =====================================================
+SYNC TIME
+===================================================== */
+
+function updateSyncTime(){
+
+    if(!syncTime){
+        return;
+    }
+
+    const now =
+    new Date();
+
+    syncTime.innerText =
+    now.toLocaleTimeString(
+        "en-IN",
+        {
+            hour:"2-digit",
+            minute:"2-digit",
+            second:"2-digit"
+        }
+    );
+
+}
+
+
+/* =====================================================
+AUTH
+===================================================== */
 
 if(auth){
 
@@ -1765,8 +3207,19 @@ if(auth){
 
             if(!user){
 
-                location.replace(
-                    "admin.html"
+                loadingMessage(
+                    "Login required..."
+                );
+
+                setTimeout(
+                    () => {
+
+                        location.replace(
+                            "admin.html"
+                        );
+
+                    },
+                    300
                 );
 
                 return;
@@ -1774,21 +3227,28 @@ if(auth){
             }
 
 
-            if(user.uid !== ADMIN_UID){
+            if(
+                user.uid !==
+                ADMIN_UID
+            ){
 
-                if(loadingText){
-
-                    loadingText.innerText =
-                    "Access Denied";
-
-                }
-
-                alert(
+                loadingMessage(
                     "Access Denied"
                 );
 
-                location.replace(
-                    "index.html"
+                setTimeout(
+                    () => {
+
+                        alert(
+                            "Access Denied"
+                        );
+
+                        location.replace(
+                            "admin.html"
+                        );
+
+                    },
+                    250
                 );
 
                 return;
@@ -1796,12 +3256,9 @@ if(auth){
             }
 
 
-            if(loadingText){
-
-                loadingText.innerText =
-                "Loading Dashboard...";
-            }
-
+            loadingMessage(
+                "Loading dashboard..."
+            );
 
             loadDashboard();
 
@@ -1813,21 +3270,36 @@ if(auth){
                 error
             );
 
-            showError(
+            loadingMessage(
                 "Authentication error"
             );
+
+            setConnection(false);
 
         }
     );
 
 }
+else{
+
+    loadingMessage(
+        "Firebase initialization failed"
+    );
+
+    setConnection(false);
+
+}
 
 
-/* =================================
-   LOAD DASHBOARD
-================================= */
+/* =====================================================
+LOAD DASHBOARD
+===================================================== */
 
 function loadDashboard(){
+
+    if(!db){
+        return;
+    }
 
     try{
 
@@ -1839,12 +3311,14 @@ function loadDashboard(){
 
         loadWithdrawRequests();
 
-        loadRevenue();
+        loadRevenueFromTransactions();
 
+        dashboardReady =
+        true;
 
         setTimeout(
             hideLoading,
-            500
+            600
         );
 
     }
@@ -1855,7 +3329,7 @@ function loadDashboard(){
             error
         );
 
-        showError(
+        showToast(
             "Dashboard loading error"
         );
 
@@ -1864,14 +3338,17 @@ function loadDashboard(){
 }
 
 
-/* =================================
-   USERS
-================================= */
+/* =====================================================
+USERS
+===================================================== */
 
 function loadUsers(){
 
     onValue(
-        ref(db,"users"),
+        ref(
+            db,
+            "users"
+        ),
 
         (snap) => {
 
@@ -1880,15 +3357,10 @@ function loadUsers(){
             let active = 0;
             let newToday = 0;
 
-            const today =
-            new Date();
+            let walletBalance = 0;
 
-            today.setHours(
-                0,
-                0,
-                0,
-                0
-            );
+            const todayStart =
+            getTodayStart();
 
 
             if(snap.exists()){
@@ -1902,7 +3374,7 @@ function loadUsers(){
                         item.val() || {};
 
 
-                        const isBlocked =
+                        const blockedUser =
                         data.blocked === true ||
                         data.blocked === "true" ||
                         String(
@@ -1911,7 +3383,7 @@ function loadUsers(){
                         === "blocked";
 
 
-                        if(isBlocked){
+                        if(blockedUser){
 
                             blocked++;
 
@@ -1924,28 +3396,49 @@ function loadUsers(){
 
 
                         const created =
-                        Number(
+                        normalizeTimestamp(
                             data.createdAt ||
                             data.timestamp ||
                             data.joinedAt ||
-                            data.time ||
-                            0
+                            data.time
                         );
 
 
                         if(
                             created >=
-                            today.getTime()
+                            todayStart
                         ){
 
                             newToday++;
 
                         }
 
+
+                        walletBalance +=
+                        getWalletBalance(
+                            data
+                        );
+
                     }
                 );
 
             }
+
+
+            stats.totalUsers =
+            total;
+
+            stats.activeUsers =
+            active;
+
+            stats.blockedUsers =
+            blocked;
+
+            stats.newUsers =
+            newToday;
+
+            stats.totalWalletBalance =
+            walletBalance;
 
 
             setText(
@@ -1968,6 +3461,32 @@ function loadUsers(){
                 newToday
             );
 
+
+            setText(
+                "userGrowth",
+                newToday > 0
+                ? "+" +
+                  newToday +
+                  " registered today"
+                : "No new users today"
+            );
+
+
+            setText(
+                "totalWalletBalance",
+                "₹" +
+                formatMoney(
+                    walletBalance
+                )
+            );
+
+
+            setConnection(true);
+
+            updateSyncTime();
+
+            rebuildActivities();
+
         },
 
         (error) => {
@@ -1976,6 +3495,8 @@ function loadUsers(){
                 "Users error:",
                 error
             );
+
+            setConnection(false);
 
             showToast(
                 "Users data error"
@@ -1987,14 +3508,18 @@ function loadUsers(){
 }
 
 
-/* =================================
-   MATCHES
-================================= */
+/* =====================================================
+MATCHES
+REAL-TIME PLAYER COUNT FIX
+===================================================== */
 
 function loadMatches(){
 
     onValue(
-        ref(db,"matches"),
+        ref(
+            db,
+            "matches"
+        ),
 
         (snap) => {
 
@@ -2022,17 +3547,22 @@ function loadMatches(){
 
                         const status =
                         String(
-                            data.status || ""
+                            data.status ||
+                            ""
                         ).toLowerCase();
 
 
-                        if(status === "live"){
+                        if(
+                            status === "live" ||
+                            status === "started"
+                        ){
 
                             live++;
 
                         }
                         else if(
-                            status === "upcoming"
+                            status === "upcoming" ||
+                            status === "scheduled"
                         ){
 
                             upcoming++;
@@ -2051,56 +3581,38 @@ function loadMatches(){
 
 
                         const maxSlots =
-                        Number(
-                            data.maxSlots ||
-                            data.totalSlots ||
-                            0
+                        getTotalSlots(
+                            data
                         );
 
+
                         totalSlots +=
-                        Number.isFinite(
-                            maxSlots
-                        )
-                        ? maxSlots
-                        : 0;
+                        maxSlots;
 
 
-                        const players =
-                        data.players ||
-                        data.users ||
-                        data.joinedUsers ||
-                        data.bookings ||
-                        null;
+                        const playersCount =
+                        getBookedCount(
+                            data
+                        );
 
 
-                        if(
-                            players &&
-                            typeof players ===
-                            "object"
-                        ){
-
-                            bookedSlots +=
-                            Object.keys(
-                                players
-                            ).length;
-
-                        }
+                        bookedSlots +=
+                        playersCount;
 
 
-                        const matchName =
-                        data.name ||
+                        const title =
                         data.title ||
+                        data.name ||
                         data.matchName ||
                         "BGMI Match";
 
 
                         const timestamp =
-                        Number(
+                        normalizeTimestamp(
                             data.createdAt ||
                             data.updatedAt ||
                             data.timestamp ||
-                            data.time ||
-                            0
+                            data.time
                         );
 
 
@@ -2109,13 +3621,20 @@ function loadMatches(){
                             icon:
                             status === "live"
                             ? "🔥"
+                            : status === "upcoming"
+                            ? "🎮"
                             : "🏆",
 
                             title:
-                            matchName,
+                            title +
+                            " • " +
+                            playersCount +
+                            " players",
 
                             time:
                             timestamp,
+
+                            amount:"",
 
                             type:
                             "match"
@@ -2126,6 +3645,25 @@ function loadMatches(){
                 );
 
             }
+
+
+            stats.totalMatches =
+            total;
+
+            stats.liveMatches =
+            live;
+
+            stats.upcomingMatches =
+            upcoming;
+
+            stats.completedMatches =
+            completed;
+
+            stats.totalSlots =
+            totalSlots;
+
+            stats.bookedSlots =
+            bookedSlots;
 
 
             setText(
@@ -2160,47 +3698,80 @@ function loadMatches(){
             );
 
 
-            let percent = 0;
-
-            if(total > 0){
-
-                percent =
-                Math.round(
-                    (
-                        completed /
-                        total
-                    ) * 100
-                );
-
-            }
+            const completion =
+            total > 0
+            ? Math.round(
+                (
+                    completed /
+                    total
+                ) * 100
+            )
+            : 0;
 
 
             setText(
                 "completionPercent",
-                percent + "%"
+                completion + "%"
             );
 
 
-            const bar =
+            const completionBar =
             document.getElementById(
                 "completionBar"
             );
 
-            if(bar){
 
-                bar.style.width =
+            if(completionBar){
+
+                completionBar.style.width =
                 Math.min(
                     100,
-                    percent
+                    completion
                 ) + "%";
 
             }
 
 
-            activityData.match =
+            const slotPercent =
+            totalSlots > 0
+            ? Math.round(
+                (
+                    bookedSlots /
+                    totalSlots
+                ) * 100
+            )
+            : 0;
+
+
+            setText(
+                "slotPercent",
+                slotPercent + "%"
+            );
+
+
+            const slotBar =
+            document.getElementById(
+                "slotProgressBar"
+            );
+
+
+            if(slotBar){
+
+                slotBar.style.width =
+                Math.min(
+                    100,
+                    slotPercent
+                ) + "%";
+
+            }
+
+
+            activityData.matches =
             activities;
 
             rebuildActivities();
+
+            updateSyncTime();
 
         },
 
@@ -2221,20 +3792,542 @@ function loadMatches(){
 }
 
 
-/* =================================
-   DEPOSITS
-================================= */
+/* =====================================================
+TOTAL SLOT DETECTION
+===================================================== */
+
+function getTotalSlots(data){
+
+    if(!data){
+        return 0;
+    }
+
+
+    const directValues = [
+
+        data.maxSlots,
+        data.totalSlots,
+        data.capacity,
+        data.maxPlayers,
+        data.playerLimit
+
+    ];
+
+
+    for(
+        const value of
+        directValues
+    ){
+
+        const number =
+        Number(value);
+
+
+        if(
+            Number.isFinite(number) &&
+            number > 0
+        ){
+
+            return number;
+
+        }
+
+    }
+
+
+    if(
+        data.slots &&
+        typeof data.slots ===
+        "object" &&
+        !Array.isArray(
+            data.slots
+        )
+    ){
+
+        return Object.keys(
+            data.slots
+        ).length;
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =====================================================
+BOOKED COUNT
+===================================================== */
+
+function getBookedCount(data){
+
+    if(!data){
+        return 0;
+    }
+
+
+    const direct =
+    data.bookedSlots ??
+    data.booked ??
+    data.joinedSlots ??
+    data.slotCount ??
+    data.registeredPlayers;
+
+
+    if(
+        direct !== undefined &&
+        direct !== null &&
+        direct !== "" &&
+        Number.isFinite(
+            Number(direct)
+        )
+    ){
+
+        return Math.max(
+            0,
+            Number(direct)
+        );
+
+    }
+
+
+    const containers = [
+
+        data.players,
+        data.joinedPlayers,
+        data.joinedUsers,
+        data.participants,
+        data.bookings,
+        data.entries,
+        data.slotBookings,
+        data.registrations,
+        data.teams
+
+    ];
+
+
+    for(
+        const container
+        of containers
+    ){
+
+        const count =
+        countOccupiedEntries(
+            container
+        );
+
+
+        if(count > 0){
+
+            return count;
+
+        }
+
+    }
+
+
+    if(
+        data.slots &&
+        typeof data.slots ===
+        "object"
+    ){
+
+        const count =
+        countOccupiedEntries(
+            data.slots,
+            true
+        );
+
+
+        if(count > 0){
+
+            return count;
+
+        }
+
+    }
+
+
+    if(
+        data.joined &&
+        typeof data.joined ===
+        "object"
+    ){
+
+        const count =
+        countOccupiedEntries(
+            data.joined
+        );
+
+
+        if(count > 0){
+
+            return count;
+
+        }
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =====================================================
+COUNT OCCUPIED ENTRIES
+===================================================== */
+
+function countOccupiedEntries(
+    container,
+    isSlots = false
+){
+
+    if(!container){
+        return 0;
+    }
+
+
+    if(
+        Array.isArray(
+            container
+        )
+    ){
+
+        return container.filter(
+            item =>
+            isOccupiedPlayer(
+                item,
+                isSlots
+            )
+        ).length;
+
+    }
+
+
+    if(
+        typeof container !==
+        "object"
+    ){
+
+        return 0;
+
+    }
+
+
+    let count = 0;
+
+
+    Object.entries(
+        container
+    ).forEach(
+        ([key,value]) => {
+
+            if(
+                isMetadataKey(
+                    key
+                )
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                isOccupiedPlayer(
+                    value,
+                    isSlots
+                )
+            ){
+
+                count++;
+
+                return;
+
+            }
+
+
+            if(
+                value &&
+                typeof value ===
+                "object"
+            ){
+
+                const nested =
+                value.player ||
+                value.user ||
+                value.playerData ||
+                value.userData ||
+                value.booking;
+
+
+                if(
+                    nested &&
+                    isOccupiedPlayer(
+                        nested,
+                        isSlots
+                    )
+                ){
+
+                    count++;
+
+                }
+
+            }
+
+        }
+    );
+
+
+    return count;
+
+}
+
+
+/* =====================================================
+OCCUPIED PLAYER DETECTION
+===================================================== */
+
+function isOccupiedPlayer(
+    value,
+    isSlots = false
+){
+
+    if(
+        typeof value ===
+        "string"
+    ){
+
+        const text =
+        value.trim();
+
+        if(!text){
+            return false;
+        }
+
+        const lower =
+        text.toLowerCase();
+
+        if(
+            lower === "empty" ||
+            lower === "available" ||
+            lower === "free" ||
+            lower === "null" ||
+            lower === "false" ||
+            lower === "0"
+        ){
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+
+    if(
+        typeof value ===
+        "number"
+    ){
+
+        return value > 0;
+
+    }
+
+
+    if(
+        typeof value ===
+        "boolean"
+    ){
+
+        return value === true;
+
+    }
+
+
+    if(
+        value &&
+        typeof value ===
+        "object"
+    ){
+
+        const status =
+        String(
+            value.status ??
+            ""
+        ).toLowerCase();
+
+
+        if(
+            status === "empty" ||
+            status === "available" ||
+            status === "free" ||
+            status === "cancelled"
+        ){
+
+            return false;
+
+        }
+
+
+        if(
+            value.booked === false ||
+            value.occupied === false ||
+            value.isBooked === false ||
+            value.filled === false
+        ){
+
+            return false;
+
+        }
+
+
+        if(
+            value.booked === true ||
+            value.occupied === true ||
+            value.isBooked === true ||
+            value.filled === true
+        ){
+
+            return true;
+
+        }
+
+
+        const paymentStatus =
+        String(
+            value.paymentStatus ??
+            value.payment_status ??
+            ""
+        ).toLowerCase();
+
+
+        if(
+            paymentStatus ===
+            "paid"
+        ){
+
+            return true;
+
+        }
+
+
+        if(
+            value.paid === true ||
+            value.isPaid === true ||
+            value.joined === true ||
+            value.registered === true
+        ){
+
+            return true;
+
+        }
+
+
+        const identityFields = [
+
+            value.uid,
+            value.userId,
+            value.playerId,
+            value.bgmiId,
+            value.bgmiID,
+            value.playerName,
+            value.name,
+            value.username,
+            value.mobile,
+            value.phone
+
+        ];
+
+
+        for(
+            const field
+            of identityFields
+        ){
+
+            if(
+                field !== undefined &&
+                field !== null &&
+                String(field).trim() !== ""
+            ){
+
+                return true;
+
+            }
+
+        }
+
+
+        return false;
+
+    }
+
+
+    return false;
+
+}
+
+
+/* =====================================================
+IGNORE METADATA KEYS
+===================================================== */
+
+function isMetadataKey(key){
+
+    const value =
+    String(
+        key || ""
+    ).toLowerCase();
+
+
+    return [
+
+        "count",
+        "total",
+        "totalplayers",
+        "bookedcount",
+        "bookedslots",
+        "maxslots",
+        "capacity",
+        "limit",
+        "createdat",
+        "updatedat",
+        "timestamp",
+        "status"
+
+    ].includes(
+        value
+    );
+
+}
+
+
+/* =====================================================
+DEPOSIT REQUESTS
+===================================================== */
 
 function loadDepositRequests(){
 
     onValue(
-        ref(db,"depositRequests"),
+        ref(
+            db,
+            "depositRequests"
+        ),
 
         (snap) => {
 
             let pending = 0;
 
+            let totalAmount = 0;
+            let todayAmount = 0;
+
             let activities = [];
+
+            const todayStart =
+            getTodayStart();
 
 
             if(snap.exists()){
@@ -2246,13 +4339,46 @@ function loadDepositRequests(){
                         item.val() || {};
 
 
+                        const amount =
+                        safeNumber(
+                            data.amount
+                        );
+
+
+                        totalAmount +=
+                        amount;
+
+
+                        const timestamp =
+                        normalizeTimestamp(
+                            data.time ||
+                            data.createdAt ||
+                            data.timestamp
+                        );
+
+
+                        if(
+                            timestamp >=
+                            todayStart
+                        ){
+
+                            todayAmount +=
+                            amount;
+
+                        }
+
+
                         const status =
                         String(
-                            data.status || ""
+                            data.status ||
+                            ""
                         ).toLowerCase();
 
 
-                        if(status === "pending"){
+                        if(
+                            status ===
+                            "pending"
+                        ){
 
                             pending++;
 
@@ -2264,18 +4390,20 @@ function loadDepositRequests(){
                             icon:"📥",
 
                             title:
-                            "Deposit request",
-
-                            time:
-                            Number(
-                                data.time ||
-                                data.createdAt ||
-                                data.timestamp ||
-                                0
+                            "Deposit request • " +
+                            (
+                                data.uid
+                                ? shortUID(
+                                    data.uid
+                                )
+                                : "User"
                             ),
 
+                            time:
+                            timestamp,
+
                             amount:
-                            data.amount,
+                            amount,
 
                             type:
                             "deposit"
@@ -2288,16 +4416,46 @@ function loadDepositRequests(){
             }
 
 
+            stats.pendingDeposits =
+            pending;
+
+            stats.totalDeposits =
+            totalAmount;
+
+            stats.todayDeposits =
+            todayAmount;
+
+
             setText(
                 "pendingDeposits",
                 pending
             );
 
 
-            activityData.deposit =
+            setText(
+                "totalDeposits",
+                "₹" +
+                formatMoney(
+                    totalAmount
+                )
+            );
+
+
+            setText(
+                "todayDeposits",
+                "₹" +
+                formatMoney(
+                    todayAmount
+                )
+            );
+
+
+            activityData.deposits =
             activities;
 
             rebuildActivities();
+
+            updateSyncTime();
 
         },
 
@@ -2318,20 +4476,29 @@ function loadDepositRequests(){
 }
 
 
-/* =================================
-   WITHDRAW
-================================= */
+/* =====================================================
+WITHDRAW REQUESTS
+===================================================== */
 
 function loadWithdrawRequests(){
 
     onValue(
-        ref(db,"withdrawRequests"),
+        ref(
+            db,
+            "withdrawRequests"
+        ),
 
         (snap) => {
 
             let pending = 0;
 
+            let totalAmount = 0;
+            let todayAmount = 0;
+
             let activities = [];
+
+            const todayStart =
+            getTodayStart();
 
 
             if(snap.exists()){
@@ -2343,13 +4510,46 @@ function loadWithdrawRequests(){
                         item.val() || {};
 
 
+                        const amount =
+                        safeNumber(
+                            data.amount
+                        );
+
+
+                        totalAmount +=
+                        amount;
+
+
+                        const timestamp =
+                        normalizeTimestamp(
+                            data.time ||
+                            data.createdAt ||
+                            data.timestamp
+                        );
+
+
+                        if(
+                            timestamp >=
+                            todayStart
+                        ){
+
+                            todayAmount +=
+                            amount;
+
+                        }
+
+
                         const status =
                         String(
-                            data.status || ""
+                            data.status ||
+                            ""
                         ).toLowerCase();
 
 
-                        if(status === "pending"){
+                        if(
+                            status ===
+                            "pending"
+                        ){
 
                             pending++;
 
@@ -2361,18 +4561,20 @@ function loadWithdrawRequests(){
                             icon:"📤",
 
                             title:
-                            "Withdrawal request",
-
-                            time:
-                            Number(
-                                data.time ||
-                                data.createdAt ||
-                                data.timestamp ||
-                                0
+                            "Withdrawal request • " +
+                            (
+                                data.uid
+                                ? shortUID(
+                                    data.uid
+                                )
+                                : "User"
                             ),
 
+                            time:
+                            timestamp,
+
                             amount:
-                            data.amount,
+                            amount,
 
                             type:
                             "withdraw"
@@ -2385,16 +4587,46 @@ function loadWithdrawRequests(){
             }
 
 
+            stats.pendingWithdraws =
+            pending;
+
+            stats.totalWithdraws =
+            totalAmount;
+
+            stats.todayWithdraws =
+            todayAmount;
+
+
             setText(
                 "pendingWithdrawals",
                 pending
             );
 
 
-            activityData.withdraw =
+            setText(
+                "totalWithdrawals",
+                "₹" +
+                formatMoney(
+                    totalAmount
+                )
+            );
+
+
+            setText(
+                "todayWithdraws",
+                "₹" +
+                formatMoney(
+                    todayAmount
+                )
+            );
+
+
+            activityData.withdraws =
             activities;
 
             rebuildActivities();
+
+            updateSyncTime();
 
         },
 
@@ -2415,27 +4647,34 @@ function loadWithdrawRequests(){
 }
 
 
-/* =================================
-   REVENUE
-================================= */
+/* =====================================================
+REVENUE
+===================================================== */
 
-function loadRevenue(){
+function loadRevenueFromTransactions(){
 
     onValue(
-        ref(db,"users"),
+        ref(
+            db,
+            "users"
+        ),
 
         (snap) => {
 
             let revenue = 0;
+            let todayRevenue = 0;
+
+            const todayStart =
+            getTodayStart();
 
 
             if(snap.exists()){
 
                 snap.forEach(
-                    (user) => {
+                    (userItem) => {
 
                         const data =
-                        user.val() || {};
+                        userItem.val() || {};
 
 
                         const transactions =
@@ -2443,34 +4682,68 @@ function loadRevenue(){
 
 
                         if(
-                            transactions &&
-                            typeof transactions ===
+                            !transactions ||
+                            typeof transactions !==
                             "object"
                         ){
 
-                            Object.values(
-                                transactions
-                            ).forEach(
-                                (tx) => {
-
-                                    if(
-                                        String(
-                                            tx.type || ""
-                                        ).toLowerCase()
-                                        === "debit"
-                                    ){
-
-                                        revenue +=
-                                        Number(
-                                            tx.amount || 0
-                                        );
-
-                                    }
-
-                                }
-                            );
+                            return;
 
                         }
+
+
+                        Object.values(
+                            transactions
+                        ).forEach(
+                            (tx) => {
+
+                                const type =
+                                String(
+                                    tx.type ||
+                                    ""
+                                ).toLowerCase();
+
+
+                                if(
+                                    type !==
+                                    "debit"
+                                ){
+
+                                    return;
+
+                                }
+
+
+                                const amount =
+                                safeNumber(
+                                    tx.amount
+                                );
+
+
+                                revenue +=
+                                amount;
+
+
+                                const time =
+                                normalizeTimestamp(
+                                    tx.time ||
+                                    tx.timestamp ||
+                                    tx.createdAt
+                                );
+
+
+                                if(
+                                    time >=
+                                    todayStart
+                                ){
+
+                                    todayRevenue +=
+                                    amount;
+
+                                }
+
+                            }
+                        );
 
                     }
                 );
@@ -2478,11 +4751,32 @@ function loadRevenue(){
             }
 
 
+            stats.walletRevenue =
+            revenue;
+
+            stats.todayRevenue =
+            todayRevenue;
+
+
             setText(
                 "walletRevenue",
                 "₹" +
-                formatMoney(revenue)
+                formatMoney(
+                    revenue
+                )
             );
+
+
+            setText(
+                "todayRevenue",
+                "₹" +
+                formatMoney(
+                    todayRevenue
+                )
+            );
+
+
+            updateSyncTime();
 
         },
 
@@ -2503,49 +4797,38 @@ function loadRevenue(){
 }
 
 
-/* =================================
-   ACTIVITY DATA
-================================= */
-
-const activityData = {
-
-    match:[],
-    deposit:[],
-    withdraw:[]
-
-};
-
-
-/* =================================
-   REBUILD ACTIVITIES
-================================= */
+/* =====================================================
+ACTIVITY
+===================================================== */
 
 function rebuildActivities(){
-
-    let all = [
-
-        ...activityData.match,
-        ...activityData.deposit,
-        ...activityData.withdraw
-
-    ];
-
-
-    renderActivities(all);
-
-}
-
-
-/* =================================
-   RENDER ACTIVITIES
-================================= */
-
-function renderActivities(items){
 
     if(!activityBox){
         return;
     }
 
+
+    const all = [
+
+        ...activityData.matches,
+        ...activityData.deposits,
+        ...activityData.withdraws
+
+    ];
+
+
+    renderActivities(
+        all
+    );
+
+}
+
+
+/* =====================================================
+RENDER ACTIVITY
+===================================================== */
+
+function renderActivities(items){
 
     const valid =
     items
@@ -2573,24 +4856,8 @@ function renderActivities(items){
 
         activityBox.innerHTML = `
 
-            <div class="activity">
-
-                <div class="activity-icon">
-                    📭
-                </div>
-
-                <div class="activity-main">
-
-                    <div class="activity-title">
-                        No recent activity
-                    </div>
-
-                    <div class="activity-time">
-                        No records found
-                    </div>
-
-                </div>
-
+            <div class="empty">
+                📭 No recent activity
             </div>
 
         `;
@@ -2600,7 +4867,8 @@ function renderActivities(items){
     }
 
 
-    activityBox.innerHTML = "";
+    activityBox.innerHTML =
+    "";
 
 
     valid.forEach(
@@ -2610,6 +4878,7 @@ function renderActivities(items){
             document.createElement(
                 "div"
             );
+
 
             row.className =
             "activity";
@@ -2629,37 +4898,31 @@ function renderActivities(items){
             row.innerHTML = `
 
                 <div class="activity-icon">
-
                     ${escapeHTML(
                         item.icon || "🔔"
                     )}
-
                 </div>
 
                 <div class="activity-main">
 
                     <div class="activity-title">
-
                         ${escapeHTML(
                             item.title
                         )}
-
                     </div>
 
                     <div class="activity-time">
-
                         ${formatTime(
                             item.time
                         )}
-
                     </div>
 
                 </div>
 
                 <div class="activity-amount">
-
-                    ${amount}
-
+                    ${escapeHTML(
+                        amount
+                    )}
                 </div>
 
             `;
@@ -2675,46 +4938,256 @@ function renderActivities(items){
 }
 
 
-/* =================================
-   LOGOUT
-================================= */
+/* =====================================================
+REFRESH
+===================================================== */
 
+const refreshBtn =
 document.getElementById(
-    "logoutBtn"
-).addEventListener(
-    "click",
-    async () => {
+    "refreshBtn"
+);
 
-        const confirmed =
-        confirm(
-            "Are you sure you want to logout?"
-        );
+if(refreshBtn){
 
+    refreshBtn.addEventListener(
+        "click",
+        () => {
 
-        if(!confirmed){
-            return;
-        }
+            refreshBtn.style.transform =
+            "rotate(360deg)";
 
+            setTimeout(
+                () => {
 
-        try{
+                    refreshBtn.style.transform =
+                    "";
 
-            await signOut(auth);
-
-            location.replace(
-                "admin.html"
-            );
-
-        }
-        catch(error){
-
-            console.error(
-                "Logout error:",
-                error
+                },
+                500
             );
 
             showToast(
-                "Logout failed"
+                "Live data is already enabled"
             );
+
+            updateSyncTime();
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+NAVIGATION
+===================================================== */
+
+window.go =
+function(page){
+
+    if(!page){
+        return;
+    }
+
+    location.href =
+    page;
+
+};
+
+
+/* =====================================================
+LOGOUT
+===================================================== */
+
+const logoutModal =
+document.getElementById(
+    "logoutModal"
+);
+
+const cancelLogout =
+document.getElementById(
+    "cancelLogout"
+);
+
+const confirmLogout =
+document.getElementById(
+    "confirmLogout"
+);
+
+
+document
+.querySelector(
+    ".brand"
+)
+.addEventListener(
+    "dblclick",
+    () => {
+
+        openLogoutModal();
+
+    }
+);
+
+
+function openLogoutModal(){
+
+    if(logoutModal){
+
+        logoutModal.classList.add(
+            "show"
+        );
+
+    }
+
+}
+
+
+function closeLogoutModal(){
+
+    if(logoutModal){
+
+        logoutModal.classList.remove(
+            "show"
+        );
+
+    }
+
+}
+
+
+if(cancelLogout){
+
+    cancelLogout.addEventListener(
+        "click",
+        closeLogoutModal
+    );
+
+}
+
+
+if(logoutModal){
+
+    logoutModal.addEventListener(
+        "click",
+        (event) => {
+
+            if(
+                event.target ===
+                logoutModal
+            ){
+
+                closeLogoutModal();
+
+            }
+
+        }
+    );
+
+}
+
+
+if(confirmLogout){
+
+    confirmLogout.addEventListener(
+        "click",
+        async () => {
+
+            if(!auth){
+                return;
+            }
+
+
+            confirmLogout.disabled =
+            true;
+
+            confirmLogout.innerText =
+            "Logging out...";
+
+
+            try{
+
+                await signOut(
+                    auth
+                );
+
+
+                location.replace(
+                    "admin.html"
+                );
+
+            }
+            catch(error){
+
+                console.error(
+                    "Logout error:",
+                    error
+                );
+
+
+                confirmLogout.disabled =
+                false;
+
+
+                confirmLogout.innerText =
+                "Logout";
+
+
+                showToast(
+                    "Logout failed"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+TRIPLE CLICK HERO = LOGOUT
+===================================================== */
+
+let headerClicks = 0;
+let headerClickTimer = null;
+
+
+document
+.querySelector(
+    ".hero"
+)
+.addEventListener(
+    "click",
+    () => {
+
+        headerClicks++;
+
+
+        clearTimeout(
+            headerClickTimer
+        );
+
+
+        headerClickTimer =
+        setTimeout(
+            () => {
+
+                headerClicks =
+                0;
+
+            },
+            600
+        );
+
+
+        if(
+            headerClicks >= 3
+        ){
+
+            headerClicks =
+            0;
+
+            openLogoutModal();
 
         }
 
@@ -2722,14 +5195,20 @@ document.getElementById(
 );
 
 
-/* =================================
-   HELPERS
-================================= */
+/* =====================================================
+HELPERS
+===================================================== */
 
-function setText(id,value){
+function setText(
+    id,
+    value
+){
 
     const element =
-    document.getElementById(id);
+    document.getElementById(
+        id
+    );
+
 
     if(element){
 
@@ -2741,37 +5220,153 @@ function setText(id,value){
 }
 
 
-function formatMoney(value){
+function safeNumber(
+    value
+){
 
     const number =
-    Number(value || 0);
+    Number(
+        value || 0
+    );
 
 
-    if(!Number.isFinite(number)){
-        return "0";
-    }
+    return Number.isFinite(
+        number
+    )
+    ? number
+    : 0;
+
+}
+
+
+function formatMoney(
+    value
+){
+
+    const number =
+    safeNumber(
+        value
+    );
 
 
     return number.toLocaleString(
         "en-IN",
         {
-            maximumFractionDigits:0
+            maximumFractionDigits:2
         }
     );
 
 }
 
 
-function formatTime(timestamp){
+function getTodayStart(){
 
-    const time =
-    Number(timestamp || 0);
+    const date =
+    new Date();
+
+
+    date.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    return date.getTime();
+
+}
+
+
+/* =====================================================
+TIMESTAMP
+===================================================== */
+
+function normalizeTimestamp(
+    value
+){
+
+    if(
+        value === null ||
+        value === undefined ||
+        value === ""
+    ){
+
+        return 0;
+
+    }
 
 
     if(
-        !time ||
-        time <= 0
+        typeof value ===
+        "string" &&
+        !/^\d+$/.test(
+            value
+        )
     ){
+
+        const parsed =
+        Date.parse(
+            value
+        );
+
+
+        return Number.isNaN(
+            parsed
+        )
+        ? 0
+        : parsed;
+
+    }
+
+
+    let number =
+    Number(
+        value
+    );
+
+
+    if(
+        !Number.isFinite(
+            number
+        )
+    ){
+
+        return 0;
+
+    }
+
+
+    if(
+        number > 0 &&
+        number < 10000000000
+    ){
+
+        number *= 1000;
+
+    }
+
+
+    return number;
+
+}
+
+
+/* =====================================================
+FORMAT TIME
+===================================================== */
+
+function formatTime(
+timestamp
+){
+
+    const time =
+    normalizeTimestamp(
+        timestamp
+    );
+
+
+    if(!time){
 
         return "Recently";
 
@@ -2779,7 +5374,9 @@ function formatTime(timestamp){
 
 
     const date =
-    new Date(time);
+    new Date(
+        time
+    );
 
 
     if(
@@ -2806,7 +5403,114 @@ function formatTime(timestamp){
 }
 
 
-function escapeHTML(value){
+/* =====================================================
+WALLET BALANCE
+===================================================== */
+
+function getWalletBalance(
+    data
+){
+
+    if(!data){
+        return 0;
+    }
+
+
+    if(
+        data.wallet &&
+        typeof data.wallet ===
+        "object"
+    ){
+
+        return safeNumber(
+            data.wallet.balance
+        );
+
+    }
+
+
+    if(
+        data.wallet !== undefined
+    ){
+
+        return safeNumber(
+            data.wallet
+        );
+
+    }
+
+
+    if(
+        data.balance !== undefined
+    ){
+
+        return safeNumber(
+            data.balance
+        );
+
+    }
+
+
+    if(
+        data.walletBalance !== undefined
+    ){
+
+        return safeNumber(
+            data.walletBalance
+        );
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =====================================================
+SHORT UID
+===================================================== */
+
+function shortUID(
+    uid
+){
+
+    const value =
+    String(
+        uid || ""
+    );
+
+
+    if(
+        value.length <= 12
+    ){
+
+        return value;
+
+    }
+
+
+    return (
+        value.slice(
+            0,
+            5
+        ) +
+        "..." +
+        value.slice(
+            -4
+        )
+    );
+
+}
+
+
+/* =====================================================
+ESCAPE HTML
+===================================================== */
+
+function escapeHTML(
+    value
+){
 
     return String(
         value ?? ""
@@ -2833,6 +5537,49 @@ function escapeHTML(value){
     );
 
 }
+
+
+/* =====================================================
+SYNC CLOCK
+===================================================== */
+
+setInterval(
+    () => {
+
+        if(
+            dashboardReady
+        ){
+
+            updateSyncTime();
+
+        }
+
+    },
+    30000
+);
+
+
+/* =====================================================
+PAGE SHOW
+===================================================== */
+
+window.addEventListener(
+    "pageshow",
+    () => {
+
+        if(
+            auth &&
+            auth.currentUser &&
+            auth.currentUser.uid ===
+            ADMIN_UID
+        ){
+
+            hideLoading();
+
+        }
+
+    }
+);
 
 </script>
 
