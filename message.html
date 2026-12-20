@@ -1,324 +1,641 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050B18">
 <title>Messages • BGMI ESPORTS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#050b18;--panel:#0d192b;--panel2:#0a1423;--green:#22c55e;--muted:#64748b;--line:rgba(255,255,255,.07);--gold:#fbbf24;--red:#ef4444}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,sans-serif;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;background:var(--bg);color:#fff;padding-bottom:100px;overflow-x:hidden}
-button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 8% 0%,rgba(34,197,94,.13),transparent 30%),radial-gradient(circle at 95% 15%,rgba(37,99,235,.1),transparent 28%),linear-gradient(180deg,#050b18,#050b18)}
-.app{max-width:560px;margin:auto;padding:0 14px 110px}
-header{position:sticky;top:0;z-index:20;text-align:center;padding:calc(13px + env(safe-area-inset-top)) 5px 12px;background:rgba(5,11,24,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-h1{font-size:19px;font-weight:800}.sub{font-size:8px;color:var(--muted);letter-spacing:1px;font-weight:800;margin-top:3px}
-.search{position:relative;margin:14px 0 10px}.search input{padding-left:40px}.search span{position:absolute;left:14px;top:12px;color:var(--muted)}
-.field,.search input,.compose textarea,.compose input,.compose select{width:100%;background:#0e1a2d;border:1px solid var(--line);border-radius:13px;color:#fff;outline:0;padding:12px;font-size:10px}
-.field:focus,.search input:focus,.compose textarea:focus,.compose input:focus,.compose select:focus{border-color:#22c55e66}
-.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 12px;scrollbar-width:none}.tab{flex-shrink:0;padding:8px 13px;border-radius:10px;background:#0d192b;border:1px solid var(--line);font-size:8px;font-weight:800;color:#8290a4}.tab.active{color:var(--green);border-color:#22c55e55;background:#22c55e18}
-.banner,.broadcast,.compose,.message,.empty,.adminTools{background:linear-gradient(145deg,#0e1a2d,#0a1423);border:1px solid var(--line);border-radius:17px}
-.banner{padding:12px;display:flex;gap:10px;align-items:center;margin-bottom:12px}.bannerIcon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#22c55e18;font-size:17px}.banner strong{font-size:9px;color:var(--green);display:block}.banner small{font-size:8px;color:#91a0b5}
-.broadcast{display:none;padding:14px;margin-bottom:12px;border-color:#f59e0b44;background:linear-gradient(135deg,#f59e0b20,#0d192b)}.broadcast.show{display:block}.broadcast b{font-size:10px;color:var(--gold)}.broadcast p{font-size:10px;line-height:1.7;color:#dbe4ef;white-space:pre-wrap;margin-top:8px}
-.section{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 9px}.section h2{font-size:13px}.count{font-size:8px;color:var(--muted);font-weight:800}
+:root{
+--bg:#050B18;--card:#0D192B;--card2:#101F34;
+--green:#22C55E;--gold:#FBBF24;--red:#EF4444;
+--muted:#8190A5;--line:rgba(255,255,255,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:white;min-height:100vh;padding-bottom:100px}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.app{max-width:560px;margin:auto;padding:0 14px}
+header{padding:22px 0 17px;text-align:center;border-bottom:1px solid var(--line)}
+.headerTitle{font-size:22px;font-weight:900}
+.headerSubtitle{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:6px}
+.searchBox{position:relative;margin:15px 0}
+.searchBox input{width:100%;padding:14px 42px;background:var(--card);border:1px solid var(--line);border-radius:13px;color:white;outline:none;font-size:11px}
+.searchIcon{position:absolute;left:14px;top:12px}
+.clearSearch{position:absolute;right:10px;top:8px;background:none;color:white;font-size:22px;display:none}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.filterBtn{white-space:nowrap;background:var(--card);color:#94A3B8;padding:9px 13px;border-radius:10px;font-size:9px;border:1px solid var(--line)}
+.filterBtn.active{background:#22c55e1c;color:var(--green);border-color:#22c55e66}
+.tools{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.toolBtn{background:var(--card2);color:#CBD5E1;padding:9px 11px;border-radius:9px;font-size:9px;border:1px solid var(--line)}
+.toolBtn.active{color:var(--green);border-color:#22c55e66}
+.adminOnly{display:flex;align-items:center;gap:12px;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:12px}
+.adminOnlyIcon{font-size:24px}
+.adminOnlyTitle{font-size:11px;font-weight:bold;color:var(--green)}
+.adminOnlyText{font-size:9px;color:var(--muted);line-height:1.5;margin-top:4px}
+.announcement{display:none;align-items:center;gap:12px;padding:13px;border-radius:15px;background:linear-gradient(120deg,#14532d,#0d192b);border:1px solid #22c55e55;margin-bottom:12px}
+.announcement.show{display:flex}
+.announcementIcon{font-size:23px}
+.announcementLabel{font-size:9px;color:var(--green);font-weight:bold}
+.announcementText{font-size:10px;margin-top:5px;line-height:1.5;white-space:pre-wrap}
+.broadcast{display:none;padding:15px;background:linear-gradient(135deg,#422006,#111827);border:1px solid #fbbf2444;border-radius:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.broadcast.show{display:block}
+.broadcastTop{display:flex;align-items:center;gap:10px}
+.broadcastIcon{font-size:23px}
+.broadcastTitle{font-size:10px;font-weight:bold;color:var(--gold)}
+.broadcastDate{font-size:8px;color:#b9a58a;margin-top:4px}
+.broadcastText{font-size:10px;line-height:1.7;white-space:pre-wrap;margin-top:12px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.sectionTitle{display:flex;align-items:center;gap:8px}
+.sectionTitle h3{font-size:13px}
+.sectionLiveDot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.sectionCount{font-size:8px;color:var(--muted)}
 .list{display:flex;flex-direction:column;gap:9px}
-.message{display:flex;align-items:center;gap:10px;padding:11px;min-height:80px;cursor:pointer;position:relative;overflow:hidden}.message.unread{border-color:#22c55e55;background:linear-gradient(135deg,#22c55e18,#0a1423)}.message.unread:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
-.avatar{width:47px;height:47px;border-radius:14px;background:#172338;object-fit:cover;flex-shrink:0}.main{min-width:0;flex:1}.top{display:flex;justify-content:space-between;gap:7px;align-items:center}.name{font-size:9px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{font-size:7px;color:var(--muted);flex-shrink:0}.preview{font-size:8px;color:#9aa8ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.meta{display:flex;gap:6px;margin-top:6px;align-items:center}.pill{font-size:6px;text-transform:uppercase;font-weight:900;padding:3px 6px;border-radius:6px;background:#22c55e16;color:var(--green)}.pill.gold{background:#f59e0b20;color:var(--gold)}.pin{font-size:12px;color:var(--gold)}.unreadDot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
-.empty{text-align:center;padding:35px 18px;color:var(--muted)}.empty strong{display:block;color:#aab6c8;font-size:12px;margin:8px}.empty p{font-size:8px;line-height:1.7}
-.adminTools{padding:13px;margin:13px 0;display:none}.adminTools.show{display:block}.adminTools h3{font-size:11px;color:var(--gold);margin-bottom:9px}.compose{padding:12px;display:grid;gap:9px}.compose textarea{resize:vertical;min-height:82px}.compose .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{padding:11px 13px;border-radius:11px;font-size:9px;font-weight:800;background:#17263b;color:#dce6f2}.btn.primary{background:linear-gradient(135deg,#16a34a,#22c55e);color:#04120a}.btn.gold{background:linear-gradient(135deg,#b7791f,#fbbf24);color:#1b1200}.btn.small{padding:8px 10px;font-size:8px}.adminTag{font-size:7px;color:var(--gold);font-weight:800;margin-bottom:7px}
-.actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
-.messageModal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#000c;backdrop-filter:blur(10px)}.messageModal.show{display:flex}.modalBox{width:100%;max-width:440px;max-height:82vh;overflow:auto;padding:17px;border-radius:22px;background:linear-gradient(160deg,#111d31,#07101f);border:1px solid #22c55e44;box-shadow:0 25px 80px #0009}.modalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalTop h3{font-size:12px}.close{width:32px;height:32px;border-radius:10px;background:#1b2a40;color:#fff;font-size:18px}.fullMessage{padding:14px;border-radius:14px;background:#091321;border:1px solid var(--line);font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.modalActions{display:flex;gap:8px;margin-top:12px}.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);width:calc(100% - 30px);max-width:450px;padding:11px 14px;border-radius:13px;background:#172337;border:1px solid var(--line);color:#dbe4ef;text-align:center;font-size:8px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:2000}.toast.show{transform:translate(-50%,0);opacity:1}
-.bottomNav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;height:72px;display:flex;align-items:center;justify-content:space-around;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:rgba(8,17,31,.98);border-top:1px solid var(--line);z-index:100}.navBtn{flex:1;height:60px;background:none;color:#65748a;font-size:8px;font-weight:700}.navBtn .ico{font-size:18px;margin-bottom:3px}.navBtn.active{color:var(--green)}.navBadge{display:inline-block;margin-left:3px;padding:2px 5px;border-radius:20px;background:#ef4444;color:white;font-size:7px}
-.notice{font-size:8px;line-height:1.6;color:#8da0b7;margin-top:8px}.hidden{display:none!important}
-@media(max-width:360px){.app{padding-left:11px;padding-right:11px}.message{padding:9px}.avatar{width:43px;height:43px}}
+.message{display:flex;gap:11px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:15px;cursor:pointer;position:relative}
+.message.unread{border-color:#22c55e66;background:linear-gradient(120deg,#12301f,#0d192b)}
+.message.unread:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--green);border-radius:5px}
+.avatar{height:45px;width:45px;flex-shrink:0;border-radius:13px;background:#17263b;display:grid;place-items:center;font-size:20px}
+.messageMain{flex:1;min-width:0}
+.messageTop{display:flex;justify-content:space-between;gap:8px}
+.messageName{font-size:10px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.messageTime{font-size:7px;color:var(--muted);white-space:nowrap}
+.messagePreview{font-size:9px;color:#9AA8BA;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.messageMeta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.badge{font-size:7px;padding:4px 7px;border-radius:6px;background:#22c55e1a;color:var(--green);font-weight:bold}
+.badge.gold{background:#fbbf241c;color:var(--gold)}
+.badge.red{background:#ef44441c;color:#f87171}
+.pinIcon{font-size:12px;color:var(--gold)}
+.empty{padding:40px 15px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:15px;color:var(--muted);font-size:10px;line-height:1.8}
+.loader{display:flex;justify-content:center;gap:6px;padding:35px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse .7s infinite alternate}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.2;transform:translateY(-5px)}}
+.modal{position:fixed;inset:0;background:#000c;z-index:1000;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.messageModalBox{width:100%;max-width:560px;background:#0d192b;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 17px calc(25px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.modalHandle{height:4px;width:40px;background:#475569;border-radius:9px;margin:0 auto 18px}
+.messageModalHeader{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.modalAvatar{width:44px;height:44px;border-radius:13px}
+.modalUser{flex:1}
+.modalUserName{font-size:11px;font-weight:bold}
+.modalUserRole{font-size:8px;color:var(--green);margin-top:4px}
+.modalClose{width:32px;height:32px;border-radius:10px;background:#1e293b;color:white;font-size:20px}
+.fullMessage{padding:15px;background:#071321;border:1px solid var(--line);border-radius:13px;font-size:11px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.modalMessageMeta{display:flex;gap:7px;margin-top:12px}
+.modalBadge{font-size:8px;padding:5px 8px;border-radius:7px;background:#22c55e1a;color:var(--green)}
+.fullMessageTime{font-size:8px;color:var(--muted);margin-top:12px}
+.modalActions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.actionBtn{flex:1;min-width:90px;padding:11px 8px;border-radius:10px;background:#17263b;color:white;font-size:9px;font-weight:bold}
+.actionBtn.green{background:#16a34a;color:white}
+.actionBtn.red{background:#7f1d1d;color:#fecaca}
+.bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;height:72px;padding-bottom:env(safe-area-inset-bottom);background:#091321;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:100}
+.navBtn{background:none;color:#7b8ba1;font-size:8px;flex:1;height:60px}
+.navBtn.active{color:var(--green)}
+.navIcon{font-size:19px;margin-bottom:4px}
+.navBadge{display:inline-block;background:#ef4444;color:white;border-radius:20px;padding:2px 5px;font-size:7px}
+.toast{position:fixed;z-index:2000;bottom:85px;left:50%;transform:translate(-50%,15px);background:#1e293b;border:1px solid var(--line);border-radius:12px;padding:12px 17px;font-size:9px;opacity:0;transition:.2s;pointer-events:none;width:max-content;max-width:90%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
-<div class="bg"></div>
 <div class="app">
-<header><h1>Messages</h1><div class="sub">BGMI ESPORTS • OFFICIAL NOTIFICATIONS</div></header>
 
-<div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search messages..." autocomplete="off"></div>
-<div class="tabs" id="filters">
-  <button class="tab active" data-filter="all">All</button>
-  <button class="tab" data-filter="unread">Unread</button>
-  <button class="tab" data-filter="pinned">Pinned</button>
-  <button class="tab" data-filter="announcement">Announcement</button>
-  <button class="tab" data-filter="match">Match</button>
-  <button class="tab" data-filter="payment">Payment</button>
-  <button class="tab" data-filter="result">Result</button>
-  <button class="tab" data-filter="important">Important</button>
+<header>
+<div class="headerTitle">Messages</div>
+<div class="headerSubtitle">ADMIN UPDATES & NOTIFICATIONS</div>
+</header>
+
+<div class="searchBox">
+<span class="searchIcon">🔍</span>
+<input id="searchInput" type="search" placeholder="Search admin messages..." autocomplete="off" spellcheck="false">
+<button id="clearSearch" class="clearSearch" type="button">×</button>
 </div>
 
-<div class="banner"><div class="bannerIcon">🛡️</div><div><strong>Verified BGMI ESPORTS Updates</strong><small>Official announcements and personal messages</small></div></div>
-
-<div id="broadcastCard" class="broadcast"><b>📣 ADMIN BROADCAST</b><p id="broadcastText"></p><div class="notice" id="broadcastTime"></div></div>
-
-<section id="adminPanel" class="adminTools">
-  <h3>👑 ADMIN MESSAGE CENTER</h3>
-  <div class="compose">
-    <input id="msgTitle" placeholder="Message title (optional)" maxlength="80">
-    <textarea id="msgText" placeholder="Write your message..." maxlength="2000"></textarea>
-    <div class="row">
-      <select id="msgType" class="field">
-        <option value="announcement">Announcement</option><option value="match">Match</option><option value="payment">Payment</option><option value="result">Result</option><option value="important">Important</option>
-      </select>
-      <select id="msgAudience" class="field">
-        <option value="all">All users (Broadcast)</option><option value="user">One user (UID)</option>
-      </select>
-    </div>
-    <input id="targetUid" placeholder="Target user's Firebase UID" class="hidden">
-    <label style="font-size:8px;color:#9aabc0"><input id="premiumPopup" type="checkbox" style="accent-color:#22c55e;vertical-align:middle"> Show premium popup to recipient(s)</label>
-    <div class="row"><button id="sendBtn" class="btn primary">Send Message</button><button id="sendBroadcastBtn" class="btn gold">Send Broadcast</button></div>
-    <div class="notice">Broadcasts go to every authenticated user. Personal messages require the recipient's exact Firebase UID.</div>
-  </div>
-</section>
-
-<div class="section"><h2 id="listHeading">Your Messages</h2><span class="count" id="messageCount">Loading…</span></div>
-<div id="messageList" class="list"><div class="empty">Connecting to Firebase…</div></div>
+<div class="filters">
+<button class="filterBtn active" data-filter="all">All</button>
+<button class="filterBtn" data-filter="unread">Unread</button>
+<button class="filterBtn" data-filter="pinned">Pinned</button>
+<button class="filterBtn" data-filter="announcement">Announcement</button>
+<button class="filterBtn" data-filter="match">Match</button>
+<button class="filterBtn" data-filter="payment">Payment</button>
+<button class="filterBtn" data-filter="result">Result</button>
+<button class="filterBtn" data-filter="important">Important</button>
+<button class="filterBtn" data-filter="premium">Premium</button>
 </div>
 
-<div id="messageModal" class="messageModal">
- <div class="modalBox">
-  <div class="modalTop"><h3 id="modalTitle">BGMI ESPORTS ADMIN</h3><button class="close" id="closeModal">×</button></div>
-  <div class="notice" id="modalMeta"></div>
-  <div class="fullMessage" id="modalBody"></div>
-  <div class="modalActions"><button class="btn" id="pinBtn">📌 Pin message</button><button class="btn primary" id="modalDone">Done</button></div>
- </div>
+<div class="tools">
+<button class="toolBtn" id="markAllBtn">✓ Mark All as Read</button>
+<button class="toolBtn" id="soundBtn">🔔 Sound ON</button>
+<button class="toolBtn" id="pushBtn">🔔 Enable Notifications</button>
 </div>
+
+<div class="adminOnly">
+<div class="adminOnlyIcon">🛡️</div>
+<div>
+<div class="adminOnlyTitle">Official Admin Messages</div>
+<div class="adminOnlyText">Only verified BGMI ESPORTS administrator messages are displayed here.</div>
+</div>
+</div>
+
+<div id="announcementBox" class="announcement">
+<div class="announcementIcon">📢</div>
+<div class="announcementContent">
+<div class="announcementLabel">Latest Update</div>
+<div id="announcementText" class="announcementText">Welcome to BGMI ESPORTS</div>
+</div>
+</div>
+
+<div id="broadcastBox" class="broadcast">
+<div class="broadcastTop">
+<div class="broadcastIcon">📣</div>
+<div>
+<div class="broadcastTitle">ADMIN BROADCAST</div>
+<div id="broadcastDate" class="broadcastDate">Official Announcement</div>
+</div>
+</div>
+<div id="broadcastText" class="broadcastText"></div>
+</div>
+
+<div class="section">
+<div class="sectionTitle"><span class="sectionLiveDot"></span><h3>Messages</h3></div>
+<span id="messageCount" class="sectionCount">0 MESSAGES</span>
+</div>
+
+<div id="messageList" class="list">
+<div class="loader"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+</div>
+
+<div id="messageModal" class="modal">
+<div class="messageModalBox" onclick="event.stopPropagation()">
+<div class="modalHandle"></div>
+<div class="messageModalHeader">
+<img id="modalAvatar" class="modalAvatar" src="https://ui-avatars.com/api/?name=BGMI+Admin&background=111827&color=fbbf24&bold=true" alt="Admin">
+<div class="modalUser">
+<div id="modalUserName" class="modalUserName">BGMI ESPORTS ADMIN</div>
+<div class="modalUserRole">Official Administrator</div>
+</div>
+<button class="modalClose" onclick="closeMessageModal()">×</button>
+</div>
+<div id="fullMessage" class="fullMessage"></div>
+<div class="modalMessageMeta">
+<span id="modalMessageType" class="modalBadge">Announcement</span>
+<span id="modalMessageStatus" class="modalBadge">READ</span>
+</div>
+<div id="fullMessageTime" class="fullMessageTime"></div>
+<div class="modalActions">
+<button class="actionBtn" id="pinMessageBtn">📌 Pin</button>
+<button class="actionBtn red" id="deleteMessageBtn">🗑 Delete</button>
+<button class="actionBtn green" onclick="closeMessageModal()">Done</button>
+</div>
+</div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <nav class="bottomNav">
- <button class="navBtn" onclick="location.href='dashboard.html'"><div class="ico">🏠</div>Home</button>
- <button class="navBtn" onclick="location.href='wallet.html'"><div class="ico">💰</div>Wallet</button>
- <button class="navBtn active" onclick="location.href='message.html'"><div class="ico">💬</div>Messages <span id="navUnread" class="navBadge hidden">0</span></button>
- <button class="navBtn" onclick="location.href='profile.html'"><div class="ico">👤</div>Profile</button>
+<button class="navBtn" onclick="location.href='dashboard.html'"><div class="navIcon">🏠</div>Home</button>
+<button class="navBtn" onclick="location.href='wallet.html'"><div class="navIcon">💰</div>Wallet</button>
+<button class="navBtn active" onclick="location.href='message.html'">
+<div class="navIcon">💬</div>
+<span id="bottomBadge" class="navBadge hidden">0</span> Messages
+</button>
+<button class="navBtn" onclick="location.href='profile.html'"><div class="navIcon">👤</div>Profile</button>
 </nav>
-<div id="toast" class="toast"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import {getDatabase,ref,onValue,push,set,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
-/* Existing Firebase web config from your supplied page. */
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+getDatabase,ref,onValue,update,serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+/* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyDsJUtZdIXcsB0w_2MQhMBXxIgbI3ijOvg",
- authDomain:"incoinpaysliveearning.firebaseapp.com",
- databaseURL:"https://incoinpaysliveearning-default-rtdb.firebaseio.com",
- projectId:"incoinpaysliveearning",
- storageBucket:"incoinpaysliveearning.firebasestorage.app",
- messagingSenderId:"971873814750",
- appId:"1:971873814750:web:7418c7da119e4725ed9a4f"
+apiKey:"AIzaSyDsJUtZdIXcsB0w_2MQhMBXxIgbI3ijOvg",
+authDomain:"incoinpaysliveearning.firebaseapp.com",
+databaseURL:"https://incoinpaysliveearning-default-rtdb.firebaseio.com",
+projectId:"incoinpaysliveearning",
+storageBucket:"incoinpaysliveearning.firebasestorage.app",
+messagingSenderId:"971873814750",
+appId:"1:971873814750:web:7418c7da119e4725ed9a4f"
 };
+
 const ADMIN_UID="VIAP56vYwndWPhJxktn0lRPTWnS2";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
 
-let user=null, isAdmin=false, activeFilter="all", selectedMessage=null;
-let broadcastData=[], personalData=[], statusData={};
-let soundEnabled=false, firstSnapshot=true, seenIds=new Set();
+let currentUser=null;
+let messages=[];
+let statusData={};
+let activeFilter="all";
+let selectedMessage=null;
+let soundEnabled=true;
+let initialLoad=true;
+let knownMessages=new Set();
+
 const $=id=>document.getElementById(id);
-const defaultAvatar="https://ui-avatars.com/api/?name=BGMI+ADMIN&background=111827&color=fbbf24&bold=true";
 
-onAuthStateChanged(auth, async current=>{
- if(!current){location.replace("index.html");return;}
- user=current; isAdmin=current.uid===ADMIN_UID;
- $("adminPanel").classList.toggle("show",isAdmin);
- $("listHeading").textContent=isAdmin?"Messages (Admin View)":"Your Messages";
- $("targetUid").classList.toggle("hidden",$("msgAudience").value!=="user");
- try{await Notification.requestPermission();}catch(e){}
- startListeners();
+const icons={
+announcement:"📢",
+match:"🎮",
+payment:"💰",
+result:"🏆",
+important:"⚠️",
+premium:"👑"
+};
+
+function toast(message){
+const el=$("toast");
+el.textContent=message;
+el.classList.add("show");
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+function safeText(value){
+return String(value??"");
+}
+
+function escapeHTML(value){
+return safeText(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function getTime(value){
+if(typeof value==="number")return value;
+if(value&&typeof value==="object"&&value.seconds)return value.seconds*1000;
+return 0;
+}
+
+function dateText(value){
+const time=getTime(value);
+if(!time)return "Just now";
+return new Date(time).toLocaleString("en-IN",{
+day:"2-digit",month:"short",year:"numeric",
+hour:"2-digit",minute:"2-digit"
 });
-
-function startListeners(){
- // Public-to-authenticated broadcast stream.
- onValue(ref(db,"broadcastMessages"),snap=>{
-   broadcastData=normaliseCollection(snap.val(),"broadcast");
-   processNewArrivals();
-   render();
- },err=>showToast("Broadcast access denied. Check Firebase Rules."));
- // User's private inbox. Rules must restrict this path to owner/admin.
- onValue(ref(db,`userMessages/${user.uid}`),snap=>{
-   personalData=normaliseCollection(snap.val(),"personal");
-   processNewArrivals();
-   render();
- },err=>showToast("Inbox access denied. Check Firebase Rules."));
- // Per-user read/pin state; each user has independent status.
- onValue(ref(db,`userMessageStatus/${user.uid}`),snap=>{
-   statusData=snap.val()||{};
-   render();
- },err=>console.error("Status listener:",err));
- // Single global announcement line, optional.
- onValue(ref(db,"announcement"),snap=>{
-   const v=snap.val();
-   if(v){$("broadcastCard").classList.add("show");$("broadcastText").textContent=typeof v==="string"?v:(v.text||v.message||"");}
- });
- // Latest global broadcast card (latest node).
- onValue(ref(db,"adminBroadcast"),snap=>{
-   const v=snap.val();
-   if(v && (v.text||v.message)){
-     $("broadcastCard").classList.add("show");
-     $("broadcastText").textContent=v.text||v.message;
-     $("broadcastTime").textContent=formatDate(v.createdAt||v.timestamp);
-   }
- });
 }
 
-function normaliseCollection(value,kind){
- if(!value||typeof value!=="object")return [];
- return Object.entries(value).map(([id,m])=>({...m,id,kind})).filter(m=>m.text||m.message||m.body);
+function getStatus(message){
+return statusData[message.id]||{};
 }
-function allMessages(){
- const map=new Map();
- [...broadcastData,...personalData].forEach(m=>map.set(m.id,m));
- return [...map.values()].sort((a,b)=>toMillis(b.createdAt||b.timestamp)-toMillis(a.createdAt||a.timestamp));
-}
-function statusFor(m){return statusData[m.id]||{};}
-function isRead(m){return statusFor(m).read===true;}
-function isPinned(m){return statusFor(m).pinned===true;}
-function category(m){return String(m.type||m.category||"announcement").toLowerCase();}
-function toMillis(v){
- if(v&&typeof v==="object"&&typeof v.seconds==="number")return v.seconds*1000;
- const n=Number(v||0);return n>0?(n<1e12?n*1000:n):0;
-}
-function formatDate(v){
- const n=toMillis(v);if(!n)return "Just now";
- return new Date(n).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
-}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-function processNewArrivals(){
- const now=allMessages();
- const newOnes=now.filter(m=>!seenIds.has(m.id));
- if(!firstSnapshot&&newOnes.length){
-   newOnes.forEach(m=>{
-     if(!isRead(m)){notifyNew(m);}
-   });
- }
- now.forEach(m=>seenIds.add(m.id));
- firstSnapshot=false;
+function isRead(message){
+return getStatus(message).read===true;
 }
-function notifyNew(m){
- showToast("🔔 New BGMI ESPORTS message");
- playSound();
- if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
-   try{new Notification("BGMI ESPORTS",{body:m.title||m.text||"New message received"});}catch(e){}
- }
- if(m.premiumPopup===true||m.premium===true)openMessage(m,true);
+
+function isPinned(message){
+return getStatus(message).pinned===true;
 }
+
+function isDeleted(message){
+return getStatus(message).deleted===true;
+}
+
+function getType(message){
+const type=safeText(message.type||message.category||"announcement").toLowerCase();
+return icons[type]?type:"announcement";
+}
+
+function getBody(message){
+return message.text||message.message||message.body||"";
+}
+
+function getTitle(message){
+return message.title||"BGMI ESPORTS ADMIN";
+}
+
 function playSound(){
- if(!soundEnabled)return;
- try{
-   const Ctx=window.AudioContext||window.webkitAudioContext;
-   const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type="sine";osc.frequency.setValueAtTime(880,ctx.currentTime);
-   gain.gain.setValueAtTime(.0001,ctx.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);
-   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.3);
- }catch(e){}
+if(!soundEnabled)return;
+try{
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+const context=new AudioContextClass();
+const oscillator=context.createOscillator();
+const gain=context.createGain();
+oscillator.frequency.value=880;
+gain.gain.setValueAtTime(.08,context.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.25);
+oscillator.connect(gain);
+gain.connect(context.destination);
+oscillator.start();
+oscillator.stop(context.currentTime+.26);
+}catch(error){}
 }
-// Browser audio requires a user gesture. Enable after first interaction.
-document.addEventListener("pointerdown",()=>{soundEnabled=true;},{once:true});
+
+function browserNotify(message){
+if(!("Notification"in window))return;
+if(Notification.permission!=="granted")return;
+try{
+new Notification(getTitle(message),{
+body:getBody(message).slice(0,120),
+icon:"https://ui-avatars.com/api/?name=BGMI+Admin&background=111827&color=fbbf24"
+});
+}catch(error){}
+}
+
+function showNewMessage(message){
+toast("🔔 New message: "+getTitle(message));
+playSound();
+if(document.hidden)browserNotify(message);
+}
+
+function collectMessages(data,kind){
+if(!data||typeof data!=="object")return [];
+return Object.entries(data).map(([id,value])=>({
+...value,id,kind
+})).filter(m=>getBody(m));
+}
+
+function getVisibleMessages(){
+return messages.filter(m=>!isDeleted(m)).sort((a,b)=>{
+if(isPinned(a)!==isPinned(b))return isPinned(a)?-1:1;
+return getTime(b.createdAt||b.timestamp)-getTime(a.createdAt||a.timestamp);
+});
+}
+
+function updateCounter(){
+const unread=getVisibleMessages().filter(m=>!isRead(m)).length;
+$("bottomBadge").textContent=unread>99?"99+":unread;
+$("bottomBadge").classList.toggle("hidden",unread===0);
+}
 
 function render(){
- const search=$("searchInput").value.trim().toLowerCase();
- let list=allMessages().filter(m=>{
-   if(activeFilter==="unread")return !isRead(m);
-   if(activeFilter==="pinned")return isPinned(m);
-   if(["announcement","match","payment","result","important"].includes(activeFilter))return category(m)===activeFilter;
-   return true;
- });
- if(search)list=list.filter(m=>(`${m.title||""} ${m.text||m.message||m.body||""} ${category(m)}`).toLowerCase().includes(search));
- $("messageCount").textContent=`${list.length} MESSAGE${list.length===1?"":"S"}`;
- const unread=allMessages().filter(m=>!isRead(m)).length;
- $("navUnread").textContent=unread>99?"99+":unread;
- $("navUnread").classList.toggle("hidden",unread===0);
- if(!list.length){$("messageList").innerHTML='<div class="empty"><div style="font-size:26px">📭</div><strong>No messages found</strong><p>New official messages will appear here automatically.</p></div>';return;}
- $("messageList").innerHTML="";
- list.forEach(m=>{
-   const read=isRead(m),pin=isPinned(m),type=category(m);
-   const el=document.createElement("article");
-   el.className=`message ${read?"":"unread"}`;
-   const title=m.title||"BGMI ESPORTS ADMIN";
-   const body=m.text||m.message||m.body||"";
-   el.innerHTML=`<img class="avatar" src="${defaultAvatar}" alt="Admin"><div class="main"><div class="top"><div class="name">${escapeHtml(title)}</div><div class="time">${escapeHtml(formatDate(m.createdAt||m.timestamp))}</div></div><div class="preview">${escapeHtml(body)}</div><div class="meta"><span class="pill ${type==="important"?"gold":""}">${escapeHtml(type)}</span>${pin?'<span class="pin">📌 PINNED</span>':""}${read?'<span class="pill">READ</span>':'<span class="pill gold">UNREAD</span>'}</div></div>${read?"":'<span class="unreadDot"></span>'}`;
-   el.addEventListener("click",()=>openMessage(m,false));
-   $("messageList").appendChild(el);
- });
-}
-async function markRead(m){
- if(isRead(m))return;
- await update(ref(db,`userMessageStatus/${user.uid}/${m.id}`),{read:true,readAt:Date.now()});
-}
-async function togglePin(){
- if(!selectedMessage)return;
- const pinned=!isPinned(selectedMessage);
- await update(ref(db,`userMessageStatus/${user.uid}/${selectedMessage.id}`),{pinned,pinnedAt:pinned?Date.now():null});
- $("pinBtn").textContent=pinned?"📌 Unpin message":"📌 Pin message";
- showToast(pinned?"Message pinned":"Message unpinned");
-}
-async function openMessage(m,premium){
- selectedMessage=m;
- try{await markRead(m);}catch(e){showToast("Could not update read status. Check rules.");}
- $("modalTitle").textContent=m.title||"BGMI ESPORTS ADMIN";
- $("modalMeta").textContent=`${String(m.type||"announcement").toUpperCase()} • ${formatDate(m.createdAt||m.timestamp)}${premium?" • PREMIUM NOTICE":""}`;
- $("modalBody").textContent=m.text||m.message||m.body||"";
- $("pinBtn").textContent=isPinned(m)?"📌 Unpin message":"📌 Pin message";
- $("messageModal").classList.add("show");
- render();
-}
-function closeModal(){$("messageModal").classList.remove("show");}
-$("closeModal").onclick=closeModal;$("modalDone").onclick=closeModal;$("pinBtn").onclick=()=>togglePin();
-$("messageModal").addEventListener("click",e=>{if(e.target===$("messageModal"))closeModal();});
-$("searchInput").addEventListener("input",render);
-$("filters").addEventListener("click",e=>{
- const b=e.target.closest("[data-filter]");if(!b)return;
- activeFilter=b.dataset.filter;
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
- render();
-});
-$("msgAudience").addEventListener("change",()=>{
- const personal=$("msgAudience").value==="user";
- $("targetUid").classList.toggle("hidden",!personal);
- $("sendBroadcastBtn").classList.toggle("hidden",personal);
-});
-$("sendBroadcastBtn").addEventListener("click",()=>sendMessage("all"));
-$("sendBtn").addEventListener("click",()=>sendMessage($("msgAudience").value));
+const search=$("searchInput").value.trim().toLowerCase();
+let list=getVisibleMessages();
 
-async function sendMessage(audience){
- if(!isAdmin){showToast("Admin permission required");return;}
- const text=$("msgText").value.trim();
- const title=$("msgTitle").value.trim();
- const type=$("msgType").value;
- const targetUid=$("targetUid").value.trim();
- if(!text){showToast("Please write a message first");return;}
- if(audience==="user"&&!targetUid){showToast("Enter recipient UID");return;}
- if(audience==="user"&&targetUid===user.uid){showToast("You cannot send a personal message to yourself");return;}
- const record={title,text,type,senderUid:user.uid,createdAt:Date.now(),serverCreatedAt:serverTimestamp(),premiumPopup:$("premiumPopup").checked};
- const path=audience==="all"?"broadcastMessages":`userMessages/${targetUid}`;
- try{
-   const newRef=push(ref(db,path));
-   await set(newRef,record);
-   if(audience==="all"){
-     await set(ref(db,"adminBroadcast"),{title,text,type,createdAt:Date.now(),senderUid:user.uid});
-   }
-   $("msgText").value="";$("msgTitle").value="";$("premiumPopup").checked=false;
-   showToast(audience==="all"?"Broadcast sent successfully":"Personal message sent");
- }catch(err){
-   console.error(err);
-   showToast("Send failed: check Firebase Rules and admin UID");
- }
+if(activeFilter==="unread")list=list.filter(m=>!isRead(m));
+else if(activeFilter==="pinned")list=list.filter(m=>isPinned(m));
+else if(activeFilter!=="all")list=list.filter(m=>getType(m)===activeFilter);
+
+if(search){
+list=list.filter(m=>{
+const content=[
+getTitle(m),getBody(m),getType(m),m.roomId,m.roomPassword,m.transactionId
+].join(" ").toLowerCase();
+return content.includes(search);
+});
 }
-function showToast(text){
- const t=$("toast");t.textContent=text;t.classList.add("show");
- clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600);
+
+$("messageCount").textContent=list.length+" MESSAGES";
+updateCounter();
+
+const container=$("messageList");
+container.innerHTML="";
+
+if(!list.length){
+container.innerHTML='<div class="empty">📭<br><br><b>No messages found</b><br>New official messages will appear here.</div>';
+return;
 }
+
+list.forEach(m=>{
+const type=getType(m);
+const read=isRead(m);
+const item=document.createElement("div");
+item.className="message "+(!read?"unread":"");
+
+const icon=icons[type]||"📢";
+const pin=isPinned(m)?"<span class='pinIcon'>📌 PINNED</span>":"";
+const status=read?"READ":"UNREAD";
+
+item.innerHTML=`
+<div class="avatar">${icon}</div>
+<div class="messageMain">
+<div class="messageTop">
+<div class="messageName">${escapeHTML(getTitle(m))}</div>
+<div class="messageTime">${escapeHTML(dateText(m.createdAt||m.timestamp))}</div>
+</div>
+<div class="messagePreview">${escapeHTML(getBody(m))}</div>
+<div class="messageMeta">
+<span class="badge ${type==="important"||type==="premium"?"gold":""}">${escapeHTML(type.toUpperCase())}</span>
+<span class="badge ${read?"":"gold"}">${status}</span>
+${pin}
+</div>
+</div>`;
+
+item.addEventListener("click",()=>openMessage(m));
+container.appendChild(item);
+});
+}
+
+async function updateMyStatus(message,values){
+if(!currentUser)return;
+await update(
+ref(db,`userMessageStatus/${currentUser.uid}/${message.id}`),
+values
+);
+}
+
+async function openMessage(message){
+selectedMessage=message;
+
+try{
+await updateMyStatus(message,{
+read:true,
+readAt:Date.now()
+});
+}catch(error){
+console.error(error);
+toast("Read status update failed. Check Firebase Rules.");
+}
+
+$("modalUserName").textContent=getTitle(message);
+$("fullMessage").textContent=getBody(message);
+$("modalMessageType").textContent=getType(message).toUpperCase();
+$("modalMessageStatus").textContent="READ";
+$("fullMessageTime").textContent=dateText(message.createdAt||message.timestamp);
+
+$("pinMessageBtn").textContent=isPinned(message)?"📌 Unpin":"📌 Pin";
+$("messageModal").classList.add("show");
+render();
+}
+
+window.closeMessageModal=function(){
+$("messageModal").classList.remove("show");
+};
+
+$("messageModal").addEventListener("click",event=>{
+if(event.target===$("messageModal"))closeMessageModal();
+});
+
+$("pinMessageBtn").addEventListener("click",async()=>{
+if(!selectedMessage)return;
+const next=!isPinned(selectedMessage);
+try{
+await updateMyStatus(selectedMessage,{
+pinned:next,
+pinnedAt:next?Date.now():null
+});
+$("pinMessageBtn").textContent=next?"📌 Unpin":"📌 Pin";
+toast(next?"Message pinned":"Message unpinned");
+}catch(error){
+toast("Pin failed. Check Firebase Rules.");
+}
+});
+
+$("deleteMessageBtn").addEventListener("click",async()=>{
+if(!selectedMessage)return;
+if(!confirm("Remove this message from your inbox?"))return;
+try{
+await updateMyStatus(selectedMessage,{
+deleted:true,
+deletedAt:Date.now()
+});
+closeMessageModal();
+toast("Message removed from your inbox");
+}catch(error){
+toast("Delete failed. Check Firebase Rules.");
+}
+});
+
+$("markAllBtn").addEventListener("click",async()=>{
+if(!currentUser)return;
+const updates={};
+getVisibleMessages().filter(m=>!isRead(m)).forEach(m=>{
+updates[`userMessageStatus/${currentUser.uid}/${m.id}/read`]=true;
+updates[`userMessageStatus/${currentUser.uid}/${m.id}/readAt`]=Date.now();
+});
+if(!Object.keys(updates).length){
+toast("All messages are already read");
+return;
+}
+try{
+await update(ref(db),updates);
+toast("All messages marked as read");
+}catch(error){
+toast("Could not mark messages as read");
+}
+});
+
+$("soundBtn").addEventListener("click",()=>{
+soundEnabled=!soundEnabled;
+$("soundBtn").textContent=soundEnabled?"🔔 Sound ON":"🔕 Sound OFF";
+$("soundBtn").classList.toggle("active",soundEnabled);
+if(soundEnabled)playSound();
+});
+
+$("pushBtn").addEventListener("click",async()=>{
+if(!("Notification"in window)){
+toast("Browser notifications not supported");
+return;
+}
+try{
+const permission=await Notification.requestPermission();
+if(permission==="granted"){
+toast("Browser notifications enabled");
+$("pushBtn").textContent="🔔 Notifications ON";
+$("pushBtn").classList.add("active");
+}else{
+toast("Notification permission not granted");
+}
+}catch(error){
+toast("Could not enable notifications");
+}
+});
+
+$("searchInput").addEventListener("input",()=>{
+$("clearSearch").style.display=$("searchInput").value?"block":"none";
+render();
+});
+
+$("clearSearch").addEventListener("click",()=>{
+$("searchInput").value="";
+$("clearSearch").style.display="none";
+render();
+});
+
+document.querySelectorAll(".filterBtn").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".filterBtn").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+activeFilter=button.dataset.filter;
+render();
+});
+});
+
+function listenForMessages(){
+onValue(ref(db,`broadcastMessages`),snapshot=>{
+const incoming=collectMessages(snapshot.val(),"broadcast");
+checkNewMessages(incoming);
+messages=mergeMessages(messages.filter(m=>m.kind!=="broadcast"),incoming);
+render();
+},error=>{
+console.error(error);
+toast("Could not load broadcast messages");
+});
+
+onValue(ref(db,`userMessages/${currentUser.uid}`),snapshot=>{
+const incoming=collectMessages(snapshot.val(),"personal");
+checkNewMessages(incoming);
+messages=mergeMessages(messages.filter(m=>m.kind!=="personal"),incoming);
+render();
+},error=>{
+console.error(error);
+toast("Could not load personal messages");
+});
+
+onValue(ref(db,`userMessageStatus/${currentUser.uid}`),snapshot=>{
+statusData=snapshot.val()||{};
+render();
+});
+
+onValue(ref(db,"announcement"),snapshot=>{
+const value=snapshot.val();
+if(value){
+$("announcementBox").classList.add("show");
+$("announcementText").textContent=
+typeof value==="string"?value:(value.text||value.message||"");
+}
+});
+
+onValue(ref(db,"adminBroadcast"),snapshot=>{
+const value=snapshot.val();
+if(value){
+$("broadcastBox").classList.add("show");
+$("broadcastText").textContent=value.text||value.message||"";
+$("broadcastDate").textContent=dateText(value.createdAt||value.timestamp);
+}
+});
+}
+
+function mergeMessages(oldList,newList){
+const map=new Map();
+[...oldList,...newList].forEach(m=>map.set(m.id,m));
+return [...map.values()];
+}
+
+function checkNewMessages(incoming){
+const newMessages=incoming.filter(m=>!knownMessages.has(m.id));
+incoming.forEach(m=>knownMessages.add(m.id));
+if(initialLoad){
+initialLoad=false;
+return;
+}
+newMessages.forEach(showNewMessage);
+}
+
+onAuthStateChanged(auth,user=>{
+if(!user){
+location.replace("index.html");
+return;
+}
+currentUser=user;
+listenForMessages();
+});
+
 </script>
 </body>
 </html>
