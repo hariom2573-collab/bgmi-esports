@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -41,262 +40,284 @@ h1{font-size:19px;font-weight:800}.sub{font-size:8px;color:var(--muted);letter-s
 <div class="bg"></div>
 <div class="app">
 <header><h1>Messages</h1><div class="sub">BGMI ESPORTS • OFFICIAL NOTIFICATIONS</div></header>
+
 <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search messages..." autocomplete="off"></div>
 <div class="tabs" id="filters">
-<button class="tab active" data-filter="all">All</button>
-<button class="tab" data-filter="unread">Unread</button>
-<button class="tab" data-filter="pinned">Pinned</button>
-<button class="tab" data-filter="announcement">Announcement</button>
-<button class="tab" data-filter="match">Match</button>
-<button class="tab" data-filter="payment">Payment</button>
-<button class="tab" data-filter="result">Result</button>
-<button class="tab" data-filter="important">Important</button>
+  <button class="tab active" data-filter="all">All</button>
+  <button class="tab" data-filter="unread">Unread</button>
+  <button class="tab" data-filter="pinned">Pinned</button>
+  <button class="tab" data-filter="announcement">Announcement</button>
+  <button class="tab" data-filter="match">Match</button>
+  <button class="tab" data-filter="payment">Payment</button>
+  <button class="tab" data-filter="result">Result</button>
+  <button class="tab" data-filter="important">Important</button>
 </div>
+
 <div class="banner"><div class="bannerIcon">🛡️</div><div><strong>Verified BGMI ESPORTS Updates</strong><small>Official announcements and personal messages</small></div></div>
+
 <div id="broadcastCard" class="broadcast"><b>📣 ADMIN BROADCAST</b><p id="broadcastText"></p><div class="notice" id="broadcastTime"></div></div>
+
 <section id="adminPanel" class="adminTools">
-<h3>👑 ADMIN MESSAGE CENTER</h3>
-<div class="compose">
-<input id="msgTitle" placeholder="Message title (optional)" maxlength="80">
-<textarea id="msgText" placeholder="Write your message..." maxlength="2000"></textarea>
-<div class="row">
-<select id="msgType" class="field">
-<option value="announcement">Announcement</option><option value="match">Match</option><option value="payment">Payment</option><option value="result">Result</option><option value="important">Important</option>
-</select>
-<select id="msgAudience" class="field">
-<option value="all">All users (Broadcast)</option><option value="user">One user (UID)</option>
-</select>
-</div>
-<input id="targetUid" placeholder="Target user's Firebase UID" class="hidden">
-<label style="font-size:8px;color:#9aabc0"><input id="premiumPopup" type="checkbox" style="accent-color:#22c55e;vertical-align:middle"> Show premium popup to recipient(s)</label>
-<div class="row"><button id="sendBtn" class="btn primary">Send Message</button><button id="sendBroadcastBtn" class="btn gold">Send Broadcast</button></div>
-<div class="notice">Broadcasts go to every authenticated user. Personal messages require the recipient's exact Firebase UID.</div>
-</div>
+  <h3>👑 ADMIN MESSAGE CENTER</h3>
+  <div class="compose">
+    <input id="msgTitle" placeholder="Message title (optional)" maxlength="80">
+    <textarea id="msgText" placeholder="Write your message..." maxlength="2000"></textarea>
+    <div class="row">
+      <select id="msgType" class="field">
+        <option value="announcement">Announcement</option><option value="match">Match</option><option value="payment">Payment</option><option value="result">Result</option><option value="important">Important</option>
+      </select>
+      <select id="msgAudience" class="field">
+        <option value="all">All users (Broadcast)</option><option value="user">One user (UID)</option>
+      </select>
+    </div>
+    <input id="targetUid" placeholder="Target user's Firebase UID" class="hidden">
+    <label style="font-size:8px;color:#9aabc0"><input id="premiumPopup" type="checkbox" style="accent-color:#22c55e;vertical-align:middle"> Show premium popup to recipient(s)</label>
+    <div class="row"><button id="sendBtn" class="btn primary">Send Message</button><button id="sendBroadcastBtn" class="btn gold">Send Broadcast</button></div>
+    <div class="notice">Broadcasts go to every authenticated user. Personal messages require the recipient's exact Firebase UID.</div>
+  </div>
 </section>
+
 <div class="section"><h2 id="listHeading">Your Messages</h2><span class="count" id="messageCount">Loading…</span></div>
 <div id="messageList" class="list"><div class="empty">Connecting to Firebase…</div></div>
 </div>
+
 <div id="messageModal" class="messageModal">
-<div class="modalBox">
-<div class="modalTop"><h3 id="modalTitle">BGMI ESPORTS ADMIN</h3><button class="close" id="closeModal">×</button></div>
-<div class="notice" id="modalMeta"></div>
-<div class="fullMessage" id="modalBody"></div>
-<div class="modalActions"><button class="btn" id="pinBtn">📌 Pin message</button><button class="btn primary" id="modalDone">Done</button></div>
-</div>
+ <div class="modalBox">
+  <div class="modalTop"><h3 id="modalTitle">BGMI ESPORTS ADMIN</h3><button class="close" id="closeModal">×</button></div>
+  <div class="notice" id="modalMeta"></div>
+  <div class="fullMessage" id="modalBody"></div>
+  <div class="modalActions"><button class="btn" id="pinBtn">📌 Pin message</button><button class="btn primary" id="modalDone">Done</button></div>
+ </div>
 </div>
 <div id="toast" class="toast"></div>
+
 <nav class="bottomNav">
-<button class="navBtn" onclick="location.href='dashboard.html'"><div class="ico">🏠</div>Home</button>
-<button class="navBtn" onclick="location.href='wallet.html'"><div class="ico">💰</div>Wallet</button>
-<button class="navBtn active" onclick="location.href='message.html'"><div class="ico">💬</div>Messages <span id="navUnread" class="navBadge hidden">0</span></button>
-<button class="navBtn" onclick="location.href='profile.html'"><div class="ico">👤</div>Profile</button>
+ <button class="navBtn" onclick="location.href='dashboard.html'"><div class="ico">🏠</div>Home</button>
+ <button class="navBtn" onclick="location.href='wallet.html'"><div class="ico">💰</div>Wallet</button>
+ <button class="navBtn active" onclick="location.href='message.html'"><div class="ico">💬</div>Messages <span id="navUnread" class="navBadge hidden">0</span></button>
+ <button class="navBtn" onclick="location.href='profile.html'"><div class="ico">👤</div>Profile</button>
 </nav>
+<div id="toast" class="toast"></div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {getDatabase,ref,onValue,push,set,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
+/* Existing Firebase web config from your supplied page. */
 const firebaseConfig={
-apiKey:"AIzaSyDsJUtZdIXcsB0w_2MQhMBXxIgbI3ijOvg",
-authDomain:"incoinpaysliveearning.firebaseapp.com",
-databaseURL:"https://incoinpaysliveearning-default-rtdb.firebaseio.com",
-projectId:"incoinpaysliveearning",
-storageBucket:"incoinpaysliveearning.firebasestorage.app",
-messagingSenderId:"971873814750",
-appId:"1:971873814750:web:7418c7da119e4725ed9a4f"
+ apiKey:"AIzaSyDsJUtZdIXcsB0w_2MQhMBXxIgbI3ijOvg",
+ authDomain:"incoinpaysliveearning.firebaseapp.com",
+ databaseURL:"https://incoinpaysliveearning-default-rtdb.firebaseio.com",
+ projectId:"incoinpaysliveearning",
+ storageBucket:"incoinpaysliveearning.firebasestorage.app",
+ messagingSenderId:"971873814750",
+ appId:"1:971873814750:web:7418c7da119e4725ed9a4f"
 };
 const ADMIN_UID="VIAP56vYwndWPhJxktn0lRPTWnS2";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
-let user=null,isAdmin=false,activeFilter="all",selectedMessage=null;
-let broadcastData=[],personalData=[],statusData={};
-let soundEnabled=false,firstSnapshot=true,seenIds=new Set();
+
+let user=null, isAdmin=false, activeFilter="all", selectedMessage=null;
+let broadcastData=[], personalData=[], statusData={};
+let soundEnabled=false, firstSnapshot=true, seenIds=new Set();
 const $=id=>document.getElementById(id);
 const defaultAvatar="https://ui-avatars.com/api/?name=BGMI+ADMIN&background=111827&color=fbbf24&bold=true";
 
-onAuthStateChanged(auth,async current=>{
-if(!current){location.replace("index.html");return;}
-user=current;isAdmin=current.uid===ADMIN_UID;
-$("adminPanel").classList.toggle("show",isAdmin);
-$("listHeading").textContent=isAdmin?"Messages (Admin View)":"Your Messages";
-$("targetUid").classList.toggle("hidden",$("msgAudience").value!=="user");
-try{if("Notification"in window)await Notification.requestPermission();}catch(e){}
-startListeners();
+onAuthStateChanged(auth, async current=>{
+ if(!current){location.replace("index.html");return;}
+ user=current; isAdmin=current.uid===ADMIN_UID;
+ $("adminPanel").classList.toggle("show",isAdmin);
+ $("listHeading").textContent=isAdmin?"Messages (Admin View)":"Your Messages";
+ $("targetUid").classList.toggle("hidden",$("msgAudience").value!=="user");
+ try{await Notification.requestPermission();}catch(e){}
+ startListeners();
 });
 
 function startListeners(){
-onValue(ref(db,"broadcastMessages"),snap=>{
-broadcastData=normaliseCollection(snap.val(),"broadcast");
-processNewArrivals();render();
-},err=>showToast("Broadcast access denied. Check Firebase Rules."));
-onValue(ref(db,`userMessages/${user.uid}`),snap=>{
-personalData=normaliseCollection(snap.val(),"personal");
-processNewArrivals();render();
-},err=>showToast("Inbox access denied. Check Firebase Rules."));
-onValue(ref(db,`userMessageStatus/${user.uid}`),snap=>{
-statusData=snap.val()||{};render();
-},err=>console.error("Status listener:",err));
-onValue(ref(db,"announcement"),snap=>{
-const v=snap.val();
-if(v){$("broadcastCard").classList.add("show");$("broadcastText").textContent=typeof v==="string"?v:(v.text||v.message||"");}
-});
-onValue(ref(db,"adminBroadcast"),snap=>{
-const v=snap.val();
-if(v&&(v.text||v.message)){
-$("broadcastCard").classList.add("show");
-$("broadcastText").textContent=v.text||v.message;
-$("broadcastTime").textContent=formatDate(v.createdAt||v.timestamp);
+ // Public-to-authenticated broadcast stream.
+ onValue(ref(db,"broadcastMessages"),snap=>{
+   broadcastData=normaliseCollection(snap.val(),"broadcast");
+   processNewArrivals();
+   render();
+ },err=>showToast("Broadcast access denied. Check Firebase Rules."));
+ // User's private inbox. Rules must restrict this path to owner/admin.
+ onValue(ref(db,`userMessages/${user.uid}`),snap=>{
+   personalData=normaliseCollection(snap.val(),"personal");
+   processNewArrivals();
+   render();
+ },err=>showToast("Inbox access denied. Check Firebase Rules."));
+ // Per-user read/pin state; each user has independent status.
+ onValue(ref(db,`userMessageStatus/${user.uid}`),snap=>{
+   statusData=snap.val()||{};
+   render();
+ },err=>console.error("Status listener:",err));
+ // Single global announcement line, optional.
+ onValue(ref(db,"announcement"),snap=>{
+   const v=snap.val();
+   if(v){$("broadcastCard").classList.add("show");$("broadcastText").textContent=typeof v==="string"?v:(v.text||v.message||"");}
+ });
+ // Latest global broadcast card (latest node).
+ onValue(ref(db,"adminBroadcast"),snap=>{
+   const v=snap.val();
+   if(v && (v.text||v.message)){
+     $("broadcastCard").classList.add("show");
+     $("broadcastText").textContent=v.text||v.message;
+     $("broadcastTime").textContent=formatDate(v.createdAt||v.timestamp);
+   }
+ });
 }
-});
-}
+
 function normaliseCollection(value,kind){
-if(!value||typeof value!=="object")return [];
-return Object.entries(value).map(([id,m])=>({...m,id,kind})).filter(m=>m.text||m.message||m.body);
+ if(!value||typeof value!=="object")return [];
+ return Object.entries(value).map(([id,m])=>({...m,id,kind})).filter(m=>m.text||m.message||m.body);
 }
 function allMessages(){
-const map=new Map();
-[...broadcastData,...personalData].forEach(m=>map.set(m.id,m));
-return [...map.values()].sort((a,b)=>toMillis(b.createdAt||b.timestamp)-toMillis(a.createdAt||a.timestamp));
+ const map=new Map();
+ [...broadcastData,...personalData].forEach(m=>map.set(m.id,m));
+ return [...map.values()].sort((a,b)=>toMillis(b.createdAt||b.timestamp)-toMillis(a.createdAt||a.timestamp));
 }
 function statusFor(m){return statusData[m.id]||{};}
 function isRead(m){return statusFor(m).read===true;}
 function isPinned(m){return statusFor(m).pinned===true;}
 function category(m){return String(m.type||m.category||"announcement").toLowerCase();}
 function toMillis(v){
-if(v&&typeof v==="object"&&typeof v.seconds==="number")return v.seconds*1000;
-const n=Number(v||0);return n>0?(n<1e12?n*1000:n):0;
+ if(v&&typeof v==="object"&&typeof v.seconds==="number")return v.seconds*1000;
+ const n=Number(v||0);return n>0?(n<1e12?n*1000:n):0;
 }
 function formatDate(v){
-const n=toMillis(v);if(!n)return "Just now";
-return new Date(n).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+ const n=toMillis(v);if(!n)return "Just now";
+ return new Date(n).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 }
-function escapeHtml(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 function processNewArrivals(){
-const now=allMessages();
-const newOnes=now.filter(m=>!seenIds.has(m.id));
-if(!firstSnapshot&&newOnes.length){
-newOnes.forEach(m=>{if(!isRead(m))notifyNew(m);});
-}
-now.forEach(m=>seenIds.add(m.id));firstSnapshot=false;
+ const now=allMessages();
+ const newOnes=now.filter(m=>!seenIds.has(m.id));
+ if(!firstSnapshot&&newOnes.length){
+   newOnes.forEach(m=>{
+     if(!isRead(m)){notifyNew(m);}
+   });
+ }
+ now.forEach(m=>seenIds.add(m.id));
+ firstSnapshot=false;
 }
 function notifyNew(m){
-showToast("🔔 New BGMI ESPORTS message");playSound();
-if(document.hidden&&"Notification"in window&&Notification.permission==="granted"){
-try{new Notification("BGMI ESPORTS",{body:m.title||m.text||"New message received"});}catch(e){}
-}
-if(m.premiumPopup===true||m.premium===true)openMessage(m,true);
+ showToast("🔔 New BGMI ESPORTS message");
+ playSound();
+ if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+   try{new Notification("BGMI ESPORTS",{body:m.title||m.text||"New message received"});}catch(e){}
+ }
+ if(m.premiumPopup===true||m.premium===true)openMessage(m,true);
 }
 function playSound(){
-if(!soundEnabled)return;
-try{
-const Ctx=window.AudioContext||window.webkitAudioContext;
-const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
-osc.type="sine";osc.frequency.setValueAtTime(880,ctx.currentTime);
-gain.gain.setValueAtTime(.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);
-gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);
-osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.3);
-}catch(e){}
+ if(!soundEnabled)return;
+ try{
+   const Ctx=window.AudioContext||window.webkitAudioContext;
+   const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(880,ctx.currentTime);
+   gain.gain.setValueAtTime(.0001,ctx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.3);
+ }catch(e){}
 }
+// Browser audio requires a user gesture. Enable after first interaction.
 document.addEventListener("pointerdown",()=>{soundEnabled=true;},{once:true});
 
 function render(){
-const search=$("searchInput").value.trim().toLowerCase();
-let list=allMessages().filter(m=>{
-if(activeFilter==="unread")return !isRead(m);
-if(activeFilter==="pinned")return isPinned(m);
-if(["announcement","match","payment","result","important"].includes(activeFilter))return category(m)===activeFilter;
-return true;
-});
-if(search)list=list.filter(m=>(`${m.title||""} ${m.text||m.message||m.body||""} ${category(m)}`).toLowerCase().includes(search));
-$("messageCount").textContent=`${list.length} MESSAGE${list.length===1?"":"S"}`;
-const unread=allMessages().filter(m=>!isRead(m)).length;
-$("navUnread").textContent=unread>99?"99+":unread;
-$("navUnread").classList.toggle("hidden",unread===0);
-if(!list.length){
-$("messageList").innerHTML='<div class="empty"><div style="font-size:26px">📭</div><strong>No messages found</strong><p>New official messages will appear here automatically.</p></div>';return;
-}
-$("messageList").innerHTML="";
-list.forEach(m=>{
-const read=isRead(m),pin=isPinned(m),type=category(m);
-const el=document.createElement("article");
-el.className=`message ${read?"":"unread"}`;
-const title=m.title||"BGMI ESPORTS ADMIN";
-const body=m.text||m.message||m.body||"";
-el.innerHTML=`<img class="avatar" src="${defaultAvatar}" alt="Admin"><div class="main"><div class="top"><div class="name">${escapeHtml(title)}</div><div class="time">${escapeHtml(formatDate(m.createdAt||m.timestamp))}</div></div><div class="preview">${escapeHtml(body)}</div><div class="meta"><span class="pill ${type==="important"?"gold":""}">${escapeHtml(type)}</span>${pin?'<span class="pin">📌 PINNED</span>':""}${read?'<span class="pill">READ</span>':'<span class="pill gold">UNREAD</span>'}</div></div>${read?"":'<span class="unreadDot"></span>'}`;
-el.addEventListener("click",()=>openMessage(m,false));
-$("messageList").appendChild(el);
-});
+ const search=$("searchInput").value.trim().toLowerCase();
+ let list=allMessages().filter(m=>{
+   if(activeFilter==="unread")return !isRead(m);
+   if(activeFilter==="pinned")return isPinned(m);
+   if(["announcement","match","payment","result","important"].includes(activeFilter))return category(m)===activeFilter;
+   return true;
+ });
+ if(search)list=list.filter(m=>(`${m.title||""} ${m.text||m.message||m.body||""} ${category(m)}`).toLowerCase().includes(search));
+ $("messageCount").textContent=`${list.length} MESSAGE${list.length===1?"":"S"}`;
+ const unread=allMessages().filter(m=>!isRead(m)).length;
+ $("navUnread").textContent=unread>99?"99+":unread;
+ $("navUnread").classList.toggle("hidden",unread===0);
+ if(!list.length){$("messageList").innerHTML='<div class="empty"><div style="font-size:26px">📭</div><strong>No messages found</strong><p>New official messages will appear here automatically.</p></div>';return;}
+ $("messageList").innerHTML="";
+ list.forEach(m=>{
+   const read=isRead(m),pin=isPinned(m),type=category(m);
+   const el=document.createElement("article");
+   el.className=`message ${read?"":"unread"}`;
+   const title=m.title||"BGMI ESPORTS ADMIN";
+   const body=m.text||m.message||m.body||"";
+   el.innerHTML=`<img class="avatar" src="${defaultAvatar}" alt="Admin"><div class="main"><div class="top"><div class="name">${escapeHtml(title)}</div><div class="time">${escapeHtml(formatDate(m.createdAt||m.timestamp))}</div></div><div class="preview">${escapeHtml(body)}</div><div class="meta"><span class="pill ${type==="important"?"gold":""}">${escapeHtml(type)}</span>${pin?'<span class="pin">📌 PINNED</span>':""}${read?'<span class="pill">READ</span>':'<span class="pill gold">UNREAD</span>'}</div></div>${read?"":'<span class="unreadDot"></span>'}`;
+   el.addEventListener("click",()=>openMessage(m,false));
+   $("messageList").appendChild(el);
+ });
 }
 async function markRead(m){
-if(isRead(m))return;
-await update(ref(db,`userMessageStatus/${user.uid}/${m.id}`),{read:true,readAt:Date.now()});
+ if(isRead(m))return;
+ await update(ref(db,`userMessageStatus/${user.uid}/${m.id}`),{read:true,readAt:Date.now()});
 }
 async function togglePin(){
-if(!selectedMessage)return;
-const pinned=!isPinned(selectedMessage);
-await update(ref(db,`userMessageStatus/${user.uid}/${selectedMessage.id}`),{pinned,pinnedAt:pinned?Date.now():null});
-$("pinBtn").textContent=pinned?"📌 Unpin message":"📌 Pin message";
-showToast(pinned?"Message pinned":"Message unpinned");
+ if(!selectedMessage)return;
+ const pinned=!isPinned(selectedMessage);
+ await update(ref(db,`userMessageStatus/${user.uid}/${selectedMessage.id}`),{pinned,pinnedAt:pinned?Date.now():null});
+ $("pinBtn").textContent=pinned?"📌 Unpin message":"📌 Pin message";
+ showToast(pinned?"Message pinned":"Message unpinned");
 }
 async function openMessage(m,premium){
-selectedMessage=m;
-try{await markRead(m);}catch(e){showToast("Could not update read status. Check rules.");}
-$("modalTitle").textContent=m.title||"BGMI ESPORTS ADMIN";
-$("modalMeta").textContent=`${String(m.type||"announcement").toUpperCase()} • ${formatDate(m.createdAt||m.timestamp)}${premium?" • PREMIUM NOTICE":""}`;
-$("modalBody").textContent=m.text||m.message||m.body||"";
-$("pinBtn").textContent=isPinned(m)?"📌 Unpin message":"📌 Pin message";
-$("messageModal").classList.add("show");render();
+ selectedMessage=m;
+ try{await markRead(m);}catch(e){showToast("Could not update read status. Check rules.");}
+ $("modalTitle").textContent=m.title||"BGMI ESPORTS ADMIN";
+ $("modalMeta").textContent=`${String(m.type||"announcement").toUpperCase()} • ${formatDate(m.createdAt||m.timestamp)}${premium?" • PREMIUM NOTICE":""}`;
+ $("modalBody").textContent=m.text||m.message||m.body||"";
+ $("pinBtn").textContent=isPinned(m)?"📌 Unpin message":"📌 Pin message";
+ $("messageModal").classList.add("show");
+ render();
 }
 function closeModal(){$("messageModal").classList.remove("show");}
-$("closeModal").onclick=closeModal;
-$("modalDone").onclick=closeModal;
-$("pinBtn").onclick=()=>togglePin();
+$("closeModal").onclick=closeModal;$("modalDone").onclick=closeModal;$("pinBtn").onclick=()=>togglePin();
 $("messageModal").addEventListener("click",e=>{if(e.target===$("messageModal"))closeModal();});
 $("searchInput").addEventListener("input",render);
 $("filters").addEventListener("click",e=>{
-const b=e.target.closest("[data-filter]");if(!b)return;
-activeFilter=b.dataset.filter;
-document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-render();
+ const b=e.target.closest("[data-filter]");if(!b)return;
+ activeFilter=b.dataset.filter;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ render();
 });
 $("msgAudience").addEventListener("change",()=>{
-const personal=$("msgAudience").value==="user";
-$("targetUid").classList.toggle("hidden",!personal);
-$("sendBroadcastBtn").classList.toggle("hidden",personal);
+ const personal=$("msgAudience").value==="user";
+ $("targetUid").classList.toggle("hidden",!personal);
+ $("sendBroadcastBtn").classList.toggle("hidden",personal);
 });
 $("sendBroadcastBtn").addEventListener("click",()=>sendMessage("all"));
 $("sendBtn").addEventListener("click",()=>sendMessage($("msgAudience").value));
 
 async function sendMessage(audience){
-if(!isAdmin){showToast("Admin permission required");return;}
-const text=$("msgText").value.trim();
-const title=$("msgTitle").value.trim();
-const type=$("msgType").value;
-const targetUid=$("targetUid").value.trim();
-if(!text){showToast("Please write a message first");return;}
-if(audience==="user"&&!targetUid){showToast("Enter recipient UID");return;}
-if(audience==="user"&&targetUid===user.uid){showToast("You cannot send a personal message to yourself");return;}
-const record={title,text,type,senderUid:user.uid,createdAt:Date.now(),serverCreatedAt:serverTimestamp(),premiumPopup:$("premiumPopup").checked};
-const path=audience==="all"?"broadcastMessages":`userMessages/${targetUid}`;
-try{
-const newRef=push(ref(db,path));await set(newRef,record);
-if(audience==="all"){
-await set(ref(db,"adminBroadcast"),{title,text,type,createdAt:Date.now(),senderUid:user.uid});
-}
-$("msgText").value="";$("msgTitle").value="";$("premiumPopup").checked=false;
-showToast(audience==="all"?"Broadcast sent successfully":"Personal message sent");
-}catch(err){
-console.error(err);showToast("Send failed: check Firebase Rules and admin UID");
-}
+ if(!isAdmin){showToast("Admin permission required");return;}
+ const text=$("msgText").value.trim();
+ const title=$("msgTitle").value.trim();
+ const type=$("msgType").value;
+ const targetUid=$("targetUid").value.trim();
+ if(!text){showToast("Please write a message first");return;}
+ if(audience==="user"&&!targetUid){showToast("Enter recipient UID");return;}
+ if(audience==="user"&&targetUid===user.uid){showToast("You cannot send a personal message to yourself");return;}
+ const record={title,text,type,senderUid:user.uid,createdAt:Date.now(),serverCreatedAt:serverTimestamp(),premiumPopup:$("premiumPopup").checked};
+ const path=audience==="all"?"broadcastMessages":`userMessages/${targetUid}`;
+ try{
+   const newRef=push(ref(db,path));
+   await set(newRef,record);
+   if(audience==="all"){
+     await set(ref(db,"adminBroadcast"),{title,text,type,createdAt:Date.now(),senderUid:user.uid});
+   }
+   $("msgText").value="";$("msgTitle").value="";$("premiumPopup").checked=false;
+   showToast(audience==="all"?"Broadcast sent successfully":"Personal message sent");
+ }catch(err){
+   console.error(err);
+   showToast("Send failed: check Firebase Rules and admin UID");
+ }
 }
 function showToast(text){
-const t=$("toast");t.textContent=text;t.classList.add("show");
-clearTimeout(showToast.timer);
-showToast.timer=setTimeout(()=>t.classList.remove("show"),2600);
+ const t=$("toast");t.textContent=text;t.classList.add("show");
+ clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600);
 }
 </script>
 </body>
